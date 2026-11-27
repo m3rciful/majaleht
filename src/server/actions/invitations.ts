@@ -1,6 +1,7 @@
 "use server";
 
 import { eq } from "drizzle-orm";
+import { refresh } from "next/cache";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { getDb } from "@/db/client";
@@ -8,14 +9,16 @@ import { apartments, buildings } from "@/db/schema";
 import { BUILDING_ROLES, MEMBER_RELATIONS } from "@/db/schema/enums";
 import type { AppLocale } from "@/i18n/routing";
 import { renderInvitationEmail } from "@/lib/email/invitation";
+import { invitationPermission } from "@/lib/invitations";
 import { requirePermission } from "../access";
 import { getAuth } from "../auth";
 import {
   acceptInvitation,
   createInvitation,
+  findPendingInvitation,
   INVITATION_DAYS,
-  invitationPermission,
   InvitationNotValidError,
+  revokeInvitation,
 } from "../invitations";
 import { sendMail } from "../mail";
 
@@ -44,7 +47,6 @@ type SendInvitationResult =
  * Invites someone by e-mail. The permission depends on the target (see
  * invitationPermission and docs/data-model.md). Server actions have no root
  * params: the page passes its locale, used for the e-mail.
- * @public Used by the invitation form (phase 1, step 6c).
  */
 export async function sendInvitation(
   locale: AppLocale,
@@ -100,7 +102,21 @@ export async function sendInvitation(
     days: INVITATION_DAYS,
   });
   await sendMail({ to: email.toLowerCase(), ...mail });
+  refresh(); // the list of pending invitations
   return { status: "sent", email: email.toLowerCase() };
+}
+
+/** Cancels a pending invitation; allowed to whoever may send it. */
+export async function revokeInvitationAction(id: unknown): Promise<void> {
+  const parsed = z.uuid().safeParse(id);
+  if (!parsed.success) return;
+  const db = getDb();
+  const invitation = await findPendingInvitation(db, parsed.data);
+  if (!invitation) return; // already accepted, revoked or expired
+  const { action, apartmentId } = invitationPermission(invitation.target);
+  await requirePermission(invitation.buildingId, action, apartmentId);
+  await revokeInvitation(db, parsed.data);
+  refresh();
 }
 
 export type AcceptInvitationState =
