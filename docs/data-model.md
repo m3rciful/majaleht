@@ -110,7 +110,7 @@ erDiagram
 | email           | text                    | уникальный, используется для входа |
 | name            | text                    |                                    |
 | phone           | text, null              |                                    |
-| locale          | enum `et` / `ru` / `en` |                                    |
+| locale          | enum `et` / `ru` / `en` | по умолчанию `en`                  |
 | is_system_admin | bool                    |                                    |
 | is_active       | bool                    |                                    |
 

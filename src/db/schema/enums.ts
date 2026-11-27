@@ -3,6 +3,8 @@ import { pgEnum } from "drizzle-orm/pg-core";
 // Value lists are exported as constants too: zod schemas and UI code reuse
 // them, so a new value is added in one place.
 
+// Order here is the database enum order; the UI order (en, et, ru) and the
+// default are in src/i18n/routing.ts. A test keeps both lists in sync.
 export const LOCALES = ["et", "ru", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const localeEnum = pgEnum("locale", LOCALES);

@@ -12,7 +12,7 @@ Planning stage: do not start implementation phases until the user says so.
 ## Priorities
 
 - Mobile first (most users open it on a phone); desktop must also work. Planned as a PWA.
-- UI languages: Estonian (default), Russian, English.
+- UI languages: English (default), Estonian, Russian.
 - Personal data of residents → GDPR: minimal data, hosting in the EU.
 
 ## Stack
@@ -35,6 +35,7 @@ Roles: system admin → chairman (one per building) → board members (same righ
 - SQL log in dev: every statement is logged by the db container (view from the host: `docker compose -p ku-portal-dev logs -f db`); `psql`/`pg_dump` are v17, connect with `psql "$DATABASE_URL"`
 - Database: `npm run db:generate` (migration from schema changes, review the SQL), `db:migrate`, `db:seed` (pilot building, fictional people, fixed logins in `SEED_LOGINS`, `src/db/seed/pilot.ts`), `db:reset` (wipes the dev db, migrates, seeds), `db:studio` (port 4983). The app applies migrations on start (`src/instrumentation.ts`)
 - Data functions take `db: DbOrTx` as the first argument (`src/db/client.ts`); the app uses `getDb()`. Building structure: `generateBuildingLayout` (`src/lib/building/layout.ts`) → `createBuildingWithStructure` (`src/server/buildings.ts`)
+- i18n: next-intl with the `src/app/[locale]` root segment and `next/root-params` (`src/i18n/request.ts`); URLs are `/en/…`, `/et/…`, `/ru/…`, `src/proxy.ts` redirects `/` by the `NEXT_LOCALE` cookie or Accept-Language. Server: `getTranslations`, client/server components: `useTranslations`; links: `Link` from `@/i18n/navigation`. Route handlers and server actions have no root params: pass the locale explicitly. Keys are typed from `messages/en.json` (`src/global.ts`). UI tests: `renderWithIntl` (`src/test/intl.tsx`)
 - Uploaded files in dev: `STORAGE_DIR=/workspaces/ku-portal/storage` (named volume, git-ignored)
 - `npm run check` = lint + format check (Prettier) + typecheck + Vitest + knip (unused files/exports/deps); run it before calling a change done. `npm run format` fixes formatting
 - Vitest projects by file name: `*.test.ts` → `unit` (Node), `*.test.tsx` → `ui` (jsdom, Testing Library + jest-dom, setup in `src/test/setup-ui.ts`). `*.db.test.ts` → `db` (real `ku_test`, migrated once per run; use `dbTest` from `src/test/db.ts`: every test gets a rolled-back `tx`; `expectConstraintError`, factories in `src/test/factories.ts`). `npm run test:coverage` → `coverage/index.html`
@@ -57,4 +58,4 @@ Roles: system admin → chairman (one per building) → board members (same righ
 ## Conventions
 
 - Building-specific settings come from env/config, never hard-coded.
-- Keep UI texts out of components once i18n is added.
+- UI texts live in `messages/{en,et,ru}.json`, never hard-coded in components. Add a key to all three files (en is the reference; `src/i18n/messages.test.ts` checks keys and ICU arguments).

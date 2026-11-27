@@ -19,7 +19,7 @@ export const users = pgTable("users", {
     .$onUpdate(() => new Date()),
 
   phone: text(),
-  locale: localeEnum().notNull().default("et"),
+  locale: localeEnum().notNull().default("en"),
   isSystemAdmin: boolean().notNull().default(false),
   isActive: boolean().notNull().default(true),
 });
