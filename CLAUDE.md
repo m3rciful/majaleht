@@ -42,7 +42,8 @@ Roles: system admin → chairman (one per building) → board members (same righ
 - `npm run typecheck` runs `next typegen` first: global route types (`PageProps`, `LayoutProps`, `RouteContext`) live in `.next/types`, which a fresh clone or CI does not have
 - TypeScript is strict with `noUncheckedIndexedAccess`: `arr[0]` is `T | undefined`, check it
 - Claude hooks (`.claude/hooks/`): every edited file is run through Prettier + `eslint --fix`, remaining lint errors come back right away; any access to `.env*` (except `.env.example`) is blocked, also in Bash
-- `npm run test:e2e` = Playwright (`e2e/`), projects mobile / iphone / desktop, Chromium only; reuses a running `npm run dev`. Every page test also calls `expectNoA11yViolations(page)` (`e2e/helpers/a11y.ts`, axe, WCAG 2.1 AA). `npm run test:e2e:ui` = Playwright UI, `test:e2e:report` = last HTML report
+- `npm run test:e2e` = Playwright (`e2e/`), projects mobile / iphone / desktop, Chromium only; reuses a running `npm run dev`. Every page test also calls `expectNoA11yViolations(page)` (`e2e/helpers/a11y.ts`, axe, WCAG 2.1 AA). `npm run test:e2e:ui` = Playwright UI in the browser (port 8081), `test:e2e:report` = last HTML report (port 9323)
+- VS Code tasks for all of these: `.vscode/tasks.json` (cheat sheet in README)
 - E-mails in tests: `e2e/helpers/mailpit.ts` (`uniqueEmail`, `waitForEmail`, `extractLink`) for the login-link flow. Tests run in parallel against one Mailpit: give each test its own `uniqueEmail()`, never clear the whole mailbox
 - `.mcp.json` → `next-devtools-mcp`: runtime errors, logs, routes and route compilation from the dev server (`/_next/mcp`)
 - Claude settings: `~/.claude` in the container is the host folder `~/.claude-devcontainer`, shared by all dev containers (login, model, plugins, history; `CLAUDE_CONFIG_DIR`). Project-wide Claude settings go in `.claude/settings.json` (committed); personal ones in `.claude/settings.local.json` (git-ignored)

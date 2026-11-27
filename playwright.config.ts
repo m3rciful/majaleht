@@ -7,8 +7,12 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  // CI: annotations in the PR + HTML report (uploaded as an artifact on failure)
-  reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
+  // HTML report always (npm run test:e2e:report); CI adds PR annotations,
+  // locally the progress is printed as a list
+  reporter: [
+    process.env.CI ? ["github"] : ["list"],
+    ["html", { open: "never" }],
+  ],
   use: {
     baseURL,
     trace: "retain-on-failure",
