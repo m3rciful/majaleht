@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // PreToolUse hook: blocks Claude from reading or touching secret env files
-// (.env, .env.prod, .env.local, ...). Only .env.example is allowed.
+// (.env, .env.prod, .env.local, ...) and the GitHub CLI login (~/.config/gh).
+// Only .env.example is allowed.
 // Exit code 2 = block the tool call; stderr is shown to Claude.
 import { basename } from "node:path";
 
@@ -8,15 +9,21 @@ const input = JSON.parse(await readStdin());
 const tool = input.tool_name;
 const args = input.tool_input ?? {};
 
+// GitHub CLI token lives in ~/.config/gh/hosts.yml
+const GH_CONFIG = /\.config\/gh(\/|$)/;
+
 const isSecretFile = (p) => {
   const name = basename(String(p));
+  if (GH_CONFIG.test(String(p))) return true;
   return /^\.env(\..+)?$/.test(name) && name !== ".env.example";
 };
 
 // A ".env" path token in a shell command: start, space, slash, quote, = or <>
 // before it (so `process.env.X` is not matched), not followed by ".example"
 const secretInCommand = (cmd) =>
-  /(^|[\s/"'=<>])\.env(?!\.example\b)(\.[\w-]+)?(?![\w.-])/.test(cmd);
+  /(^|[\s/"'=<>])\.env(?!\.example\b)(\.[\w-]+)?(?![\w.-])/.test(cmd) ||
+  GH_CONFIG.test(cmd) ||
+  /\bgh\s+auth\s+token\b/.test(cmd);
 
 let blocked = false;
 if (tool === "Bash") {
@@ -36,6 +43,7 @@ if (tool === "Bash") {
 if (blocked) {
   process.stderr.write(
     "Blocked by .claude/hooks/guard-secrets.mjs: secret env files (.env, .env.prod, ...) " +
+      "and the GitHub CLI login (~/.config/gh) " +
       "must not be read or changed. Use .env.example for variable names.\n",
   );
   process.exit(2);

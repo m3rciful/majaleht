@@ -43,6 +43,7 @@ Roles: system admin → chairman (one per building) → board members (same righ
 - E-mails in tests: `e2e/helpers/mailpit.ts` (`uniqueEmail`, `waitForEmail`, `extractLink`) for the login-link flow. Tests run in parallel against one Mailpit: give each test its own `uniqueEmail()`, never clear the whole mailbox
 - `.mcp.json` → `next-devtools-mcp`: runtime errors, logs, routes and route compilation from the dev server (`/_next/mcp`)
 - Claude settings: `~/.claude` in the container is the host folder `~/.claude-devcontainer`, shared by all dev containers (login, model, plugins, history; `CLAUDE_CONFIG_DIR`). Project-wide Claude settings go in `.claude/settings.json` (committed); personal ones in `.claude/settings.local.json` (git-ignored)
+- GitHub CLI `gh` is in the dev image; login once with `gh auth login` (kept in the `gh-config` volume). Claude may read PRs, checks and CI logs (`gh pr view/checks`, `gh run view --log-failed`) without asking; creating, merging, closing or commenting always asks the user. The token (`~/.config/gh`, `gh auth token`) is blocked by the secret-guard hook
 - CI: `.github/workflows/ci.yml` on pushes to `main` and on PRs — `check` + `build`, e2e with Postgres 17 and Mailpit services (report uploaded on failure), production Docker image build
 - Production: root `Dockerfile` + `compose.yaml`, config in `.env` (see `.env.example`)
 
