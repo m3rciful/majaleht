@@ -236,7 +236,8 @@
     "noRepresentative": "The apartment has no voting representative. Choose one of the owners.",
     "invite": "Invite to this apartment",
     "inviteIntro": "The person gets an e-mail with a link that is valid for {days, plural, one {# day} other {# days}}.",
-    "boardLink": "Board and accountant"
+    "boardLink": "Board and accountant",
+    "importLink": "Import areas and shares"
   },
   "NotFound": {
     "title": "Page not found",
@@ -257,5 +258,44 @@
     "removeLabel": "Remove from the role: {name}, {role}",
     "removeHeading": "Remove {name} from the role?",
     "removeBody": "They will no longer have the rights of this role ({role}). Their apartments are not affected."
+  },
+  "Import": {
+    "title": "Import areas and shares",
+    "back": "All apartments",
+    "intro": "Upload a CSV or Excel (.xlsx) file with one row per apartment: the apartment number and any of rooms, area (m²) and share (543/40000, or numerator and denominator in two columns). Empty cells are left as they are.",
+    "template": "Download the current data as CSV",
+    "templateHint": "Fill it in, save it and upload it here. You can also use your own table: the columns are recognized by their names in English, Estonian or Russian.",
+    "file": "File",
+    "noFile": "Choose a file.",
+    "check": "Check the file",
+    "preview": "Preview",
+    "summary": "{changes, plural, =0 {Nothing to change.} one {# apartment will change.} other {# apartments will change.}} {unchanged, plural, =0 {} one {# already matches.} other {# already match.}}",
+    "hasErrors": "Fix these lines in the file and check it again. Nothing is saved while there are errors.",
+    "line": "Line {line}: {message}",
+    "apartment": "Apartment {number}",
+    "change": "{field}: {before} → {after}",
+    "empty": "—",
+    "area": "{area} m²",
+    "apply": "{count, plural, one {Save # apartment} other {Save # apartments}}",
+    "applied": "{count, plural, one {# apartment updated.} other {# apartments updated.}}",
+    "fields": {
+      "rooms": "Rooms",
+      "areaM2": "Area",
+      "share": "Share",
+      "shareNumerator": "Share numerator",
+      "shareDenominator": "Share denominator"
+    },
+    "errors": {
+      "noHeader": "No header row found: the file needs a column with the apartment number (number, nr, korter, квартира).",
+      "noColumns": "Nothing to import: add a column with rooms, area or share.",
+      "noRows": "The file has no apartment rows.",
+      "missingNumber": "no apartment number",
+      "duplicate": "this apartment is already in the file above",
+      "invalid": "{field}: check the value",
+      "shareIncomplete": "{field}: both parts of the share are needed",
+      "unknownApartment": "there is no such apartment in this building",
+      "tooLarge": "The file is too large (at most 512 KB).",
+      "unreadable": "The file cannot be read. Upload a CSV file or an Excel .xlsx file."
+    }
   }
 }

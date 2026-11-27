@@ -46,9 +46,12 @@ async function Apartments() {
             apartments: all.length,
           })}
         </p>
-        <p>
+        <p className="flex flex-wrap gap-x-4 gap-y-1">
           <Link href="/building/board" className="font-medium underline">
             {t("boardLink")}
+          </Link>
+          <Link href="/building/import" className="font-medium underline">
+            {t("importLink")}
           </Link>
         </p>
         {missing > 0 && (
