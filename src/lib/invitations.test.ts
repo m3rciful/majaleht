@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { invitationPermission, inviteOptions } from "./invitations";
+import {
+  canRemoveRole,
+  invitationPermission,
+  inviteOptions,
+} from "./invitations";
 import type { BuildingAccess } from "./permissions";
 
 const OWN = { id: "apt-own", number: "1" };
@@ -102,5 +106,29 @@ describe("inviteOptions", () => {
     expect(
       inviteOptions({ ...none, roles: ["accountant"] }, apartments),
     ).toBeNull();
+  });
+});
+
+describe("canRemoveRole", () => {
+  const roles = ["chairman", "board_member", "accountant"] as const;
+  const removable = (access: BuildingAccess) =>
+    roles.filter((r) => canRemoveRole(access, r));
+
+  it("the chairman and the admin remove board members and the accountant", () => {
+    expect(removable({ ...none, roles: ["chairman"] })).toEqual([
+      "board_member",
+      "accountant",
+    ]);
+    expect(removable({ ...none, isSystemAdmin: true })).toEqual([
+      "board_member",
+    ]);
+  });
+
+  it("a board member removes only the accountant; others nothing", () => {
+    expect(removable({ ...none, roles: ["board_member"] })).toEqual([
+      "accountant",
+    ]);
+    expect(removable({ ...none, roles: ["accountant"] })).toEqual([]);
+    expect(removable(member("owner"))).toEqual([]);
   });
 });

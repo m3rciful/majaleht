@@ -83,3 +83,16 @@ export function inviteOptions(
     options.residentApartments.length === 0;
   return empty ? null : options;
 }
+
+/**
+ * May the user take this role away? The same permission as inviting to it;
+ * the chairman is never removed, only replaced by a new one.
+ */
+export function canRemoveRole(
+  access: BuildingAccess,
+  role: BuildingRole,
+): boolean {
+  return (
+    role !== "chairman" && canInvite(access, { kind: "building_role", role })
+  );
+}

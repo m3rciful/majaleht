@@ -87,6 +87,8 @@ export type ApartmentDetails = Omit<ApartmentRow, "owners" | "residents"> & {
   buildingId: string;
   staircaseNumber: number;
   members: {
+    /** apartment_members.id */
+    id: string;
     name: string;
     email: string;
     relation: MemberRelation;
@@ -119,6 +121,7 @@ export async function getApartment(
 
   const members = await db
     .select({
+      id: apartmentMembers.id,
       name: users.name,
       email: users.email,
       relation: apartmentMembers.relation,
@@ -151,4 +154,107 @@ export async function updateApartment(
       statusChangedBy: sql`case when ${apartments.status} = ${edit.status} then ${apartments.statusChangedBy} else ${userId} end`,
     })
     .where(eq(apartments.id, id));
+}
+
+const activeMember = (id: string) =>
+  and(eq(apartmentMembers.id, id), isNull(apartmentMembers.validTo));
+
+/** A current member's apartment and building (to check permissions). */
+export async function findActiveMember(
+  db: DbOrTx,
+  memberId: string,
+): Promise<{
+  apartmentId: string;
+  buildingId: string;
+  relation: MemberRelation;
+} | null> {
+  const [row] = await db
+    .select({
+      apartmentId: apartmentMembers.apartmentId,
+      buildingId: apartments.buildingId,
+      relation: apartmentMembers.relation,
+    })
+    .from(apartmentMembers)
+    .innerJoin(apartments, eq(apartments.id, apartmentMembers.apartmentId))
+    .where(activeMember(memberId));
+  return row ?? null;
+}
+
+/**
+ * Makes a current owner the voting representative of their apartment; the
+ * previous representative stops being one. False if not a current owner.
+ */
+export async function setVotingRepresentative(
+  db: DbOrTx,
+  memberId: string,
+): Promise<boolean> {
+  return db.transaction(async (tx) => {
+    const [member] = await tx
+      .select({ apartmentId: apartmentMembers.apartmentId })
+      .from(apartmentMembers)
+      .where(
+        and(activeMember(memberId), eq(apartmentMembers.relation, "owner")),
+      )
+      .for("update");
+    if (!member) return false;
+    // Unset first: at most one active representative (partial unique index)
+    await tx
+      .update(apartmentMembers)
+      .set({ isVotingRepresentative: false })
+      .where(
+        and(
+          eq(apartmentMembers.apartmentId, member.apartmentId),
+          isNull(apartmentMembers.validTo),
+          eq(apartmentMembers.isVotingRepresentative, true),
+        ),
+      );
+    await tx
+      .update(apartmentMembers)
+      .set({ isVotingRepresentative: true })
+      .where(eq(apartmentMembers.id, memberId));
+    return true;
+  });
+}
+
+/**
+ * Takes a person off an apartment (moved out, sold): the row stays with
+ * `valid_to` = today, so the history is kept. If the voting representative
+ * leaves and one owner remains, that owner becomes the representative.
+ */
+export async function endMembership(
+  db: DbOrTx,
+  memberId: string,
+): Promise<boolean> {
+  return db.transaction(async (tx) => {
+    const [ended] = await tx
+      .update(apartmentMembers)
+      .set({
+        validTo: sql`greatest(${apartmentMembers.validFrom}, current_date)`,
+      })
+      .where(activeMember(memberId))
+      .returning({
+        apartmentId: apartmentMembers.apartmentId,
+        wasRepresentative: apartmentMembers.isVotingRepresentative,
+      });
+    if (!ended) return false;
+    if (ended.wasRepresentative) {
+      const owners = await tx
+        .select({ id: apartmentMembers.id })
+        .from(apartmentMembers)
+        .where(
+          and(
+            eq(apartmentMembers.apartmentId, ended.apartmentId),
+            isNull(apartmentMembers.validTo),
+            eq(apartmentMembers.relation, "owner"),
+          ),
+        );
+      if (owners.length === 1) {
+        await tx
+          .update(apartmentMembers)
+          .set({ isVotingRepresentative: true })
+          .where(eq(apartmentMembers.id, owners[0]!.id));
+      }
+    }
+    return true;
+  });
 }

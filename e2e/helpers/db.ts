@@ -66,3 +66,37 @@ export async function resetPilotApartment(number: string) {
         and a.number = ${number}`,
   );
 }
+
+/** Creates a user with a role or an apartment in the seeded pilot building. */
+export async function addPilotPerson(
+  email: string,
+  name: string,
+  place:
+    | { role: "board_member" | "accountant" }
+    | {
+        apartmentNumber: string;
+        relation: "owner" | "resident";
+        representative?: boolean;
+      },
+) {
+  await withDb(async (sql) => {
+    const [user] = await sql<{ id: string }[]>`
+      insert into users (id, name, email, email_verified)
+      values (gen_random_uuid()::text, ${name}, ${email}, true)
+      returning id`;
+    if ("role" in place) {
+      await sql`
+        insert into building_roles (building_id, user_id, role)
+        select id, ${user!.id}, ${place.role} from buildings
+        where ku_reg_code = '80015524'`;
+    } else {
+      await sql`
+        insert into apartment_members
+          (apartment_id, user_id, relation, is_voting_representative)
+        select a.id, ${user!.id}, ${place.relation},
+          ${place.representative ?? false}
+        from apartments a join buildings b on b.id = a.building_id
+        where b.ku_reg_code = '80015524' and a.number = ${place.apartmentNumber}`;
+    }
+  });
+}

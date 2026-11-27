@@ -226,11 +226,36 @@
     "saved": "Salvestatud.",
     "people": "Inimesed",
     "noPeople": "Selle korteriga ei ole veel kedagi seotud.",
-    "representative": "hääletav esindaja"
+    "representative": "hääletav esindaja",
+    "makeRepresentative": "Määra esindajaks",
+    "makeRepresentativeLabel": "Määra esindajaks: {name}",
+    "removeMember": "Eemalda korterist",
+    "removeMemberLabel": "Eemalda korterist: {name}",
+    "removeMemberHeading": "Kas eemaldada {name}?",
+    "removeMemberBody": "Kasuta seda, kui inimene on korterist {number} välja kolinud või selle müünud. Ta kaotab ligipääsu korterile; kirje jääb ajalukku tänase kuupäevaga.",
+    "noRepresentative": "Korteril pole hääleõiguslikku esindajat. Vali üks omanikest.",
+    "invite": "Kutsu sellesse korterisse",
+    "inviteIntro": "Inimene saab e-kirja lingiga, mis kehtib {days, plural, one {# päev} other {# päeva}}.",
+    "boardLink": "Juhatus ja raamatupidaja"
   },
   "NotFound": {
     "title": "Lehte ei leitud",
     "description": "Lehte ei ole olemas või see on teisaldatud.",
     "home": "Avalehele"
+  },
+  "Common": {
+    "cancel": "Loobu"
+  },
+  "Board": {
+    "title": "Juhatus ja raamatupidaja",
+    "back": "Kõik korterid",
+    "intro": "Rolliga inimesed: {address}.",
+    "empty": "Selles majas pole veel kellelgi rolli.",
+    "hint": "Uus juhatuse liige, raamatupidaja või esimees lisatakse kutsega.",
+    "invite": "Kutsu inimesi",
+    "remove": "Eemalda rollist",
+    "removeLabel": "Eemalda rollist: {name}, {role}",
+    "removeHeading": "Kas eemaldada {name} rollist?",
+    "removeBody": "Tal ei ole enam selle rolli ({role}) õigusi. Tema kortereid see ei mõjuta."
   }
 }

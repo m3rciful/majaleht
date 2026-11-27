@@ -8,8 +8,8 @@ import { canInvite } from "@/lib/invitations";
 import { getCurrentContext } from "@/server/current-building";
 import { getInviteOptions } from "@/server/invite-options";
 import { INVITATION_DAYS, listPendingInvitations } from "@/server/invitations";
-import { InviteForm } from "./invite-form";
-import { RevokeButton } from "./revoke-button";
+import { InviteForm } from "@/components/invitations/invite-form";
+import { RevokeButton } from "@/components/invitations/revoke-button";
 
 // Invite people to the current building and see who has not accepted yet.
 // The form offers only what the user may invite; the actions check again.
