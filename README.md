@@ -14,11 +14,15 @@ Requirements: a server with Docker.
 
 ```bash
 git clone <repo-url> ku-portal && cd ku-portal
-cp .env.example .env     # fill in your building and SMTP settings
+cp .env.example .env     # fill in APP_URL, secrets and SMTP settings
 docker compose up -d
 ```
 
 The app listens on port 3000. Put a reverse proxy with HTTPS in front of it (for example Caddy).
+The database schema is created on start.
+
+First run: open `https://<your domain>/setup?token=<SETUP_TOKEN>` and create the system administrator.
+They get a sign-in link by e-mail, then add the building in the app. The setup page closes after that.
 
 ## Development
 

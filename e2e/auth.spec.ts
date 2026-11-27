@@ -30,8 +30,15 @@ test.describe("signed out", () => {
     await expectNoA11yViolations(page);
   });
 
+  test("setup is closed once an admin exists (seed)", async ({ page }) => {
+    await page.goto("/en/setup?token=anything");
+    await expect(page.getByText("The portal is already set up.")).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+
   test("an invalid address shows an error", async ({ page }) => {
     await page.goto("/en/login");
+    await page.waitForLoadState("networkidle"); // hydrated, see helpers/auth.ts
     await page.getByLabel("E-mail address").fill("not-an-address");
     await page.getByRole("button", { name: "Send sign-in link" }).click();
     await expect(page.getByText("Enter a valid e-mail address.")).toBeVisible();
@@ -42,6 +49,7 @@ test.describe("signed out", () => {
   }) => {
     const stranger = uniqueEmail("stranger");
     await page.goto("/en/login");
+    await page.waitForLoadState("networkidle"); // hydrated, see helpers/auth.ts
     await page.getByLabel("E-mail address").fill(stranger);
     await page.getByRole("button", { name: "Send sign-in link" }).click();
     await expect(page.getByRole("status")).toContainText(stranger);

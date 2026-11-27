@@ -74,6 +74,20 @@
       "ignore": "If you did not ask to sign in, ignore this e-mail."
     }
   },
+  "Setup": {
+    "title": "Set up the portal",
+    "intro": "Create the system administrator. They set up buildings and appoint chairmen. You can be the chairman yourself later.",
+    "name": "Your name",
+    "nameRequired": "Enter your name.",
+    "email": "E-mail address",
+    "invalidEmail": "Enter a valid e-mail address.",
+    "submit": "Create administrator",
+    "done": "Done. A sign-in link was sent to {email}.",
+    "closed": "The portal is already set up.",
+    "toLogin": "Go to sign-in",
+    "noToken": "Setup is not enabled: set SETUP_TOKEN in .env and open /setup?token=… with it.",
+    "invalidToken": "This setup link is not valid. Check the token in .env."
+  },
   "NotFound": {
     "title": "Page not found",
     "description": "The page does not exist or has been moved.",
