@@ -1,0 +1,142 @@
+{
+  // Run with Ctrl+Shift+P → "Tasks: Run Task" (Ctrl+Shift+B starts the app).
+  // Names are grouped by prefix: Dev, Check, Test, DB, Build.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Dev: start app",
+      "detail": "next dev → http://localhost:3000 (applies migrations on start)",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": {
+        "owner": "next",
+        "pattern": { "regexp": "^never-matches$" },
+        "background": {
+          "activesBegin": true,
+          "beginsPattern": "Next\\.js",
+          "endsPattern": "Ready in"
+        }
+      }
+    },
+    {
+      "label": "Check: all (run before a PR)",
+      "detail": "lint + format check + typecheck + Vitest + knip",
+      "type": "npm",
+      "script": "check",
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "panel": "dedicated", "clear": true },
+      "problemMatcher": ["$tsc", "$eslint-stylish"]
+    },
+    {
+      "label": "Check: format all files",
+      "detail": "Prettier --write on the whole project",
+      "type": "npm",
+      "script": "format",
+      "presentation": { "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: unit + ui + db (watch)",
+      "detail": "Vitest in watch mode; reruns on save",
+      "type": "npm",
+      "script": "test:watch",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: coverage",
+      "detail": "Vitest with coverage → coverage/index.html",
+      "type": "npm",
+      "script": "test:coverage",
+      "presentation": { "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: e2e",
+      "detail": "Playwright on mobile, iphone, desktop (uses the running dev server)",
+      "type": "npm",
+      "script": "test:e2e",
+      "presentation": { "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: e2e UI (in browser)",
+      "detail": "Playwright UI mode → http://localhost:8081",
+      "type": "npm",
+      "script": "test:e2e:ui",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: e2e last report",
+      "detail": "HTML report of the last run → http://localhost:9323",
+      "type": "npm",
+      "script": "test:e2e:report",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: migrate",
+      "detail": "Apply pending migrations to the dev database",
+      "type": "npm",
+      "script": "db:migrate",
+      "presentation": { "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: generate migration",
+      "detail": "SQL migration from schema changes in src/db/schema → drizzle/",
+      "type": "npm",
+      "script": "db:generate",
+      "presentation": { "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: seed pilot building",
+      "detail": "Ahtme mnt 35 with fictional people (fails if it exists)",
+      "type": "npm",
+      "script": "db:seed",
+      "presentation": { "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: reset (DELETES dev data)",
+      "detail": "Drop everything, migrate, seed the pilot building",
+      "type": "npm",
+      "script": "db:reset",
+      "presentation": { "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: studio",
+      "detail": "Drizzle Studio → https://local.drizzle.studio (port 4983)",
+      "type": "npm",
+      "script": "db:studio",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: psql shell",
+      "detail": "Interactive psql on the dev database",
+      "type": "shell",
+      "command": "psql \"$DATABASE_URL\"",
+      "presentation": { "panel": "dedicated", "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build: production",
+      "detail": "next build (standalone output, as in the Docker image)",
+      "type": "npm",
+      "script": "build",
+      "presentation": { "panel": "shared", "clear": true },
+      "problemMatcher": ["$tsc"]
+    }
+  ]
+}
