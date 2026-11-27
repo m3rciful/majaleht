@@ -36,12 +36,14 @@ Roles: system admin → chairman (one per building) → board members (same righ
 - Uploaded files in dev: `STORAGE_DIR=/workspaces/ku-portal/storage` (named volume, git-ignored)
 - `npm run check` = lint + format check (Prettier) + typecheck + Vitest + knip (unused files/exports/deps); run it before calling a change done. `npm run format` fixes formatting
 - Vitest projects by file name: `*.test.ts` → `unit` (Node), `*.test.tsx` → `ui` (jsdom, Testing Library + jest-dom, setup in `src/test/setup-ui.ts`). A `db` project (real `ku_test`) comes with Drizzle. `npm run test:coverage` → `coverage/index.html`
+- `npm run typecheck` runs `next typegen` first: global route types (`PageProps`, `LayoutProps`, `RouteContext`) live in `.next/types`, which a fresh clone or CI does not have
 - TypeScript is strict with `noUncheckedIndexedAccess`: `arr[0]` is `T | undefined`, check it
 - Claude hooks (`.claude/hooks/`): every edited file is run through Prettier + `eslint --fix`, remaining lint errors come back right away; any access to `.env*` (except `.env.example`) is blocked, also in Bash
 - `npm run test:e2e` = Playwright (`e2e/`), projects mobile / iphone / desktop, Chromium only; reuses a running `npm run dev`. Every page test also calls `expectNoA11yViolations(page)` (`e2e/helpers/a11y.ts`, axe, WCAG 2.1 AA). `npm run test:e2e:ui` = Playwright UI, `test:e2e:report` = last HTML report
 - E-mails in tests: `e2e/helpers/mailpit.ts` (`uniqueEmail`, `waitForEmail`, `extractLink`) for the login-link flow. Tests run in parallel against one Mailpit: give each test its own `uniqueEmail()`, never clear the whole mailbox
 - `.mcp.json` → `next-devtools-mcp`: runtime errors, logs, routes and route compilation from the dev server (`/_next/mcp`)
 - Claude settings: `~/.claude` in the container is the host folder `~/.claude-devcontainer`, shared by all dev containers (login, model, plugins, history; `CLAUDE_CONFIG_DIR`). Project-wide Claude settings go in `.claude/settings.json` (committed); personal ones in `.claude/settings.local.json` (git-ignored)
+- CI: `.github/workflows/ci.yml` on pushes to `main` and on PRs — `check` + `build`, e2e with Postgres 17 and Mailpit services (report uploaded on failure), production Docker image build
 - Production: root `Dockerfile` + `compose.yaml`, config in `.env` (see `.env.example`)
 
 ## Docs
