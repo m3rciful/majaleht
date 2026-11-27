@@ -4,6 +4,7 @@ import { deleteEmailsTo, extractLink, waitForEmail } from "./mailpit";
 
 /** Seed users with a fixed login (src/db/seed/pilot.ts, SEED_LOGINS). */
 export const ROLES = {
+  admin: "admin@example.test",
   chairman: "chairman@example.test",
   owner: "owner@example.test",
   resident: "resident@example.test",

@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { getCurrentContext } from "@/server/current-building";
 
 /** Who is signed in and their roles in each building. */
@@ -16,9 +17,19 @@ export async function ProfileDetails() {
       </div>
 
       <section aria-labelledby="my-buildings">
-        <h2 id="my-buildings" className="mb-2 text-lg font-semibold">
-          {t("myBuildings")}
-        </h2>
+        <div className="mb-2 flex items-baseline justify-between gap-4">
+          <h2 id="my-buildings" className="text-lg font-semibold">
+            {t("myBuildings")}
+          </h2>
+          {user.isSystemAdmin && (
+            <Link
+              href="/admin/buildings/new"
+              className="text-sm font-medium underline"
+            >
+              {t("addBuilding")}
+            </Link>
+          )}
+        </div>
         {buildings.length === 0 ? (
           <p className="text-muted">{t("noBuildings")}</p>
         ) : (

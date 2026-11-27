@@ -16,4 +16,6 @@
   /* HeroUI's light accent (oklch 62%) gives white button text 3.58:1, below
      AA 4.5:1 (axe on the sign-in page). Darker, same hue. */
   --accent: oklch(54% 0.195 253.83);
+  /* Hover mixes in white by default (4.14:1 with white text): darken instead */
+  --accent-hover: color-mix(in oklab, var(--accent) 88%, black 12%);
 }

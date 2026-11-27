@@ -29,7 +29,7 @@ const meterTemplateItem = z.object({
   location: z.enum(METER_LOCATIONS).nullable().default(null),
 });
 
-const buildingRulesSchema = z.object({
+export const buildingRulesSchema = z.object({
   /** KrtS § 22(1): one vote per apartment unless the statutes say otherwise. */
   votingRule: z.enum(VOTING_RULES).default("per_apartment"),
   /** KrtS § 22(5): how many owners one person may represent; null = no limit. */

@@ -3,6 +3,7 @@
 import type { DbOrTx } from "@/db/client";
 import {
   apartments,
+  buildingRoles,
   buildingRules,
   buildings,
   meters,
@@ -10,6 +11,11 @@ import {
 } from "@/db/schema";
 import type { GeneratedStaircase } from "@/lib/building/layout";
 import { type BuildingRules, defaultBuildingRules } from "@/lib/building/rules";
+import {
+  previewBuilding,
+  rulesFromWizard,
+  type BuildingWizardInput,
+} from "@/lib/building/wizard";
 
 type NewBuilding = typeof buildings.$inferInsert;
 
@@ -80,5 +86,41 @@ export async function createBuildingWithStructure(
     }
 
     return building.id;
+  });
+}
+
+/**
+ * Creates a building from the wizard (src/lib/building/wizard.ts): structure,
+ * rules with the chosen meters and, if asked, the admin as chairman.
+ */
+export async function createBuildingFromWizard(
+  db: DbOrTx,
+  input: BuildingWizardInput,
+  adminId: string,
+): Promise<string> {
+  return db.transaction(async (tx) => {
+    const buildingId = await createBuildingWithStructure(tx, {
+      building: {
+        kuName: input.building.kuName,
+        kuRegCode: input.building.kuRegCode || null,
+        address: input.building.address,
+        builtYear: input.building.builtYear,
+        floors: Math.max(...input.sections.map((s) => s.floors)),
+        hasElevator: input.building.hasElevator,
+        heatingType: input.building.heatingType,
+        source: "manual",
+      },
+      staircases: previewBuilding(input),
+      rules: rulesFromWizard(input),
+    });
+    if (input.makeMeChairman) {
+      await tx.insert(buildingRoles).values({
+        buildingId,
+        userId: adminId,
+        role: "chairman",
+        assignedBy: adminId,
+      });
+    }
+    return buildingId;
   });
 }

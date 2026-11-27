@@ -52,7 +52,8 @@
       "owner": "Omanik",
       "resident": "Elanik"
     },
-    "signOut": "Logi välja"
+    "signOut": "Logi välja",
+    "addBuilding": "Lisa maja"
   },
   "Login": {
     "title": "Sisselogimine",
@@ -87,6 +88,67 @@
     "toLogin": "Sisselogimisele",
     "noToken": "Seadistamine ei ole lubatud: määra .env failis SETUP_TOKEN ja ava sellega /setup?token=….",
     "invalidToken": "See seadistuslink ei kehti. Kontrolli tokenit .env failis."
+  },
+  "Wizard": {
+    "title": "Uus maja",
+    "stepOf": "Samm {step}/{total}",
+    "next": "Edasi",
+    "back": "Tagasi",
+    "create": "Loo maja",
+    "fixFields": "Paranda märgitud väljad.",
+    "invalidValue": "Kontrolli seda väärtust.",
+    "createError": "Maja loomine ebaõnnestus. Kontrolli samme ja proovi uuesti.",
+    "steps": {
+      "info": "KÜ ja maja",
+      "sections": "Sektsioonide tüübid",
+      "staircases": "Trepikojad",
+      "numbering": "Numbrid ja arvestid",
+      "preview": "Eelvaade"
+    },
+    "kuName": "KÜ nimi",
+    "kuRegCode": "Registrikood (8 numbrit, valikuline)",
+    "address": "Aadress",
+    "builtYear": "Ehitusaasta (valikuline)",
+    "hasElevator": "Majas on lift",
+    "heating": "Küte",
+    "heatingTypes": {
+      "unknown": "Määramata",
+      "central": "Kaugküte",
+      "local": "Lokaalne",
+      "other": "Muu"
+    },
+    "sectionsIntro": "Paneelmajade trepikojad korduvad. Kirjelda iga tüüp üks kord, nt A 3 ja B 2 korteriga korrusel.",
+    "section": "Sektsioon {id}",
+    "floors": "Korruseid",
+    "perFloor": "Kortereid korrusel",
+    "addSection": "Lisa sektsiooni tüüp",
+    "remove": "Eemalda",
+    "staircasesIntro": "Vali iga trepikoja sektsiooni tüüp maja järjekorras.",
+    "staircase": "Trepikoda {number}",
+    "sectionOf": "Sektsiooni tüüp",
+    "emptyFloors": "Korrused ilma korteriteta (valikuline)",
+    "emptyFloorsHint": "Nt 1, kui esimesel korrusel on pood; mitu: 1, 2",
+    "addStaircase": "Lisa trepikoda",
+    "numbering": "Korterite numbrid",
+    "continuous": "Läbi kogu maja",
+    "perStaircase": "Iga trepikoda algab uuesti",
+    "start": "Esimene number",
+    "meters": "Arvestid igas korteris",
+    "meterTypes": {
+      "cold_water": "Külm vesi",
+      "hot_water": "Soe vesi",
+      "gas": "Gaas",
+      "heat": "Soojus",
+      "electricity": "Elekter"
+    },
+    "expected": "Teadaolev korterite arv (valikuline, kontrolliks)",
+    "previewIntro": "Kontrolli numbreid. Üksikuid kortereid (nt 12a) saab muuta pärast maja loomist.",
+    "total": "{apartments, plural, one {# korter} other {# korterit}}, {staircases, plural, one {# trepikoda} other {# trepikoda}}",
+    "mismatch": "Oodatud kortereid: {expected}, plaanis: {apartments}.",
+    "staircaseRange": "Trepikoda {number}: korterid {first}–{last}",
+    "staircaseEmpty": "Trepikoda {number}: kortereid pole",
+    "floor": "{floor}. korrus",
+    "makeMeChairman": "Olen selle maja juhatuse esimees"
   },
   "NotFound": {
     "title": "Lehte ei leitud",
