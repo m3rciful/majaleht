@@ -169,17 +169,18 @@ erDiagram
 
 **invitations**
 
-| Поле                     | Тип                                       | Примечание                             |
-| ------------------------ | ----------------------------------------- | -------------------------------------- |
-| id                       | uuid                                      | PK                                     |
-| building_id              | uuid                                      |                                        |
-| email                    | text                                      |                                        |
-| kind                     | enum `building_role` / `apartment_member` | приглашение в правление или в квартиру |
-| role / relation          | enum                                      | роль в доме или связь с квартирой      |
-| apartment_id             | uuid, null                                |                                        |
-| token_hash               | text                                      | в базе хранится только хеш             |
-| expires_at / accepted_at | timestamptz                               |                                        |
-| invited_by               | text                                      | FK users                               |
+| Поле                                  | Тип                                       | Примечание                                                                                  |
+| ------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------- |
+| id                                    | uuid                                      | PK                                                                                          |
+| building_id                           | uuid                                      |                                                                                             |
+| email                                 | text                                      |                                                                                             |
+| kind                                  | enum `building_role` / `apartment_member` | приглашение в правление или в квартиру                                                      |
+| role / relation                       | enum                                      | роль в доме или связь с квартирой                                                           |
+| apartment_id                          | uuid, null                                |                                                                                             |
+| make_representative                   | bool                                      | собственник станет представителем квартиры                                                  |
+| token_hash                            | text                                      | в базе хранится только хеш (SHA-256)                                                        |
+| expires_at / accepted_at / revoked_at | timestamptz                               | ссылка действует 14 дней; новое приглашение тому же человеку на то же место отменяет старое |
+| invited_by                            | text                                      | FK users                                                                                    |
 
 ### Счётчики и показания (näidud)
 

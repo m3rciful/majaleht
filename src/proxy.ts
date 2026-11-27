@@ -14,7 +14,7 @@ import { AUTH_COOKIE_PREFIX } from "./lib/auth-cookie";
 const intl = createMiddleware(routing);
 
 /** Pages that work without signing in (path after the locale). */
-const PUBLIC_PATHS = ["/login", "/setup"];
+const PUBLIC_PATHS = ["/login", "/setup", "/invite"];
 
 export default function proxy(request: NextRequest) {
   const [, locale, ...rest] = request.nextUrl.pathname.split("/");
