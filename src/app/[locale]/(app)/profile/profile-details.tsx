@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { getDb } from "@/db/client";
 import { Link } from "@/i18n/navigation";
 import { getCurrentContext } from "@/server/current-building";
+import { can } from "@/lib/permissions";
 import { getInviteOptions } from "@/server/invite-options";
 
 /** Who is signed in and their roles in each building. */
@@ -10,9 +11,9 @@ export async function ProfileDetails() {
   const { user, buildings, current } = await getCurrentContext();
 
   if (!user) return <p className="text-muted">{t("notSignedIn")}</p>;
-  const mayInvite =
-    current !== null &&
-    (await getInviteOptions(getDb(), user, current.id)).options !== null;
+  const here = current && (await getInviteOptions(getDb(), user, current.id));
+  const mayInvite = !!here?.options;
+  const mayManage = !!here && can(here.access, "building.manage");
 
   return (
     <div className="flex flex-col gap-6">
@@ -26,7 +27,12 @@ export async function ProfileDetails() {
           <h2 id="my-buildings" className="text-lg font-semibold">
             {t("myBuildings")}
           </h2>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap justify-end gap-x-4 gap-y-1">
+            {mayManage && (
+              <Link href="/building" className="text-sm font-medium underline">
+                {t("manageBuilding")}
+              </Link>
+            )}
             {mayInvite && (
               <Link
                 href="/invitations"

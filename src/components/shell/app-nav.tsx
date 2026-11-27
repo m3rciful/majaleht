@@ -8,6 +8,7 @@ import {
   Wrench,
 } from "@gravity-ui/icons";
 import { useTranslations } from "next-intl";
+import { Suspense } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 
 const items = [
@@ -18,20 +19,44 @@ const items = [
   { href: "/profile", key: "profile", Icon: Person },
 ] as const;
 
-function isActive(pathname: string, href: string) {
+function isActive(pathname: string | null, href: string) {
+  if (pathname === null) return false;
   return href === "/"
     ? pathname === "/"
     : pathname === href || pathname.startsWith(`${href}/`);
 }
 
+type Variant = "bottom" | "side";
+
 /**
  * Main navigation. `bottom`: tab bar on phones (hidden from md up);
  * `side`: sidebar on larger screens. Only one is visible (and in the
  * accessibility tree) at a time.
+ *
+ * Under a dynamic param not known at build time (e.g. an apartment id) the
+ * pathname is request data (cacheComponents): the prerendered shell shows the
+ * links without an active one until it is known.
  */
-export function AppNav({ variant }: { variant: "bottom" | "side" }) {
+export function AppNav({ variant }: { variant: Variant }) {
+  return (
+    <Suspense fallback={<NavLinks variant={variant} pathname={null} />}>
+      <ActiveNav variant={variant} />
+    </Suspense>
+  );
+}
+
+function ActiveNav({ variant }: { variant: Variant }) {
+  return <NavLinks variant={variant} pathname={usePathname()} />;
+}
+
+function NavLinks({
+  variant,
+  pathname,
+}: {
+  variant: Variant;
+  pathname: string | null;
+}) {
   const t = useTranslations("Nav");
-  const pathname = usePathname();
 
   if (variant === "bottom") {
     return (

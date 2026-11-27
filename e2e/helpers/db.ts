@@ -53,3 +53,16 @@ export async function inviteResidentToPilot(
   );
   return token;
 }
+
+/** Resets an apartment of the pilot building to how the seed left it. */
+export async function resetPilotApartment(number: string) {
+  await withDb(
+    (sql) => sql`
+      update apartments a set rooms = null, area_m2 = null,
+        share_numerator = null, share_denominator = null,
+        status = 'active', status_changed_at = null, status_changed_by = null
+      from buildings b
+      where b.id = a.building_id and b.ku_reg_code = '80015524'
+        and a.number = ${number}`,
+  );
+}
