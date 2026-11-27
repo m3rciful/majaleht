@@ -1,0 +1,42 @@
+{
+  "name": "KÜ portal",
+  "dockerComposeFile": "compose.yaml",
+  "service": "app",
+  // Unique path per project: Claude keys history and memory by it, and the
+  // Claude folder below is shared by all projects
+  "workspaceFolder": "/workspaces/ku-portal",
+  "shutdownAction": "stopCompose",
+  "remoteUser": "node",
+  // Runs on the host before the container starts: the shared Claude folder
+  // must exist (otherwise Docker creates it as root) and the app image is
+  // built here because Compose cannot build it (see Dockerfile)
+  "initializeCommand": "mkdir -p \"$HOME/.claude-devcontainer\" && docker build -q -t ku-portal-dev-app:local .devcontainer",
+  "containerEnv": { "CLAUDE_CONFIG_DIR": "/home/node/.claude" },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "forwardPorts": [3000, 8025],
+  "portsAttributes": {
+    "3000": { "label": "App", "onAutoForward": "notify" },
+    "8025": { "label": "Mailpit (test e-mails)", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "ms-playwright.playwright",
+        "vitest.explorer",
+        "ms-ossdata.vscode-pgsql",
+        "lokalise.i18n-ally",
+        "usernamehw.errorlens"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" },
+        "typescript.tsdk": "node_modules/typescript/lib"
+      }
+    }
+  }
+}

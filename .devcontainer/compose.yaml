@@ -1,0 +1,76 @@
+# Development environment: app workspace + PostgreSQL + Mailpit (catches e-mails).
+name: ku-portal-dev
+
+services:
+  app:
+    # Built from .devcontainer/Dockerfile by initializeCommand (devcontainer.json);
+    # Compose itself never builds or pulls it.
+    image: ku-portal-dev-app:local
+    pull_policy: never
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/ku-portal:cached
+      - node_modules:/workspaces/ku-portal/node_modules
+      # Uploaded files (documents, fault report photos); kept out of git
+      - storage:/workspaces/ku-portal/storage
+      # Shared Claude folder on the host: login, model, plugins, history.
+      # One login for all dev containers; created by initializeCommand.
+      - ${HOME}/.claude-devcontainer:/home/node/.claude
+      # Caches that survive rebuilds
+      - vscode-extensions:/home/node/.vscode-server/extensions
+      - playwright-cache:/home/node/.cache/ms-playwright
+    environment:
+      # Keeps .claude.json inside the shared folder too
+      CLAUDE_CONFIG_DIR: /home/node/.claude
+      DATABASE_URL: postgres://ku:ku@db:5432/ku
+      TEST_DATABASE_URL: postgres://ku:ku@db:5432/ku_test
+      SMTP_URL: smtp://mailpit:1025
+      MAILPIT_URL: http://mailpit:8025
+      APP_URL: http://localhost:3000
+      STORAGE_DIR: /workspaces/ku-portal/storage
+      # Deadlines such as "readings by the 28th" are local Estonian time
+      TZ: Europe/Tallinn
+      NEXT_TELEMETRY_DISABLED: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    # Dev only: log every statement (docker compose logs db) to spot e.g.
+    # queries without a building_id filter; slow ones are flagged with duration.
+    command:
+      - postgres
+      - -c
+      - timezone=Europe/Tallinn
+      - -c
+      - log_statement=all
+      - -c
+      - log_min_duration_statement=100
+    environment:
+      POSTGRES_USER: ku
+      POSTGRES_PASSWORD: ku
+      POSTGRES_DB: ku
+      TZ: Europe/Tallinn
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ku -d ku"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:v1.34.0
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+
+volumes:
+  node_modules:
+  pgdata:
+  storage:
+  vscode-extensions:
+  playwright-cache:

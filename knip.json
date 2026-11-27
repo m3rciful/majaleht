@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["e2e/**/*.ts"],
+  "ignore": [".claude/**"],
+  "ignoreDependencies": ["@testing-library/user-event"]
+}

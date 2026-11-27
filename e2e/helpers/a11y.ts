@@ -1,0 +1,18 @@
+// Accessibility check with axe-core: residents of all ages use the portal on
+// phones, so every page test should call this. WCAG 2.1 A/AA rules.
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page } from "@playwright/test";
+
+export async function expectNoA11yViolations(page: Page): Promise<void> {
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  // Readable failure: rule id, help text and the offending elements
+  const summary = violations.map((v) => ({
+    rule: v.id,
+    impact: v.impact,
+    help: v.help,
+    targets: v.nodes.map((n) => n.target.join(" ")),
+  }));
+  expect(summary).toEqual([]);
+}

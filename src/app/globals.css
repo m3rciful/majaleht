@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* HeroUI's light `--muted` (oklch 55%) gives 4.43:1 on the page background,
+   below WCAG AA 4.5:1 for small text (found by the axe e2e check). Slightly
+   darker, same hue. The dark theme value already passes. */
+:root,
+.light,
+[data-theme="light"] {
+  --muted: oklch(50% 0.0138 285.94);
+}

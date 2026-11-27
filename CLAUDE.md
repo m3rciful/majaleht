@@ -1,0 +1,55 @@
+@AGENTS.md
+
+# KÜ portal
+
+Open-source web app for an Estonian apartment association (korteriühistu, KÜ).
+Anyone can clone the repo, fill in `.env` and run it for their own KÜ.
+Pilot building: Ahtme mnt 35, Kohtla-Järve (65 apartments, 5 staircases).
+One installation supports multiple buildings (decision Р1): building → staircases → apartments; every query is scoped by `building_id`.
+Everything that depends on a KÜ's statutes or house rules is per-building configuration (`building_rules`), never hard-coded. Buildings are created by a wizard that generates staircases and apartments.
+Planning stage: do not start implementation phases until the user says so.
+
+## Priorities
+
+- Mobile first (most users open it on a phone); desktop must also work. Planned as a PWA.
+- UI languages: Estonian (default), Russian, English.
+- Personal data of residents → GDPR: minimal data, hosting in the EU.
+
+## Stack
+
+- Next.js 16 (App Router, TypeScript, `src/`), output `standalone`
+- HeroUI v3 (`@heroui/react`, `@heroui/styles`) on Tailwind CSS v4 — no Provider needed; compound API (`Card.Header`, …); buttons use `onPress`
+- PostgreSQL 17 (ORM not chosen yet; Drizzle planned)
+- Auth: e-mail login link first (Better Auth planned); Smart-ID/Mobile-ID later
+
+## MVP modules
+
+Announcements (teated), meter readings (näidud), fault reports with photo (rikketeated), documents (dokumendid).
+Roles: system admin → chairman (one per building) → board members (same rights, but cannot manage the board) → owners (several possible; one voting representative per apartment, KrtS § 22(1); owners delegate permissions) → resident. Details in `docs/data-model.md`.
+
+## Dev environment
+
+- Dev container: `.devcontainer/` (app + Postgres + Mailpit), workspace at `/workspaces/ku-portal`, user `node`. The app image is `.devcontainer/Dockerfile` (psql 17, Chromium libraries), built by `initializeCommand` on the host. Inside it: `npm run dev` → http://localhost:3000, test e-mails → http://localhost:8025
+- `DATABASE_URL`, `SMTP_URL`, `APP_URL`, `TEST_DATABASE_URL` (db `ku_test`), `MAILPIT_URL` are set by the dev compose file
+- Time zone is `Europe/Tallinn` (app and db, `TZ`); store timestamps as `timestamptz`, compute deadlines in the building's local time
+- SQL log in dev: every statement is logged by the db container (view from the host: `docker compose -p ku-portal-dev logs -f db`); `psql`/`pg_dump` are v17, connect with `psql "$DATABASE_URL"`
+- Uploaded files in dev: `STORAGE_DIR=/workspaces/ku-portal/storage` (named volume, git-ignored)
+- `npm run check` = lint + format check (Prettier) + typecheck + Vitest + knip (unused files/exports/deps); run it before calling a change done. `npm run format` fixes formatting
+- Vitest projects by file name: `*.test.ts` → `unit` (Node), `*.test.tsx` → `ui` (jsdom, Testing Library + jest-dom, setup in `src/test/setup-ui.ts`). A `db` project (real `ku_test`) comes with Drizzle. `npm run test:coverage` → `coverage/index.html`
+- TypeScript is strict with `noUncheckedIndexedAccess`: `arr[0]` is `T | undefined`, check it
+- Claude hooks (`.claude/hooks/`): every edited file is run through Prettier + `eslint --fix`, remaining lint errors come back right away; any access to `.env*` (except `.env.example`) is blocked, also in Bash
+- `npm run test:e2e` = Playwright (`e2e/`), projects mobile / iphone / desktop, Chromium only; reuses a running `npm run dev`. Every page test also calls `expectNoA11yViolations(page)` (`e2e/helpers/a11y.ts`, axe, WCAG 2.1 AA). `npm run test:e2e:ui` = Playwright UI, `test:e2e:report` = last HTML report
+- E-mails in tests: `e2e/helpers/mailpit.ts` (`uniqueEmail`, `waitForEmail`, `extractLink`) for the login-link flow. Tests run in parallel against one Mailpit: give each test its own `uniqueEmail()`, never clear the whole mailbox
+- `.mcp.json` → `next-devtools-mcp`: runtime errors, logs, routes and route compilation from the dev server (`/_next/mcp`)
+- Claude settings: `~/.claude` in the container is the host folder `~/.claude-devcontainer`, shared by all dev containers (login, model, plugins, history; `CLAUDE_CONFIG_DIR`). Project-wide Claude settings go in `.claude/settings.json` (committed); personal ones in `.claude/settings.local.json` (git-ignored)
+- Production: root `Dockerfile` + `compose.yaml`, config in `.env` (see `.env.example`)
+
+## Docs
+
+- `docs/roadmap.md` — phases and next steps (keep checkboxes up to date)
+- `docs/data-model.md` — data model and permissions; update it when the schema changes
+
+## Conventions
+
+- Building-specific settings come from env/config, never hard-coded.
+- Keep UI texts out of components once i18n is added.
