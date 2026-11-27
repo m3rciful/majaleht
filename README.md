@@ -34,3 +34,10 @@ npm run dev
 - Test e-mails (Mailpit): http://localhost:8025
 
 Stack: Next.js 16, HeroUI v3, Tailwind CSS v4, PostgreSQL.
+
+## License
+
+[GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only).
+You may use, change and host it for any KÜ, also commercially. If you run a
+modified version as a service for others, you must publish your changes under
+the same license.
