@@ -91,18 +91,30 @@ class PermissionError extends Error {
 }
 
 /**
+ * For pages: the signed-in user if they may do `action` in the building
+ * (and apartment), otherwise null (show a 404).
+ */
+export async function getUserWithPermission(
+  buildingId: string,
+  action: BuildingAction | ApartmentAction,
+  apartmentId?: string,
+): Promise<CurrentUser | null> {
+  const user = await getCurrentUser();
+  if (!user) return null;
+  const access = await getBuildingAccess(getDb(), user, buildingId);
+  return can(access, action, apartmentId) ? user : null;
+}
+
+/**
  * For server actions: the signed-in user if they may do `action` in the
  * building (and apartment), otherwise throws.
- * @public Used by the invitation actions (phase 1, step 6b).
  */
 export async function requirePermission(
   buildingId: string,
   action: BuildingAction | ApartmentAction,
   apartmentId?: string,
 ): Promise<CurrentUser> {
-  const user = await getCurrentUser();
+  const user = await getUserWithPermission(buildingId, action, apartmentId);
   if (!user) throw new PermissionError(action);
-  const access = await getBuildingAccess(getDb(), user, buildingId);
-  if (!can(access, action, apartmentId)) throw new PermissionError(action);
   return user;
 }

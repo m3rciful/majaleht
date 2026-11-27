@@ -27,6 +27,7 @@ export const buildingRoleEnum = pgEnum("building_role", BUILDING_ROLES);
 
 /** `vacant`: nobody lives there; skipped in "not submitted" lists and reminders. */
 export const APARTMENT_STATUSES = ["active", "vacant"] as const;
+export type ApartmentStatus = (typeof APARTMENT_STATUSES)[number];
 export const apartmentStatusEnum = pgEnum(
   "apartment_status",
   APARTMENT_STATUSES,
