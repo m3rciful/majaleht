@@ -3,29 +3,21 @@ import { describe, expect, it } from "vitest";
 import { renderWithIntl } from "@/test/intl";
 import Home from "./page";
 
-// Example of a `ui` test: render a component and query it like a user would.
 describe("Home page", () => {
-  it("shows the heading and the MVP modules in English by default", () => {
+  it("shows the announcements section, empty for now", () => {
     renderWithIntl(<Home />);
     expect(
-      screen.getByRole("heading", { level: 1, name: "KÜ portal" }),
+      screen.getByRole("heading", { level: 1, name: "Announcements" }),
     ).toBeInTheDocument();
-    for (const name of [
-      "Announcements",
-      "Meter readings",
-      "Fault reports",
-      "Documents",
-    ]) {
-      expect(screen.getByText(name)).toBeVisible();
-    }
+    expect(screen.getByText(/No announcements yet/)).toBeVisible();
   });
 
   it("is translated to Estonian and Russian", () => {
     const { unmount } = renderWithIntl(<Home />, "et");
-    expect(screen.getByText("Näidud")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Teated" })).toBeVisible();
     unmount();
 
     renderWithIntl(<Home />, "ru");
-    expect(screen.getByText("Показания")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Объявления" })).toBeVisible();
   });
 });

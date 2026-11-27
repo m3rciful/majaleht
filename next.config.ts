@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
+  // Dev-only "N" button: top right, away from the bottom tab bar
+  devIndicators: { position: "top-right" },
   experimental: {
     // app/global-not-found.tsx: 404 for URLs outside the [locale] root layout
     globalNotFound: true,

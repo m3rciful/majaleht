@@ -6,6 +6,8 @@ import { defineRouting } from "next-intl/routing";
 export const routing = defineRouting({
   locales: ["en", "et", "ru"],
   defaultLocale: "en",
+  // The language chosen in the profile is remembered for a year
+  localeCookie: { maxAge: 60 * 60 * 24 * 365 },
 });
 
 export type AppLocale = (typeof routing.locales)[number];

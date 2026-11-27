@@ -25,6 +25,7 @@
     "db:studio": "drizzle-kit studio --host 0.0.0.0"
   },
   "dependencies": {
+    "@gravity-ui/icons": "^2.24.0",
     "@heroui/react": "^3.2.8",
     "@heroui/styles": "^3.2.8",
     "drizzle-orm": "^0.45.4",
