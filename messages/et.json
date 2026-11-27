@@ -74,6 +74,20 @@
       "ignore": "Kui sa ei soovinud sisse logida, jäta see kiri tähelepanuta."
     }
   },
+  "Setup": {
+    "title": "Portaali seadistamine",
+    "intro": "Loo süsteemi administraator. Tema lisab majad ja määrab juhatuse esimehed. Esimeheks saad hiljem ka ise olla.",
+    "name": "Sinu nimi",
+    "nameRequired": "Sisesta oma nimi.",
+    "email": "E-posti aadress",
+    "invalidEmail": "Sisesta korrektne e-posti aadress.",
+    "submit": "Loo administraator",
+    "done": "Valmis. Sisselogimislink saadeti aadressile {email}.",
+    "closed": "Portaal on juba seadistatud.",
+    "toLogin": "Sisselogimisele",
+    "noToken": "Seadistamine ei ole lubatud: määra .env failis SETUP_TOKEN ja ava sellega /setup?token=….",
+    "invalidToken": "See seadistuslink ei kehti. Kontrolli tokenit .env failis."
+  },
   "NotFound": {
     "title": "Lehte ei leitud",
     "description": "Lehte ei ole olemas või see on teisaldatud.",

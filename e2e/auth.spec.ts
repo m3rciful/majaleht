@@ -30,6 +30,12 @@ test.describe("signed out", () => {
     await expectNoA11yViolations(page);
   });
 
+  test("setup is closed once an admin exists (seed)", async ({ page }) => {
+    await page.goto("/en/setup?token=anything");
+    await expect(page.getByText("The portal is already set up.")).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+
   test("an invalid address shows an error", async ({ page }) => {
     await page.goto("/en/login");
     await page.getByLabel("E-mail address").fill("not-an-address");
