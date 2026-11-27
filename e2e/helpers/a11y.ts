@@ -13,6 +13,11 @@ export async function expectNoA11yViolations(page: Page): Promise<void> {
     impact: v.impact,
     help: v.help,
     targets: v.nodes.map((n) => n.target.join(" ")),
+    // Element markup and details (e.g. colors and contrast ratio)
+    nodes: v.nodes.map((n) => ({
+      html: n.html.slice(0, 160),
+      data: n.any.map((check) => check.data).filter(Boolean),
+    })),
   }));
   expect(summary).toEqual([]);
 }

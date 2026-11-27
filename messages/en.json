@@ -52,7 +52,8 @@
       "owner": "Owner",
       "resident": "Resident"
     },
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "addBuilding": "Add a building"
   },
   "Login": {
     "title": "Sign in",
@@ -87,6 +88,67 @@
     "toLogin": "Go to sign-in",
     "noToken": "Setup is not enabled: set SETUP_TOKEN in .env and open /setup?token=… with it.",
     "invalidToken": "This setup link is not valid. Check the token in .env."
+  },
+  "Wizard": {
+    "title": "New building",
+    "stepOf": "Step {step} of {total}",
+    "next": "Next",
+    "back": "Back",
+    "create": "Create building",
+    "fixFields": "Fix the marked fields.",
+    "invalidValue": "Check this value.",
+    "createError": "Could not create the building. Check the steps and try again.",
+    "steps": {
+      "info": "KÜ and building",
+      "sections": "Section types",
+      "staircases": "Staircases",
+      "numbering": "Numbers and meters",
+      "preview": "Preview"
+    },
+    "kuName": "Name of the KÜ",
+    "kuRegCode": "Registry code (8 digits, optional)",
+    "address": "Address",
+    "builtYear": "Year built (optional)",
+    "hasElevator": "The building has an elevator",
+    "heating": "Heating",
+    "heatingTypes": {
+      "unknown": "Not specified",
+      "central": "Central",
+      "local": "Local",
+      "other": "Other"
+    },
+    "sectionsIntro": "Staircases of panel buildings repeat. Describe each type once, e.g. A with 3 and B with 2 apartments per floor.",
+    "section": "Section {id}",
+    "floors": "Floors",
+    "perFloor": "Apartments per floor",
+    "addSection": "Add a section type",
+    "remove": "Remove",
+    "staircasesIntro": "Choose the section type of each staircase, in the order of the building.",
+    "staircase": "Staircase {number}",
+    "sectionOf": "Section type",
+    "emptyFloors": "Floors without apartments (optional)",
+    "emptyFloorsHint": "E.g. 1 for a shop on the ground floor; several: 1, 2",
+    "addStaircase": "Add a staircase",
+    "numbering": "Apartment numbers",
+    "continuous": "Through the whole building",
+    "perStaircase": "Each staircase starts again",
+    "start": "First number",
+    "meters": "Meters in each apartment",
+    "meterTypes": {
+      "cold_water": "Cold water",
+      "hot_water": "Hot water",
+      "gas": "Gas",
+      "heat": "Heat",
+      "electricity": "Electricity"
+    },
+    "expected": "Known number of apartments (optional, for a check)",
+    "previewIntro": "Check the numbers. Single apartments (e.g. 12a) can be changed after the building is created.",
+    "total": "{apartments, plural, one {# apartment} other {# apartments}} in {staircases, plural, one {# staircase} other {# staircases}}",
+    "mismatch": "Expected apartments: {expected}, in the plan: {apartments}.",
+    "staircaseRange": "Staircase {number}: apartments {first}–{last}",
+    "staircaseEmpty": "Staircase {number}: no apartments",
+    "floor": "Floor {floor}",
+    "makeMeChairman": "I am the chairman of this building"
   },
   "NotFound": {
     "title": "Page not found",
