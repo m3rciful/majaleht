@@ -12,12 +12,12 @@ export type CurrentUser = Pick<
 
 const DEV_DEFAULT_EMAIL = "chairman@example.test";
 
-export async function getCurrentUser(
-  db: DbOrTx = getDb(),
-): Promise<CurrentUser | null> {
+export async function getCurrentUser(db?: DbOrTx): Promise<CurrentUser | null> {
+  // Before any database access: `next build` prerenders pages without a
+  // database (NODE_ENV=production, no DATABASE_URL)
   if (process.env.NODE_ENV === "production") return null;
   const email = process.env.DEV_USER_EMAIL ?? DEV_DEFAULT_EMAIL;
-  const [user] = await db
+  const [user] = await (db ?? getDb())
     .select({
       id: users.id,
       name: users.name,

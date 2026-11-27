@@ -18,11 +18,10 @@ export type CurrentContext = {
 
 /** Cached per request: header and page share one database round trip. */
 export const getCurrentContext = cache(async (): Promise<CurrentContext> => {
-  const db = getDb();
-  const user = await getCurrentUser(db);
+  const user = await getCurrentUser();
   if (!user) return { user: null, buildings: [], current: null };
 
-  const buildings = await getUserBuildings(db, user.id);
+  const buildings = await getUserBuildings(getDb(), user.id);
   const chosen = (await cookies()).get(CURRENT_BUILDING_COOKIE)?.value;
   return { user, buildings, current: pickCurrentBuilding(buildings, chosen) };
 });

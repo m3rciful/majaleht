@@ -9,12 +9,11 @@ import { getUserBuildings } from "../user-buildings";
 
 /** Switches the building the user works in (building switcher). */
 export async function selectBuilding(buildingId: string): Promise<void> {
-  const db = getDb();
-  const user = await getCurrentUser(db);
+  const user = await getCurrentUser();
   if (!user) throw new Error("Not signed in");
 
   // Only a building the user belongs to can be chosen
-  const buildings = await getUserBuildings(db, user.id);
+  const buildings = await getUserBuildings(getDb(), user.id);
   if (!buildings.some((b) => b.id === buildingId)) {
     throw new Error("No access to this building");
   }
