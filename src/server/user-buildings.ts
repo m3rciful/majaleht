@@ -25,11 +25,25 @@ export type UserBuilding = {
   apartments: UserApartment[];
 };
 
+/**
+ * `allBuildings`: system admins see every building of the installation (to
+ * appoint chairmen); their content rights still come from their own roles.
+ */
 export async function getUserBuildings(
   db: DbOrTx,
   userId: string,
+  { allBuildings = false }: { allBuildings?: boolean } = {},
 ): Promise<UserBuilding[]> {
-  const [roleRows, memberRows] = await Promise.all([
+  const [allRows, roleRows, memberRows] = await Promise.all([
+    allBuildings
+      ? db
+          .select({
+            id: buildings.id,
+            kuName: buildings.kuName,
+            address: buildings.address,
+          })
+          .from(buildings)
+      : Promise.resolve([]),
     db
       .select({
         id: buildings.id,
@@ -70,6 +84,7 @@ export async function getUserBuildings(
     return building;
   };
 
+  for (const b of allRows) entry(b);
   for (const { role, ...b } of roleRows) entry(b).roles.push(role);
   for (const { number, relation, isVotingRepresentative, ...b } of memberRows) {
     entry(b).apartments.push({ number, relation, isVotingRepresentative });

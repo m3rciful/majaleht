@@ -13,7 +13,9 @@ export async function selectBuilding(buildingId: string): Promise<void> {
   if (!user) throw new Error("Not signed in");
 
   // Only a building the user belongs to can be chosen
-  const buildings = await getUserBuildings(getDb(), user.id);
+  const buildings = await getUserBuildings(getDb(), user.id, {
+    allBuildings: user.isSystemAdmin,
+  });
   if (!buildings.some((b) => b.id === buildingId)) {
     throw new Error("No access to this building");
   }
