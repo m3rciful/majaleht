@@ -9,7 +9,7 @@ import {
   METER_TYPES,
 } from "@/db/schema/enums";
 
-const VOTING_RULES = [
+export const VOTING_RULES = [
   "per_apartment",
   "per_owner",
   "by_share",
@@ -63,3 +63,61 @@ export function parseBuildingRules(value: unknown): BuildingRules {
 /** Rules of a new building: all defaults. */
 export const defaultBuildingRules = (): BuildingRules =>
   buildingRulesSchema.parse({});
+
+/** Category codes the app translates; other categories are names as typed. */
+export const FAULT_CATEGORY_CODES = [
+  "plumbing",
+  "electrical",
+  "heating",
+  "cleaning",
+  "elevator",
+  "other",
+] as const;
+
+/** Whole numbers typed in a form: "" → null. */
+const typedInt = (min: number, max: number) =>
+  z
+    .string()
+    .trim()
+    .transform((s) => (s === "" ? null : /^\d+$/.test(s) ? Number(s) : NaN))
+    .refine((n) => n === null || (n >= min && n <= max), "invalid");
+
+/**
+ * What the board edits on the rules page (strings as typed). Parameters not
+ * listed here (meter template, source document) keep their stored values.
+ */
+export const rulesEditSchema = z.object({
+  votingRule: z.enum(VOTING_RULES),
+  maxRepresentedOwners: typedInt(1, 1000),
+  readingsDeadlineDay: typedInt(1, 31).refine((n) => n !== null, "invalid"),
+  readingsReminderDaysBefore: typedInt(0, 27).refine(
+    (n) => n !== null,
+    "invalid",
+  ),
+  residentDefaultPermissions: z.array(z.enum(MEMBER_PERMISSIONS)),
+  faultCategories: z
+    .array(z.string().trim().min(1).max(40))
+    .min(1, "empty")
+    .max(20)
+    .refine(
+      (list) => new Set(list.map((c) => c.toLowerCase())).size === list.length,
+      "duplicate",
+    ),
+});
+
+export type RulesEditInput = z.input<typeof rulesEditSchema>;
+type RulesEdit = z.output<typeof rulesEditSchema>;
+
+/** Stored rules with the edit applied; checked against the full schema. */
+export function applyRulesEdit(
+  current: BuildingRules,
+  edit: RulesEdit,
+): BuildingRules {
+  return buildingRulesSchema.parse({
+    ...current,
+    ...edit,
+    readingsDeadlineDay: edit.readingsDeadlineDay!,
+    readingsReminderDaysBefore: edit.readingsReminderDaysBefore!,
+    residentDefaultPermissions: [...new Set(edit.residentDefaultPermissions)],
+  });
+}

@@ -237,7 +237,8 @@
     "invite": "Invite to this apartment",
     "inviteIntro": "The person gets an e-mail with a link that is valid for {days, plural, one {# day} other {# days}}.",
     "boardLink": "Board and accountant",
-    "importLink": "Import areas and shares"
+    "importLink": "Import areas and shares",
+    "rulesLink": "Building rules"
   },
   "NotFound": {
     "title": "Page not found",
@@ -297,5 +298,62 @@
       "tooLarge": "The file is too large (at most 512 KB).",
       "unreadable": "The file cannot be read. Upload a CSV file or an Excel .xlsx file."
     }
+  },
+  "Rules": {
+    "title": "Building rules",
+    "back": "All apartments",
+    "intro": "Rules of {address} that the app follows. Set them as the statutes (põhikiri) and house rules say.",
+    "readings": "Meter readings",
+    "deadlineDay": "Deadline: day of the month",
+    "deadlineDayHint": "In a shorter month, the last day of the month.",
+    "reminderDays": "Reminder: days before the deadline",
+    "reminderDaysHint": "0 means no reminder.",
+    "voting": "Voting",
+    "votingRule": "How votes are counted",
+    "votingRules": {
+      "per_apartment": "One vote per apartment",
+      "per_owner": "One vote per owner",
+      "by_share": "By share in common property",
+      "custom": "Set for each apartment"
+    },
+    "votingRuleHints": {
+      "per_apartment": "The default of the Apartment Ownership Act (KrtS § 22(1)).",
+      "per_owner": "An owner has one vote however many apartments they own.",
+      "by_share": "Votes are weighted by each apartment's share.",
+      "custom": "The number of votes is set for each apartment separately."
+    },
+    "maxRepresented": "How many owners one person may represent",
+    "maxRepresentedHint": "By written authorization (KrtS § 22(5)). Leave empty for no limit.",
+    "residents": "Residents",
+    "residentPermissions": "What every resident may do",
+    "residentPermissionsHint": "Owners can give their residents more. Owners always have all of these.",
+    "permissions": {
+      "readings.submit": "Submit meter readings",
+      "faults.create": "Report faults",
+      "documents.owners": "Read documents for owners",
+      "members.invite": "Invite people to the apartment",
+      "billing.view": "See bills",
+      "votes.cast": "Vote for the apartment"
+    },
+    "faults": "Fault reports",
+    "faultCategories": "Categories",
+    "ownCategories": "Your own categories",
+    "categories": {
+      "plumbing": "Plumbing",
+      "electrical": "Electrical",
+      "heating": "Heating",
+      "cleaning": "Cleaning",
+      "elevator": "Elevator",
+      "other": "Other"
+    },
+    "newCategory": "New category",
+    "addCategory": "Add",
+    "removeCategory": "Remove",
+    "removeCategoryLabel": "Remove: {name}",
+    "categoriesEmpty": "Choose at least one category.",
+    "categoriesDuplicate": "Each category only once.",
+    "invalid": "Check the value.",
+    "save": "Save",
+    "saved": "Saved."
   }
 }

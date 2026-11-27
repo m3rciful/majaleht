@@ -53,6 +53,9 @@ async function Apartments() {
           <Link href="/building/import" className="font-medium underline">
             {t("importLink")}
           </Link>
+          <Link href="/building/rules" className="font-medium underline">
+            {t("rulesLink")}
+          </Link>
         </p>
         {missing > 0 && (
           <p className="rounded-lg bg-warning-soft px-3 py-2 text-sm text-warning-soft-foreground">

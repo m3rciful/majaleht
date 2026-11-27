@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { defaultBuildingRules, parseBuildingRules } from "./rules";
+import {
+  applyRulesEdit,
+  defaultBuildingRules,
+  parseBuildingRules,
+  rulesEditSchema,
+} from "./rules";
 
 describe("building rules", () => {
   it("defaults follow KrtS and the pilot building", () => {
@@ -31,5 +36,54 @@ describe("building rules", () => {
     expect(() =>
       parseBuildingRules({ residentDefaultPermissions: ["admin.all"] }),
     ).toThrow();
+  });
+});
+
+describe("rules edit", () => {
+  const input = {
+    votingRule: "per_owner",
+    maxRepresentedOwners: "",
+    readingsDeadlineDay: " 25 ",
+    readingsReminderDaysBefore: "2",
+    residentDefaultPermissions: ["readings.submit", "readings.submit"],
+    faultCategories: ["plumbing", " Parking "],
+  };
+
+  it("turns the typed values into rules and keeps the other parameters", () => {
+    const current = {
+      ...defaultBuildingRules(),
+      meterTemplate: [{ type: "heat" as const, location: null }],
+    };
+    const rules = applyRulesEdit(current, rulesEditSchema.parse(input));
+    expect(rules).toEqual({
+      ...current,
+      votingRule: "per_owner",
+      maxRepresentedOwners: null,
+      readingsDeadlineDay: 25,
+      readingsReminderDaysBefore: 2,
+      residentDefaultPermissions: ["readings.submit"],
+      faultCategories: ["plumbing", "Parking"],
+    });
+  });
+
+  it("reports invalid fields", () => {
+    const paths = (patch: object) => {
+      const r = rulesEditSchema.safeParse({ ...input, ...patch });
+      return r.success ? [] : r.error.issues.map((i) => i.path.join("."));
+    };
+    expect(paths({ readingsDeadlineDay: "" })).toEqual(["readingsDeadlineDay"]);
+    expect(paths({ readingsDeadlineDay: "32" })).toEqual([
+      "readingsDeadlineDay",
+    ]);
+    expect(paths({ readingsReminderDaysBefore: "-1" })).toEqual([
+      "readingsReminderDaysBefore",
+    ]);
+    expect(paths({ maxRepresentedOwners: "0" })).toEqual([
+      "maxRepresentedOwners",
+    ]);
+    expect(paths({ faultCategories: [] })).toEqual(["faultCategories"]);
+    expect(paths({ faultCategories: ["Lift", "lift "] })).toEqual([
+      "faultCategories",
+    ]);
   });
 });

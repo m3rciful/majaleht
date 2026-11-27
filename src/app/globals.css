@@ -18,4 +18,7 @@
   --accent: oklch(54% 0.195 253.83);
   /* Hover mixes in white by default (4.14:1 with white text): darken instead */
   --accent-hover: color-mix(in oklab, var(--accent) 88%, black 12%);
+  /* HeroUI's light danger (oklch 65%) gives invalid field labels and errors
+     3.27:1 on the page background (axe on the rules page). Darker, same hue. */
+  --danger: oklch(52% 0.2 25.74);
 }

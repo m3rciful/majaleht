@@ -100,3 +100,23 @@ export async function addPilotPerson(
     }
   });
 }
+
+/** The stored rules of the pilot building (to restore them after a test). */
+export async function getPilotRules(): Promise<unknown> {
+  return withDb(async (sql) => {
+    const [row] = await sql<{ rules: unknown }[]>`
+      select r.rules from building_rules r
+      join buildings b on b.id = r.building_id
+      where b.ku_reg_code = '80015524'`;
+    return row?.rules;
+  });
+}
+
+export async function setPilotRules(rules: unknown) {
+  await withDb(
+    (sql) => sql`
+      update building_rules r set rules = ${sql.json(rules as never)}
+      from buildings b
+      where b.id = r.building_id and b.ku_reg_code = '80015524'`,
+  );
+}
