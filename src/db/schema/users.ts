@@ -4,7 +4,7 @@ import { localeEnum } from "./enums";
 /**
  * People who can log in. The first block of columns is the Better Auth user
  * model (text ids, emailVerified, image); the rest are our own fields.
- * Sessions, accounts and verifications are added together with Better Auth.
+ * Sessions, accounts and verifications: ./auth.ts.
  */
 export const users = pgTable("users", {
   id: text().primaryKey(),

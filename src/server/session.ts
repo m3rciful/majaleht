@@ -1,31 +1,29 @@
-// The signed-in user. TEMPORARY until e-mail login (phase 1, step 4):
-// in development a seed user stands in (DEV_USER_EMAIL, default: the
-// chairman); in production nobody is signed in yet.
-import { eq } from "drizzle-orm";
-import { getDb, type DbOrTx } from "@/db/client";
-import { users } from "@/db/schema";
+// The signed-in user, from the Better Auth session cookie.
+import { headers } from "next/headers";
+import type { users } from "@/db/schema";
+import { getAuth } from "./auth";
 
 export type CurrentUser = Pick<
   typeof users.$inferSelect,
   "id" | "name" | "email" | "locale" | "isSystemAdmin"
 >;
 
-const DEV_DEFAULT_EMAIL = "chairman@example.test";
+/**
+ * `null` when nobody is signed in or the user was deactivated.
+ * Reads request headers first: a dynamic API, so `next build` never reaches
+ * the database here (render inside <Suspense>).
+ */
+export async function getCurrentUser(): Promise<CurrentUser | null> {
+  const requestHeaders = await headers();
+  const session = await getAuth().api.getSession({ headers: requestHeaders });
+  if (!session || session.user.isActive === false) return null;
 
-export async function getCurrentUser(db?: DbOrTx): Promise<CurrentUser | null> {
-  // Before any database access: `next build` prerenders pages without a
-  // database (NODE_ENV=production, no DATABASE_URL)
-  if (process.env.NODE_ENV === "production") return null;
-  const email = process.env.DEV_USER_EMAIL ?? DEV_DEFAULT_EMAIL;
-  const [user] = await (db ?? getDb())
-    .select({
-      id: users.id,
-      name: users.name,
-      email: users.email,
-      locale: users.locale,
-      isSystemAdmin: users.isSystemAdmin,
-    })
-    .from(users)
-    .where(eq(users.email, email));
-  return user ?? null;
+  const { id, name, email, locale, isSystemAdmin } = session.user;
+  return {
+    id,
+    name,
+    email,
+    locale: (locale ?? "en") as CurrentUser["locale"],
+    isSystemAdmin: isSystemAdmin ?? false,
+  };
 }

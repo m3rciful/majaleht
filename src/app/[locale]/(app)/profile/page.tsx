@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 import { LanguageSwitcher } from "@/components/shell/language-switcher";
 import { ProfileDetails } from "./profile-details";
+import { SignOutButton } from "./sign-out-button";
 
 export default function ProfilePage() {
   const t = useTranslations("Profile");
@@ -14,6 +15,9 @@ export default function ProfilePage() {
         <ProfileDetails />
       </Suspense>
       <LanguageSwitcher />
+      <div>
+        <SignOutButton />
+      </div>
     </div>
   );
 }

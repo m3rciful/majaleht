@@ -68,6 +68,7 @@ Stack: Next.js 16, HeroUI v3, Tailwind CSS v4, PostgreSQL 17, Drizzle ORM, next-
 | Playwright UI          | http://localhost:8081        |
 | Playwright report      | http://localhost:9323        |
 
+Sign in at http://localhost:3000/en/login with a seed address, then open the link from Mailpit (http://localhost:8025).
 Seed logins (fictional people, all `@example.test`): `admin`, `chairman`, `board1`, `board2`, `accountant`, `owner`, `resident`.
 
 ## License

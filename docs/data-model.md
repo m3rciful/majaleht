@@ -114,7 +114,7 @@ erDiagram
 | is_system_admin | bool                    |                                    |
 | is_active       | bool                    |                                    |
 
-Better Auth добавляет свои служебные таблицы: `session`, `account` и `verification`.
+Служебные таблицы Better Auth: `sessions` (сессии входа), `accounts` (способы входа; для ссылки по почте не нужны, пригодятся для Smart-ID) и `verifications` (одноразовые ссылки для входа, хранятся в виде хеша). Ссылка действует 15 минут и срабатывает один раз; сессия — 30 дней.
 
 **building_roles**: building_id, user_id, role (`chairman` / `board_member` / `accountant`), assigned_by, created_at. Ограничение: в доме только один `chairman` (частичный уникальный индекс).
 
