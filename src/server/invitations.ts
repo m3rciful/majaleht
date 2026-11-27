@@ -1,8 +1,9 @@
 // Invitations (docs/data-model.md): create, look up by token, accept.
 // No session or permission checks here: the server actions do that
-// (src/server/actions/invitations.ts) with `invitationPermission`.
+// (src/server/actions/invitations.ts) with `invitationPermission`
+// (src/lib/invitations.ts).
 import { createHash, randomBytes } from "node:crypto";
-import { and, eq, gt, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, sql } from "drizzle-orm";
 import type { DbOrTx } from "@/db/client";
 import {
   apartmentMembers,
@@ -15,34 +16,9 @@ import {
   type Locale,
   type MemberRelation,
 } from "@/db/schema";
-import type { ApartmentAction, BuildingAction } from "@/lib/permissions";
+import type { InvitationTarget } from "@/lib/invitations";
 
 export const INVITATION_DAYS = 14;
-
-export type InvitationTarget =
-  | { kind: "building_role"; role: BuildingRole }
-  | {
-      kind: "apartment_member";
-      relation: MemberRelation;
-      apartmentId: string;
-      makeRepresentative?: boolean;
-    };
-
-/** The permission needed to send an invitation (src/lib/permissions.ts). */
-export function invitationPermission(target: InvitationTarget): {
-  action: BuildingAction | ApartmentAction;
-  apartmentId?: string;
-} {
-  if (target.kind === "building_role") {
-    if (target.role === "chairman") return { action: "chairman.assign" };
-    if (target.role === "board_member") return { action: "board.manage" };
-    return { action: "building.manage" }; // accountant
-  }
-  // Owners are managed by the board; residents by owners (and the board)
-  return target.relation === "owner"
-    ? { action: "building.manage" }
-    : { action: "members.invite", apartmentId: target.apartmentId };
-}
 
 const hashToken = (token: string) =>
   createHash("sha256").update(token).digest("hex");
@@ -317,4 +293,88 @@ export async function acceptInvitation(
       .where(eq(invitations.id, invitation.id));
     return { email: invitation.email, userId };
   });
+}
+
+const pending = and(
+  isNull(invitations.acceptedAt),
+  isNull(invitations.revokedAt),
+  gt(invitations.expiresAt, sql`now()`),
+);
+
+export type PendingInvitation = {
+  id: string;
+  email: string;
+  target: InvitationTarget;
+  apartmentNumber: string | null;
+  expiresAt: Date;
+};
+
+function toTarget(row: {
+  kind: "building_role" | "apartment_member";
+  role: BuildingRole | null;
+  relation: MemberRelation | null;
+  apartmentId: string | null;
+}): InvitationTarget {
+  return row.kind === "building_role"
+    ? { kind: "building_role", role: row.role! }
+    : {
+        kind: "apartment_member",
+        relation: row.relation!,
+        apartmentId: row.apartmentId!,
+      };
+}
+
+/** Invitations of a building that can still be accepted, newest first. */
+export async function listPendingInvitations(
+  db: DbOrTx,
+  buildingId: string,
+): Promise<PendingInvitation[]> {
+  const rows = await db
+    .select({
+      id: invitations.id,
+      email: invitations.email,
+      kind: invitations.kind,
+      role: invitations.role,
+      relation: invitations.relation,
+      apartmentId: invitations.apartmentId,
+      apartmentNumber: apartments.number,
+      expiresAt: invitations.expiresAt,
+    })
+    .from(invitations)
+    .leftJoin(apartments, eq(apartments.id, invitations.apartmentId))
+    .where(and(eq(invitations.buildingId, buildingId), pending))
+    .orderBy(desc(invitations.createdAt));
+  return rows.map((r) => ({
+    id: r.id,
+    email: r.email,
+    target: toTarget(r),
+    apartmentNumber: r.apartmentNumber,
+    expiresAt: r.expiresAt,
+  }));
+}
+
+/** A pending invitation's building and target (to check who may revoke it). */
+export async function findPendingInvitation(
+  db: DbOrTx,
+  id: string,
+): Promise<{ buildingId: string; target: InvitationTarget } | null> {
+  const [row] = await db
+    .select({
+      buildingId: invitations.buildingId,
+      kind: invitations.kind,
+      role: invitations.role,
+      relation: invitations.relation,
+      apartmentId: invitations.apartmentId,
+    })
+    .from(invitations)
+    .where(and(eq(invitations.id, id), pending));
+  return row ? { buildingId: row.buildingId, target: toTarget(row) } : null;
+}
+
+/** Cancels a pending invitation: its link stops working. */
+export async function revokeInvitation(db: DbOrTx, id: string) {
+  await db
+    .update(invitations)
+    .set({ revokedAt: new Date() })
+    .where(and(eq(invitations.id, id), pending));
 }

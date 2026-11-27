@@ -1,13 +1,18 @@
 import { getTranslations } from "next-intl/server";
+import { getDb } from "@/db/client";
 import { Link } from "@/i18n/navigation";
 import { getCurrentContext } from "@/server/current-building";
+import { getInviteOptions } from "@/server/invite-options";
 
 /** Who is signed in and their roles in each building. */
 export async function ProfileDetails() {
   const t = await getTranslations("Profile");
-  const { user, buildings } = await getCurrentContext();
+  const { user, buildings, current } = await getCurrentContext();
 
   if (!user) return <p className="text-muted">{t("notSignedIn")}</p>;
+  const mayInvite =
+    current !== null &&
+    (await getInviteOptions(getDb(), user, current.id)).options !== null;
 
   return (
     <div className="flex flex-col gap-6">
@@ -21,14 +26,24 @@ export async function ProfileDetails() {
           <h2 id="my-buildings" className="text-lg font-semibold">
             {t("myBuildings")}
           </h2>
-          {user.isSystemAdmin && (
-            <Link
-              href="/admin/buildings/new"
-              className="text-sm font-medium underline"
-            >
-              {t("addBuilding")}
-            </Link>
-          )}
+          <div className="flex gap-4">
+            {mayInvite && (
+              <Link
+                href="/invitations"
+                className="text-sm font-medium underline"
+              >
+                {t("invitePeople")}
+              </Link>
+            )}
+            {user.isSystemAdmin && (
+              <Link
+                href="/admin/buildings/new"
+                className="text-sm font-medium underline"
+              >
+                {t("addBuilding")}
+              </Link>
+            )}
+          </div>
         </div>
         {buildings.length === 0 ? (
           <p className="text-muted">{t("noBuildings")}</p>

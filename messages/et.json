@@ -53,7 +53,8 @@
       "resident": "Elanik"
     },
     "signOut": "Logi välja",
-    "addBuilding": "Lisa maja"
+    "addBuilding": "Lisa maja",
+    "invitePeople": "Kutsu inimesi"
   },
   "Login": {
     "title": "Sisselogimine",
@@ -171,6 +172,27 @@
     "used": "See kutse on juba vastu võetud.",
     "revoked": "See kutse on tühistatud.",
     "toLogin": "Sisselogimisele"
+  },
+  "Invitations": {
+    "title": "Kutsed",
+    "intro": "Kutsu inimesi aadressile {address}. Nad saavad e-kirja lingiga, mis kehtib {days, plural, one {# päev} other {# päeva}}.",
+    "noBuilding": "Te ei kuulu veel ühessegi majja.",
+    "notAllowed": "Teil ei ole õigust sellesse majja kedagi kutsuda.",
+    "email": "E-post",
+    "emailInvalid": "Sisestage kehtiv e-posti aadress.",
+    "as": "Kutsu rollis",
+    "apartment": "Korter",
+    "apartmentRequired": "Valige korter.",
+    "makeRepresentative": "Määra korteri hääletavaks esindajaks",
+    "send": "Saada kutse",
+    "sent": "Kutse saadeti aadressile {email}.",
+    "alreadyMember": "Sellel inimesel on see roll juba olemas.",
+    "error": "Kutset ei õnnestunud saata. Proovige uuesti.",
+    "pending": "Ootel kutsed",
+    "noPending": "Ootel kutseid ei ole.",
+    "validUntil": "Kehtib kuni {date}",
+    "revoke": "Tühista",
+    "revokeLabel": "Tühista kutse aadressile {email}"
   },
   "NotFound": {
     "title": "Lehte ei leitud",

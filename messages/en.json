@@ -53,7 +53,8 @@
       "resident": "Resident"
     },
     "signOut": "Sign out",
-    "addBuilding": "Add a building"
+    "addBuilding": "Add a building",
+    "invitePeople": "Invite people"
   },
   "Login": {
     "title": "Sign in",
@@ -171,6 +172,27 @@
     "used": "This invitation was already accepted.",
     "revoked": "This invitation was cancelled.",
     "toLogin": "Go to sign-in"
+  },
+  "Invitations": {
+    "title": "Invitations",
+    "intro": "Invite people to {address}. They get an e-mail with a link that is valid for {days, plural, one {# day} other {# days}}.",
+    "noBuilding": "You do not belong to any building yet.",
+    "notAllowed": "You cannot invite anyone to this building.",
+    "email": "E-mail",
+    "emailInvalid": "Enter a valid e-mail address.",
+    "as": "Invite as",
+    "apartment": "Apartment",
+    "apartmentRequired": "Choose an apartment.",
+    "makeRepresentative": "Make them the voting representative of the apartment",
+    "send": "Send the invitation",
+    "sent": "Invitation sent to {email}.",
+    "alreadyMember": "This person already has this role.",
+    "error": "The invitation could not be sent. Try again.",
+    "pending": "Pending invitations",
+    "noPending": "No pending invitations.",
+    "validUntil": "Valid until {date}",
+    "revoke": "Cancel",
+    "revokeLabel": "Cancel the invitation for {email}"
   },
   "NotFound": {
     "title": "Page not found",

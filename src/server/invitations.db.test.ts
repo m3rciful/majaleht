@@ -17,8 +17,10 @@ import {
   acceptInvitation,
   createInvitation,
   findInvitation,
-  invitationPermission,
+  findPendingInvitation,
   InvitationNotValidError,
+  listPendingInvitations,
+  revokeInvitation,
 } from "./invitations";
 
 describe("invitations", () => {
@@ -246,32 +248,54 @@ describe("invitations", () => {
     const [user] = await tx.select().from(users).where(eq(users.id, old.id));
     expect(user?.isActive).toBe(true);
   });
-});
 
-describe("invitationPermission", () => {
-  test("maps each target to the permission of the table", () => {
-    expect(
-      invitationPermission({ kind: "building_role", role: "chairman" }),
-    ).toEqual({ action: "chairman.assign" });
-    expect(
-      invitationPermission({ kind: "building_role", role: "board_member" }),
-    ).toEqual({ action: "board.manage" });
-    expect(
-      invitationPermission({ kind: "building_role", role: "accountant" }),
-    ).toEqual({ action: "building.manage" });
-    expect(
-      invitationPermission({
-        kind: "apartment_member",
-        relation: "owner",
-        apartmentId: "a",
-      }),
-    ).toEqual({ action: "building.manage" });
-    expect(
-      invitationPermission({
+  test("pending invitations: listed, revoked, then gone", async ({ tx }) => {
+    const { buildingId, apartments } = await createBuilding(tx);
+    const chairman = await createUser(tx);
+    const created = await createInvitation(tx, {
+      buildingId,
+      email: "resident@example.test",
+      target: {
         kind: "apartment_member",
         relation: "resident",
-        apartmentId: "a",
-      }),
-    ).toEqual({ action: "members.invite", apartmentId: "a" });
+        apartmentId: apartments[2]!.id,
+      },
+      invitedBy: chairman.id,
+    });
+    const accepted = await createInvitation(tx, {
+      buildingId,
+      email: "accountant@example.test",
+      target: { kind: "building_role", role: "accountant" },
+      invitedBy: chairman.id,
+    });
+    await acceptInvitation(
+      tx,
+      accepted.status === "created" ? accepted.token : "",
+      { name: "Accountant", locale: "en" },
+    );
+
+    const list = await listPendingInvitations(tx, buildingId);
+    expect(list).toMatchObject([
+      {
+        email: "resident@example.test",
+        apartmentNumber: "3",
+        target: {
+          kind: "apartment_member",
+          relation: "resident",
+          apartmentId: apartments[2]!.id,
+        },
+      },
+    ]);
+    const id = list[0]!.id;
+    expect(await findPendingInvitation(tx, id)).toEqual({
+      buildingId,
+      target: list[0]!.target,
+    });
+
+    await revokeInvitation(tx, id);
+    expect(await listPendingInvitations(tx, buildingId)).toEqual([]);
+    expect(await findPendingInvitation(tx, id)).toBeNull();
+    const token = created.status === "created" ? created.token : "";
+    expect((await findInvitation(tx, token))?.state).toBe("revoked");
   });
 });

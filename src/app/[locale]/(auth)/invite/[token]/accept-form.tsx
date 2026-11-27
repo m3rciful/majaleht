@@ -28,7 +28,7 @@ export function AcceptForm({
     return (
       <p
         role="status"
-        className="rounded-lg bg-success-soft px-3 py-2 text-success-soft-foreground"
+        className="rounded-lg bg-success-soft px-3 py-2 text-foreground"
       >
         {t("accepted", { email: state.email })}
       </p>
