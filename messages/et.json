@@ -3,27 +3,55 @@
     "title": "KÜ portaal",
     "description": "Korteriühistu veebirakendus"
   },
+  "Nav": {
+    "label": "Peamenüü",
+    "skipToContent": "Liigu sisu juurde",
+    "home": "Avaleht",
+    "readings": "Näidud",
+    "faults": "Rikked",
+    "documents": "Dokumendid",
+    "profile": "Profiil"
+  },
+  "Header": {
+    "appName": "KÜ portaal",
+    "switchBuilding": "Maja"
+  },
   "Home": {
-    "title": "KÜ portaal",
-    "subtitle": "Korteriühistu veebirakendus",
+    "announcements": "Teated",
+    "noAnnouncements": "Teateid veel ei ole. Juhatuse teadaanded ilmuvad siia."
+  },
+  "Modules": {
     "comingSoon": "Varsti",
-    "modules": {
-      "announcements": {
-        "title": "Teated",
-        "description": "Juhatuse teadaanded elanikele"
-      },
-      "readings": {
-        "title": "Näidud",
-        "description": "Arvestite näitude esitamine"
-      },
-      "faults": {
-        "title": "Rikketeated",
-        "description": "Probleemist teatamine koos fotoga"
-      },
-      "documents": {
-        "title": "Dokumendid",
-        "description": "Põhikiri, koosolekute protokollid"
-      }
+    "readings": {
+      "title": "Arvestite näidud",
+      "description": "Siin saad igal kuul esitada vee- ja gaasiarvesti näidud."
+    },
+    "faults": {
+      "title": "Rikketeated",
+      "description": "Teata majas olevast probleemist koos fotoga."
+    },
+    "documents": {
+      "title": "Dokumendid",
+      "description": "Sinu maja põhikiri, kodukord ja koosolekute protokollid."
+    }
+  },
+  "Profile": {
+    "title": "Profiil",
+    "language": "Keel",
+    "notSignedIn": "Sa ei ole sisse logitud.",
+    "devUser": "Arendusrežiim: sisse logitud testkasutajana {email}.",
+    "noBuildings": "Sa ei kuulu veel ühessegi majja.",
+    "myBuildings": "Minu majad",
+    "apartment": "Korter {number}",
+    "votingRepresentative": "hääleõiguslik esindaja",
+    "roles": {
+      "chairman": "Juhatuse esimees",
+      "board_member": "Juhatuse liige",
+      "accountant": "Raamatupidaja"
+    },
+    "relations": {
+      "owner": "Omanik",
+      "resident": "Elanik"
     }
   },
   "NotFound": {

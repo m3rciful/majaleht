@@ -3,27 +3,55 @@
     "title": "KÜ portal",
     "description": "Web app for apartment associations"
   },
+  "Nav": {
+    "label": "Main navigation",
+    "skipToContent": "Skip to content",
+    "home": "Home",
+    "readings": "Readings",
+    "faults": "Faults",
+    "documents": "Documents",
+    "profile": "Profile"
+  },
+  "Header": {
+    "appName": "KÜ portal",
+    "switchBuilding": "Building"
+  },
   "Home": {
-    "title": "KÜ portal",
-    "subtitle": "Web app for apartment associations",
+    "announcements": "Announcements",
+    "noAnnouncements": "No announcements yet. Notices from the board will appear here."
+  },
+  "Modules": {
     "comingSoon": "Coming soon",
-    "modules": {
-      "announcements": {
-        "title": "Announcements",
-        "description": "Notices from the board to residents"
-      },
-      "readings": {
-        "title": "Meter readings",
-        "description": "Submit your meter readings"
-      },
-      "faults": {
-        "title": "Fault reports",
-        "description": "Report a problem with a photo"
-      },
-      "documents": {
-        "title": "Documents",
-        "description": "Statutes, meeting minutes"
-      }
+    "readings": {
+      "title": "Meter readings",
+      "description": "Submit your water and gas meter readings here every month."
+    },
+    "faults": {
+      "title": "Fault reports",
+      "description": "Report a problem in the building, with a photo."
+    },
+    "documents": {
+      "title": "Documents",
+      "description": "Statutes, house rules and meeting minutes of your building."
+    }
+  },
+  "Profile": {
+    "title": "Profile",
+    "language": "Language",
+    "notSignedIn": "You are not signed in.",
+    "devUser": "Development mode: signed in as the seed user {email}.",
+    "noBuildings": "You do not belong to any building yet.",
+    "myBuildings": "My buildings",
+    "apartment": "Apartment {number}",
+    "votingRepresentative": "voting representative",
+    "roles": {
+      "chairman": "Chairman of the board",
+      "board_member": "Board member",
+      "accountant": "Accountant"
+    },
+    "relations": {
+      "owner": "Owner",
+      "resident": "Resident"
     }
   },
   "NotFound": {

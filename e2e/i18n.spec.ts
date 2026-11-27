@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { expectNoA11yViolations } from "./helpers/a11y";
 
-const headings = { en: "KÜ portal", et: "KÜ portaal", ru: "Портал KÜ" };
+// h1 of the home page (announcements)
+const headings = { en: "Announcements", et: "Teated", ru: "Объявления" };
 
 test.describe("languages", () => {
   test("/ redirects to English by default", async ({ browser }) => {

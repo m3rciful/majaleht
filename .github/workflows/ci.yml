@@ -85,6 +85,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      # Pilot building with seed users: the app shell tests sign in as one
+      - run: npm run db:migrate && npm run db:seed
       # Playwright starts `npm run dev` itself (webServer in playwright.config.ts)
       - run: npm run test:e2e
       - name: Upload Playwright report
