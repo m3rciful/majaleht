@@ -1,13 +1,15 @@
 // Apartments of a building for the board (phase 1, step 7). No permission
 // checks here: the pages and actions check `building.manage`.
-import { and, asc, eq, isNull, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, notInArray, sql } from "drizzle-orm";
 import type { DbOrTx } from "@/db/client";
 import {
   apartmentMembers,
   apartments,
+  memberPermissions,
   staircases,
   users,
   type ApartmentStatus,
+  type MemberPermission,
   type MemberRelation,
 } from "@/db/schema";
 import type { ApartmentEdit } from "@/lib/building/apartment";
@@ -89,10 +91,13 @@ export type ApartmentDetails = Omit<ApartmentRow, "owners" | "residents"> & {
   members: {
     /** apartment_members.id */
     id: string;
+    userId: string;
     name: string;
     email: string;
     relation: MemberRelation;
     isVotingRepresentative: boolean;
+    /** Given by an owner (member_permissions), without building defaults. */
+    permissions: MemberPermission[];
   }[];
 };
 
@@ -122,6 +127,7 @@ export async function getApartment(
   const members = await db
     .select({
       id: apartmentMembers.id,
+      userId: apartmentMembers.userId,
       name: users.name,
       email: users.email,
       relation: apartmentMembers.relation,
@@ -136,7 +142,30 @@ export async function getApartment(
       ),
     )
     .orderBy(asc(apartmentMembers.relation), asc(users.name));
-  return { ...row, members };
+  const granted =
+    members.length === 0
+      ? []
+      : await db
+          .select({
+            memberId: memberPermissions.memberId,
+            permission: memberPermissions.permission,
+          })
+          .from(memberPermissions)
+          .where(
+            inArray(
+              memberPermissions.memberId,
+              members.map((m) => m.id),
+            ),
+          );
+  return {
+    ...row,
+    members: members.map((m) => ({
+      ...m,
+      permissions: granted
+        .filter((g) => g.memberId === m.id)
+        .map((g) => g.permission),
+    })),
+  };
 }
 
 /** Saves the edit; a status change records when and by whom. */
@@ -166,11 +195,13 @@ export async function findActiveMember(
 ): Promise<{
   apartmentId: string;
   buildingId: string;
+  userId: string;
   relation: MemberRelation;
 } | null> {
   const [row] = await db
     .select({
       apartmentId: apartmentMembers.apartmentId,
+      userId: apartmentMembers.userId,
       buildingId: apartments.buildingId,
       relation: apartmentMembers.relation,
     })
@@ -256,5 +287,38 @@ export async function endMembership(
       }
     }
     return true;
+  });
+}
+
+/** Replaces the permissions an owner gave to a member. */
+export async function setMemberPermissions(
+  db: DbOrTx,
+  memberId: string,
+  permissions: MemberPermission[],
+  grantedBy: string,
+): Promise<void> {
+  await db.transaction(async (tx) => {
+    await tx
+      .delete(memberPermissions)
+      .where(
+        and(
+          eq(memberPermissions.memberId, memberId),
+          permissions.length === 0
+            ? undefined
+            : notInArray(memberPermissions.permission, permissions),
+        ),
+      );
+    if (permissions.length > 0) {
+      await tx
+        .insert(memberPermissions)
+        .values(
+          permissions.map((permission) => ({
+            memberId,
+            permission,
+            grantedBy,
+          })),
+        )
+        .onConflictDoNothing();
+    }
   });
 }

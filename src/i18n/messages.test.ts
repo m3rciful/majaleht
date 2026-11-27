@@ -39,6 +39,21 @@ function argumentsOf(message: string): string[] {
 const reference = flatten(en);
 const others = { et: flatten(et), ru: flatten(ru) };
 
+/** Keys at every level; next-intl reads "." in a key as nesting. */
+function keysOf(messages: Messages): string[] {
+  return Object.entries(messages).flatMap(([key, value]) =>
+    typeof value === "string" ? [key] : [key, ...keysOf(value)],
+  );
+}
+
+describe("message keys", () => {
+  it("contain no dots", () => {
+    for (const messages of [en, et, ru]) {
+      expect(keysOf(messages).filter((k) => k.includes("."))).toEqual([]);
+    }
+  });
+});
+
 describe.each(Object.entries(others))("messages/%s.json", (_, messages) => {
   it("has the same keys as en.json", () => {
     expect(Object.keys(messages).sort()).toEqual(Object.keys(reference).sort());

@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import {
   can,
+  grantablePermissions,
   type ApartmentAction,
   type BuildingAccess,
   type BuildingAction,
@@ -188,5 +189,62 @@ describe("can(): other apartments", () => {
     const strict = { ...personas.resident, residentDefaults: [] };
     expect(can(strict, "readings.submit", OWN)).toBe(false);
     expect(can(strict, "announcements.read")).toBe(true);
+  });
+});
+
+describe("grantablePermissions(): what one may give to residents", () => {
+  const table: Record<Persona, string[]> = {
+    resident: [],
+    // Only what they have: their defaults and what the owner gave
+    trustedResident: [
+      "readings.submit",
+      "faults.create",
+      "documents.owners",
+      "members.invite",
+      "votes.cast",
+    ],
+    // The apartment's vote is the representative's to give
+    owner: [
+      "readings.submit",
+      "faults.create",
+      "documents.owners",
+      "members.invite",
+      "billing.view",
+    ],
+    representative: [
+      "readings.submit",
+      "faults.create",
+      "documents.owners",
+      "members.invite",
+      "billing.view",
+      "votes.cast",
+    ],
+    // The board helps with access, but never gives a vote or bills
+    board: [
+      "readings.submit",
+      "faults.create",
+      "documents.owners",
+      "members.invite",
+    ],
+    chairman: [
+      "readings.submit",
+      "faults.create",
+      "documents.owners",
+      "members.invite",
+    ],
+    accountant: [],
+    admin: [],
+    stranger: [],
+  };
+  for (const persona of ALL) {
+    it(persona, () => {
+      expect(grantablePermissions(personas[persona], OWN)).toEqual(
+        table[persona],
+      );
+    });
+  }
+
+  it("members give nothing in other apartments", () => {
+    expect(grantablePermissions(personas.owner, OTHER)).toEqual([]);
   });
 });

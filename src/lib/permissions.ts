@@ -2,10 +2,11 @@
 // Pure: the caller loads the user's access to a building (src/server/access.ts)
 // and asks `can(access, action, apartmentId?)`. Every server action and route
 // handler checks permissions on the server.
-import type {
-  BuildingRole,
-  MemberPermission,
-  MemberRelation,
+import {
+  MEMBER_PERMISSIONS,
+  type BuildingRole,
+  type MemberPermission,
+  type MemberRelation,
 } from "@/db/schema/enums";
 
 type Membership = {
@@ -119,3 +120,38 @@ export function can(
       );
   }
 }
+
+/** What the board may give to residents of any apartment: no vote, no bills. */
+const BOARD_GRANTABLE: readonly MemberPermission[] = [
+  "readings.submit",
+  "faults.create",
+  "documents.owners",
+  "members.invite",
+];
+
+/**
+ * Permissions the user may give to residents of an apartment: only those
+ * they have there themselves (owners: all), and only with `members.invite`.
+ * The caller also refuses changing one's own permissions and owners'.
+ */
+export function grantablePermissions(
+  access: BuildingAccess,
+  apartmentId: string,
+): MemberPermission[] {
+  if (!can(access, "members.invite", apartmentId)) return [];
+  const membership = access.memberships.find(
+    (m) => m.apartmentId === apartmentId,
+  );
+  return MEMBER_PERMISSIONS.filter(
+    (p) =>
+      (membership && memberHas(access, membership, p)) ||
+      (isBoard(access) && BOARD_GRANTABLE.includes(p)),
+  );
+}
+
+/** Message key of a permission ("readings.submit" → "readings_submit"):
+ *  next-intl reads "." in a key as nesting. */
+export const permissionKey = <P extends MemberPermission>(p: P) =>
+  p.replace(".", "_") as P extends `${infer A}.${infer B}`
+    ? `${A}_${B}`
+    : never;

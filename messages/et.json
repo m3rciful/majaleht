@@ -327,14 +327,6 @@
     "residents": "Elanikud",
     "residentPermissions": "Mida iga elanik võib teha",
     "residentPermissionsHint": "Omanikud saavad oma elanikele rohkem õigusi anda. Omanikel on need õigused alati.",
-    "permissions": {
-      "readings.submit": "Esitada arvestite näite",
-      "faults.create": "Teatada riketest",
-      "documents.owners": "Lugeda omanike dokumente",
-      "members.invite": "Kutsuda inimesi korterisse",
-      "billing.view": "Näha arveid",
-      "votes.cast": "Hääletada korteri eest"
-    },
     "faults": "Rikketeated",
     "faultCategories": "Kategooriad",
     "ownCategories": "Oma kategooriad",
@@ -355,5 +347,29 @@
     "invalid": "Kontrolli väärtust.",
     "save": "Salvesta",
     "saved": "Salvestatud."
+  },
+  "Permissions": {
+    "readings_submit": "Esitada arvestite näite",
+    "faults_create": "Teatada riketest",
+    "documents_owners": "Lugeda omanike dokumente",
+    "members_invite": "Kutsuda inimesi korterisse",
+    "billing_view": "Näha arveid",
+    "votes_cast": "Hääletada korteri eest"
+  },
+  "Apartment": {
+    "title": "Korter {number}",
+    "you": "sina",
+    "edit": "Muuda korteri andmeid",
+    "alsoMay": "Võib ka: {list}",
+    "permissionsLabel": "Mida {name} veel võib teha",
+    "savePermissions": "Salvesta õigused",
+    "saved": "Salvestatud.",
+    "remove": "Eemalda korterist",
+    "removeLabel": "Eemalda korterist: {name}",
+    "removeHeading": "Kas eemaldada {name}?",
+    "removeBody": "Kasuta seda, kui inimene on korterist {number} välja kolinud. Ta kaotab ligipääsu korterile; kirje jääb ajalukku.",
+    "invite": "Kutsu elanik",
+    "defaults": "Iga elanik võib: {list} (maja reeglid).",
+    "kept": "Lisaks on: {list} (andis keegi, kelle otsust sa muuta ei saa)."
   }
 }
