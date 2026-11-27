@@ -22,7 +22,13 @@ export async function requestLoginLink(
   // Old e-mails to this address would be picked up instead of the new one
   await deleteEmailsTo(email);
   await page.goto(`/${locale}/login`);
-  await page.getByLabel(/e-mail|e-posti|e-mail/i).fill(email);
+  // On a cold dev server the page hydrates late; text typed before that is
+  // reset (the field is controlled by React Aria). Wait for the scripts and
+  // check the value is still there before submitting.
+  await page.waitForLoadState("networkidle");
+  const field = page.getByLabel(/e-mail|e-posti/i);
+  await field.fill(email);
+  await expect(field).toHaveValue(email);
   await page.getByRole("button", { name: /link|lingi|ссылку/i }).click();
   await expect(page.getByRole("status")).toBeVisible();
 

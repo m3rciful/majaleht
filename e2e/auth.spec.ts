@@ -38,6 +38,7 @@ test.describe("signed out", () => {
 
   test("an invalid address shows an error", async ({ page }) => {
     await page.goto("/en/login");
+    await page.waitForLoadState("networkidle"); // hydrated, see helpers/auth.ts
     await page.getByLabel("E-mail address").fill("not-an-address");
     await page.getByRole("button", { name: "Send sign-in link" }).click();
     await expect(page.getByText("Enter a valid e-mail address.")).toBeVisible();
@@ -48,6 +49,7 @@ test.describe("signed out", () => {
   }) => {
     const stranger = uniqueEmail("stranger");
     await page.goto("/en/login");
+    await page.waitForLoadState("networkidle"); // hydrated, see helpers/auth.ts
     await page.getByLabel("E-mail address").fill(stranger);
     await page.getByRole("button", { name: "Send sign-in link" }).click();
     await expect(page.getByRole("status")).toContainText(stranger);
