@@ -14,16 +14,20 @@ const APARTMENT: Record<string, string> = {
 test.describe("people of an apartment", () => {
   let number = "";
   let emails: string[] = [];
+  let anna = "";
+  let boris = "";
   test.beforeEach(async ({}, testInfo) => {
     number = APARTMENT[testInfo.project.name] ?? "7";
     emails = [uniqueEmail("anna"), uniqueEmail("boris"), uniqueEmail("guest")];
-    const project = testInfo.project.name;
-    await addPilotPerson(emails[0]!, `Anna ${project}`, {
+    // Unique: leftovers of an interrupted run must not match
+    anna = `Anna ${emails[0]!.slice(5, 13)}`;
+    boris = `Boris ${emails[1]!.slice(6, 14)}`;
+    await addPilotPerson(emails[0]!, anna, {
       apartmentNumber: number,
       relation: "owner",
       representative: true,
     });
-    await addPilotPerson(emails[1]!, `Boris ${project}`, {
+    await addPilotPerson(emails[1]!, boris, {
       apartmentNumber: number,
       relation: "owner",
     });
@@ -34,9 +38,7 @@ test.describe("people of an apartment", () => {
 
   test("the board changes the representative, removes an owner and invites", async ({
     page,
-  }, testInfo) => {
-    const anna = `Anna ${testInfo.project.name}`;
-    const boris = `Boris ${testInfo.project.name}`;
+  }) => {
     const person = (name: string) =>
       page.getByRole("listitem").filter({ hasText: name });
 
@@ -93,18 +95,18 @@ test.describe("people of an apartment", () => {
 
 test.describe("board and accountant", () => {
   let email = "";
-  test.beforeEach(async ({}, testInfo) => {
+  let name = "";
+  test.beforeEach(async () => {
     email = uniqueEmail("board");
-    await addPilotPerson(email, `Board ${testInfo.project.name}`, {
-      role: "board_member",
-    });
+    // Unique: leftovers of an interrupted run must not match
+    name = `Board ${email.slice(6, 14)}`;
+    await addPilotPerson(email, name, { role: "board_member" });
   });
   test.afterEach(async () => {
     await deleteUserByEmail(email);
   });
 
-  test("the chairman removes a board member", async ({ page }, testInfo) => {
-    const name = `Board ${testInfo.project.name}`;
+  test("the chairman removes a board member", async ({ page }) => {
     await page.goto("/en/building");
     await page.getByRole("link", { name: "Board and accountant" }).click();
     await expect(

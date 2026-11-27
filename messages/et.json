@@ -236,7 +236,8 @@
     "noRepresentative": "Korteril pole hääleõiguslikku esindajat. Vali üks omanikest.",
     "invite": "Kutsu sellesse korterisse",
     "inviteIntro": "Inimene saab e-kirja lingiga, mis kehtib {days, plural, one {# päev} other {# päeva}}.",
-    "boardLink": "Juhatus ja raamatupidaja"
+    "boardLink": "Juhatus ja raamatupidaja",
+    "importLink": "Impordi pinnad ja osad"
   },
   "NotFound": {
     "title": "Lehte ei leitud",
@@ -257,5 +258,44 @@
     "removeLabel": "Eemalda rollist: {name}, {role}",
     "removeHeading": "Kas eemaldada {name} rollist?",
     "removeBody": "Tal ei ole enam selle rolli ({role}) õigusi. Tema kortereid see ei mõjuta."
+  },
+  "Import": {
+    "title": "Pindade ja osade import",
+    "back": "Kõik korterid",
+    "intro": "Laadi üles CSV- või Exceli (.xlsx) fail, kus iga rida on üks korter: korteri number ning tubade arv, pind (m²) ja kaasomandi osa (543/40000 või lugeja ja nimetaja kahes veerus). Tühjad lahtrid jäävad muutmata.",
+    "template": "Laadi praegused andmed alla CSV-na",
+    "templateHint": "Täida, salvesta ja laadi siia üles. Sobib ka oma tabel: veerud tuntakse ära nende nimede järgi eesti, vene või inglise keeles.",
+    "file": "Fail",
+    "noFile": "Vali fail.",
+    "check": "Kontrolli faili",
+    "preview": "Eelvaade",
+    "summary": "{changes, plural, =0 {Midagi ei muutu.} one {Muutub # korter.} other {Muutub # korterit.}} {unchanged, plural, =0 {} one {# on juba sama.} other {# on juba samad.}}",
+    "hasErrors": "Paranda need read failis ja kontrolli uuesti. Kuni vead on alles, midagi ei salvestata.",
+    "line": "Rida {line}: {message}",
+    "apartment": "Korter {number}",
+    "change": "{field}: {before} → {after}",
+    "empty": "—",
+    "area": "{area} m²",
+    "apply": "{count, plural, one {Salvesta # korter} other {Salvesta # korterit}}",
+    "applied": "{count, plural, one {# korter uuendatud.} other {# korterit uuendatud.}}",
+    "fields": {
+      "rooms": "Tube",
+      "areaM2": "Pind",
+      "share": "Osa",
+      "shareNumerator": "Osa lugeja",
+      "shareDenominator": "Osa nimetaja"
+    },
+    "errors": {
+      "noHeader": "Päiserida ei leitud: failis peab olema korteri numbri veerg (korter, nr, number, квартира).",
+      "noColumns": "Pole midagi importida: lisa tubade, pinna või osa veerg.",
+      "noRows": "Failis pole korterite ridu.",
+      "missingNumber": "korteri number puudub",
+      "duplicate": "see korter on failis juba eespool",
+      "invalid": "{field}: kontrolli väärtust",
+      "shareIncomplete": "{field}: osa mõlemad pooled on vajalikud",
+      "unknownApartment": "sellist korterit selles majas pole",
+      "tooLarge": "Fail on liiga suur (kuni 512 KB).",
+      "unreadable": "Faili ei saa lugeda. Laadi üles CSV-fail või Exceli .xlsx-fail."
+    }
   }
 }
