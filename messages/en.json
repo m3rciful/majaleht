@@ -226,11 +226,36 @@
     "saved": "Saved.",
     "people": "People",
     "noPeople": "Nobody is linked to this apartment yet.",
-    "representative": "voting representative"
+    "representative": "voting representative",
+    "makeRepresentative": "Make voting representative",
+    "makeRepresentativeLabel": "Make voting representative: {name}",
+    "removeMember": "Remove from the apartment",
+    "removeMemberLabel": "Remove from the apartment: {name}",
+    "removeMemberHeading": "Remove {name}?",
+    "removeMemberBody": "Use this when the person has moved out of apartment {number} or sold it. They lose access to the apartment; the record stays in the history with today's date.",
+    "noRepresentative": "The apartment has no voting representative. Choose one of the owners.",
+    "invite": "Invite to this apartment",
+    "inviteIntro": "The person gets an e-mail with a link that is valid for {days, plural, one {# day} other {# days}}.",
+    "boardLink": "Board and accountant"
   },
   "NotFound": {
     "title": "Page not found",
     "description": "The page does not exist or has been moved.",
     "home": "Go to the home page"
+  },
+  "Common": {
+    "cancel": "Cancel"
+  },
+  "Board": {
+    "title": "Board and accountant",
+    "back": "All apartments",
+    "intro": "People with a role in {address}.",
+    "empty": "Nobody has a role in this building yet.",
+    "hint": "A new board member, accountant or chairman is added by invitation.",
+    "invite": "Invite people",
+    "remove": "Remove from the role",
+    "removeLabel": "Remove from the role: {name}, {role}",
+    "removeHeading": "Remove {name} from the role?",
+    "removeBody": "They will no longer have the rights of this role ({role}). Their apartments are not affected."
   }
 }

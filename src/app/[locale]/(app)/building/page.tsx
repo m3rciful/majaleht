@@ -46,6 +46,11 @@ async function Apartments() {
             apartments: all.length,
           })}
         </p>
+        <p>
+          <Link href="/building/board" className="font-medium underline">
+            {t("boardLink")}
+          </Link>
+        </p>
         {missing > 0 && (
           <p className="rounded-lg bg-warning-soft px-3 py-2 text-sm text-warning-soft-foreground">
             {t("missing", { count: missing })}
