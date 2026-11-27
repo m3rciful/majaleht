@@ -13,6 +13,9 @@
   "initializeCommand": "mkdir -p \"$HOME/.claude-devcontainer\" && docker build -q -t ku-portal-dev-app:local .devcontainer",
   "containerEnv": { "CLAUDE_CONFIG_DIR": "/home/node/.claude" },
   "postCreateCommand": "bash .devcontainer/post-create.sh",
+  // Extensions (Vitest, ESLint) start only after npm ci has finished;
+  // otherwise they load a half-installed node_modules and fail
+  "waitFor": "postCreateCommand",
   "forwardPorts": [3000, 8025],
   "portsAttributes": {
     "3000": { "label": "App", "onAutoForward": "notify" },

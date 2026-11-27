@@ -19,6 +19,8 @@ services:
       # Caches that survive rebuilds
       - vscode-extensions:/home/node/.vscode-server/extensions
       - playwright-cache:/home/node/.cache/ms-playwright
+      # GitHub CLI login (`gh auth login`), survives container rebuilds
+      - gh-config:/home/node/.config/gh
     environment:
       # Keeps .claude.json inside the shared folder too
       CLAUDE_CONFIG_DIR: /home/node/.claude
@@ -74,3 +76,4 @@ volumes:
   storage:
   vscode-extensions:
   playwright-cache:
+  gh-config:

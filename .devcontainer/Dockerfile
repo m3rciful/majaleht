@@ -14,6 +14,17 @@ RUN install -d /usr/share/postgresql-common/pgdg \
  && apt-get install -y -qq --no-install-recommends postgresql-client-17 \
  && rm -rf /var/lib/apt/lists/*
 
+# GitHub CLI (PRs, CI runs and logs). Official apt repo of cli.github.com.
+# Login once with `gh auth login`; kept in the gh-config volume.
+RUN curl -fsSL -o /usr/share/keyrings/githubcli-archive-keyring.gpg \
+      https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+ && chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg \
+ && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+      > /etc/apt/sources.list.d/github-cli.list \
+ && apt-get update -qq \
+ && apt-get install -y -qq --no-install-recommends gh \
+ && rm -rf /var/lib/apt/lists/*
+
 # System libraries for headless Chromium (Playwright). Keep the version in sync
 # with @playwright/test in package-lock.json; the browser itself is downloaded
 # by post-create.sh into the playwright-cache volume.
@@ -29,6 +40,7 @@ RUN mkdir -p \
       /home/node/.claude \
       /home/node/.vscode-server/extensions \
       /home/node/.cache/ms-playwright \
- && chown -R node:node /home/node/.claude /home/node/.vscode-server /home/node/.cache
+      /home/node/.config/gh \
+ && chown -R node:node /home/node/.claude /home/node/.vscode-server /home/node/.cache /home/node/.config
 
 ENV CLAUDE_CONFIG_DIR=/home/node/.claude
