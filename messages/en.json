@@ -39,7 +39,6 @@
     "title": "Profile",
     "language": "Language",
     "notSignedIn": "You are not signed in.",
-    "devUser": "Development mode: signed in as the seed user {email}.",
     "noBuildings": "You do not belong to any building yet.",
     "myBuildings": "My buildings",
     "apartment": "Apartment {number}",
@@ -52,6 +51,27 @@
     "relations": {
       "owner": "Owner",
       "resident": "Resident"
+    },
+    "signOut": "Sign out"
+  },
+  "Login": {
+    "title": "Sign in",
+    "intro": "Enter your e-mail address. We will send you a link to sign in, no password needed.",
+    "email": "E-mail address",
+    "submit": "Send sign-in link",
+    "invalidEmail": "Enter a valid e-mail address.",
+    "sent": "Check your e-mail. If {email} belongs to an account, a sign-in link is on its way. The link is valid for 15 minutes.",
+    "sendAgain": "Use another address",
+    "closed": "Only residents invited by the board can sign in.",
+    "linkError": "The sign-in link has expired or was already used. Request a new one."
+  },
+  "Email": {
+    "loginLink": {
+      "subject": "Your sign-in link",
+      "intro": "Open this link to sign in to the KÜ portal:",
+      "button": "Sign in",
+      "expires": "The link is valid for {minutes} minutes and works once.",
+      "ignore": "If you did not ask to sign in, ignore this e-mail."
     }
   },
   "NotFound": {

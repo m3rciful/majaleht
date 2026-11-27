@@ -15,6 +15,13 @@
       "when": 1795779416741,
       "tag": "0001_users_locale_default_en",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795789484247,
+      "tag": "0002_auth_tables",
+      "breakpoints": true
     }
   ]
 }

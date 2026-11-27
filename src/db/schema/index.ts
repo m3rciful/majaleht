@@ -3,6 +3,7 @@
 // `npm run db:migrate`. Keep docs/data-model.md in sync.
 export * from "./enums";
 export * from "./users";
+export * from "./auth";
 export * from "./buildings";
 export * from "./members";
 export * from "./meters";

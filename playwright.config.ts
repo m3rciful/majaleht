@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const baseURL = process.env.E2E_BASE_URL ?? "http://localhost:3000";
+const chairman = "e2e/.auth/chairman.json";
 
 export default defineConfig({
   testDir: "./e2e",
@@ -13,6 +14,9 @@ export default defineConfig({
     process.env.CI ? ["github"] : ["list"],
     ["html", { open: "never" }],
   ],
+  // The dev server compiles a page on its first request (slow on a cold
+  // start, as in CI): give assertions more time than the default 5 s
+  expect: { timeout: 15_000 },
   use: {
     baseURL,
     trace: "retain-on-failure",
@@ -20,13 +24,29 @@ export default defineConfig({
   },
   // Mobile first: phones are the main target, desktop must still work.
   // All projects use Chromium (only browser installed in the container).
+  // Tests run signed in as the seed chairman unless they choose another
+  // session (storageStateFor in e2e/helpers/auth.ts) or none.
   projects: [
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
+    { name: "setup", testMatch: /auth\.setup\.ts/ },
+    {
+      name: "mobile",
+      use: { ...devices["Pixel 7"], storageState: chairman },
+      dependencies: ["setup"],
+    },
     {
       name: "iphone",
-      use: { ...devices["iPhone 15"], browserName: "chromium" },
+      use: {
+        ...devices["iPhone 15"],
+        browserName: "chromium",
+        storageState: chairman,
+      },
+      dependencies: ["setup"],
     },
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    {
+      name: "desktop",
+      use: { ...devices["Desktop Chrome"], storageState: chairman },
+      dependencies: ["setup"],
+    },
   ],
   // Reuses an already running `npm run dev`, otherwise starts one
   webServer: {

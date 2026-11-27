@@ -49,6 +49,17 @@ export async function waitForEmail(
   throw new Error(`No e-mail to ${to} within ${timeoutMs} ms`);
 }
 
+/** Checks that no e-mail to `to` arrives within `waitMs`. */
+export async function expectNoEmail(to: string, waitMs = 3_000) {
+  const query = encodeURIComponent(`to:"${to}"`);
+  await new Promise((r) => setTimeout(r, waitMs));
+  const res = await fetch(`${MAILPIT_URL}/api/v1/search?query=${query}`);
+  const { messages } = (await res.json()) as { messages: MessageSummary[] };
+  if (messages.length > 0) {
+    throw new Error(`Expected no e-mail to ${to}, got ${messages.length}`);
+  }
+}
+
 /** Extracts the first link that starts with `prefix` (e.g. APP_URL) from an e-mail. */
 export function extractLink(text: string, prefix: string): string {
   const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

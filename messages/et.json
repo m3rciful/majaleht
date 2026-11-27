@@ -39,7 +39,6 @@
     "title": "Profiil",
     "language": "Keel",
     "notSignedIn": "Sa ei ole sisse logitud.",
-    "devUser": "Arendusrežiim: sisse logitud testkasutajana {email}.",
     "noBuildings": "Sa ei kuulu veel ühessegi majja.",
     "myBuildings": "Minu majad",
     "apartment": "Korter {number}",
@@ -52,6 +51,27 @@
     "relations": {
       "owner": "Omanik",
       "resident": "Elanik"
+    },
+    "signOut": "Logi välja"
+  },
+  "Login": {
+    "title": "Sisselogimine",
+    "intro": "Sisesta oma e-posti aadress. Saadame sulle lingi sisselogimiseks, parooli pole vaja.",
+    "email": "E-posti aadress",
+    "submit": "Saada sisselogimislink",
+    "invalidEmail": "Sisesta korrektne e-posti aadress.",
+    "sent": "Vaata oma e-posti. Kui aadressiga {email} on seotud konto, on sisselogimislink teel. Link kehtib 15 minutit.",
+    "sendAgain": "Kasuta teist aadressi",
+    "closed": "Sisse saavad logida ainult juhatuse kutsutud elanikud.",
+    "linkError": "Sisselogimislink on aegunud või juba kasutatud. Telli uus link."
+  },
+  "Email": {
+    "loginLink": {
+      "subject": "Sinu sisselogimislink",
+      "intro": "KÜ portaali sisselogimiseks ava see link:",
+      "button": "Logi sisse",
+      "expires": "Link kehtib {minutes} minutit ja töötab ühe korra.",
+      "ignore": "Kui sa ei soovinud sisse logida, jäta see kiri tähelepanuta."
     }
   },
   "NotFound": {

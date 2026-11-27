@@ -5,12 +5,12 @@ import { Link } from "@/i18n/navigation";
 export default function NotFound() {
   const t = useTranslations("NotFound");
   return (
-    <div className="py-4">
+    <main id="main" className="mx-auto w-full max-w-md px-4 py-10">
       <h1 className="mb-2 text-2xl font-semibold">{t("title")}</h1>
       <p className="mb-6 text-muted">{t("description")}</p>
       <Link href="/" className="text-accent underline">
         {t("home")}
       </Link>
-    </div>
+    </main>
   );
 }

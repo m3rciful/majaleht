@@ -13,11 +13,6 @@ export async function ProfileDetails() {
       <div>
         <p className="text-lg font-medium">{user.name}</p>
         <p className="text-muted">{user.email}</p>
-        {process.env.NODE_ENV !== "production" && (
-          <p className="mt-3 rounded-lg bg-warning-soft px-3 py-2 text-sm text-warning-soft-foreground">
-            {t("devUser", { email: user.email })}
-          </p>
-        )}
       </div>
 
       <section aria-labelledby="my-buildings">

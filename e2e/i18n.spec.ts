@@ -1,12 +1,16 @@
 import { expect, test } from "@playwright/test";
 import { expectNoA11yViolations } from "./helpers/a11y";
+import { storageStateFor } from "./helpers/auth";
+
+// Signed in, so the redirect ends on the page and not on /login
+const storageState = storageStateFor("chairman");
 
 // h1 of the home page (announcements)
 const headings = { en: "Announcements", et: "Teated", ru: "Объявления" };
 
 test.describe("languages", () => {
   test("/ redirects to English by default", async ({ browser }) => {
-    const context = await browser.newContext({ locale: "fr-FR" });
+    const context = await browser.newContext({ locale: "fr-FR", storageState });
     const page = await context.newPage();
     await page.goto("/");
     await expect(page).toHaveURL(/\/en$/);
@@ -20,7 +24,10 @@ test.describe("languages", () => {
     test(`/ follows the browser language (${browserLocale})`, async ({
       browser,
     }) => {
-      const context = await browser.newContext({ locale: browserLocale });
+      const context = await browser.newContext({
+        locale: browserLocale,
+        storageState,
+      });
       const page = await context.newPage();
       await page.goto("/");
       await expect(page).toHaveURL(new RegExp(`/${locale}$`));
@@ -32,7 +39,7 @@ test.describe("languages", () => {
     browser,
     baseURL,
   }) => {
-    const context = await browser.newContext({ locale: "en-US" });
+    const context = await browser.newContext({ locale: "en-US", storageState });
     await context.addCookies([
       { name: "NEXT_LOCALE", value: "ru", url: baseURL! },
     ]);
