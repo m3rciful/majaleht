@@ -6,7 +6,7 @@ One installation serves one building.
 > Status: early development.
 
 Planned features: announcements, meter readings, fault reports with photos, documents.
-Languages: Estonian, Russian, English.
+Languages: English (default), Estonian, Russian.
 
 ## Run it for your building
 

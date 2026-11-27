@@ -1,0 +1,34 @@
+{
+  "Metadata": {
+    "title": "KÜ portal",
+    "description": "Web app for apartment associations"
+  },
+  "Home": {
+    "title": "KÜ portal",
+    "subtitle": "Web app for apartment associations",
+    "comingSoon": "Coming soon",
+    "modules": {
+      "announcements": {
+        "title": "Announcements",
+        "description": "Notices from the board to residents"
+      },
+      "readings": {
+        "title": "Meter readings",
+        "description": "Submit your meter readings"
+      },
+      "faults": {
+        "title": "Fault reports",
+        "description": "Report a problem with a photo"
+      },
+      "documents": {
+        "title": "Documents",
+        "description": "Statutes, meeting minutes"
+      }
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page does not exist or has been moved.",
+    "home": "Go to the home page"
+  }
+}

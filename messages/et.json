@@ -1,0 +1,34 @@
+{
+  "Metadata": {
+    "title": "KÜ portaal",
+    "description": "Korteriühistu veebirakendus"
+  },
+  "Home": {
+    "title": "KÜ portaal",
+    "subtitle": "Korteriühistu veebirakendus",
+    "comingSoon": "Varsti",
+    "modules": {
+      "announcements": {
+        "title": "Teated",
+        "description": "Juhatuse teadaanded elanikele"
+      },
+      "readings": {
+        "title": "Näidud",
+        "description": "Arvestite näitude esitamine"
+      },
+      "faults": {
+        "title": "Rikketeated",
+        "description": "Probleemist teatamine koos fotoga"
+      },
+      "documents": {
+        "title": "Dokumendid",
+        "description": "Põhikiri, koosolekute protokollid"
+      }
+    }
+  },
+  "NotFound": {
+    "title": "Lehte ei leitud",
+    "description": "Lehte ei ole olemas või see on teisaldatud.",
+    "home": "Avalehele"
+  }
+}
