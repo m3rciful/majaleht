@@ -64,9 +64,14 @@ export async function ProfileDetails() {
                     <li key={role}>{t(`roles.${role}`)}</li>
                   ))}
                   {b.apartments.map((a) => (
-                    <li key={`${a.number}-${a.relation}`}>
+                    <li key={a.id}>
                       {t(`relations.${a.relation}`)},{" "}
-                      {t("apartment", { number: a.number })}
+                      <Link
+                        href={`/apartment/${a.id}`}
+                        className="font-medium underline"
+                      >
+                        {t("apartment", { number: a.number })}
+                      </Link>
                       {a.isVotingRepresentative &&
                         ` (${t("votingRepresentative")})`}
                     </li>

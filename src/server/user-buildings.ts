@@ -12,6 +12,7 @@ import {
 } from "@/db/schema";
 
 type UserApartment = {
+  id: string;
   number: string;
   relation: MemberRelation;
   isVotingRepresentative: boolean;
@@ -59,6 +60,7 @@ export async function getUserBuildings(
         id: buildings.id,
         kuName: buildings.kuName,
         address: buildings.address,
+        apartmentId: apartments.id,
         number: apartments.number,
         relation: apartmentMembers.relation,
         isVotingRepresentative: apartmentMembers.isVotingRepresentative,
@@ -86,8 +88,19 @@ export async function getUserBuildings(
 
   for (const b of allRows) entry(b);
   for (const { role, ...b } of roleRows) entry(b).roles.push(role);
-  for (const { number, relation, isVotingRepresentative, ...b } of memberRows) {
-    entry(b).apartments.push({ number, relation, isVotingRepresentative });
+  for (const {
+    apartmentId,
+    number,
+    relation,
+    isVotingRepresentative,
+    ...b
+  } of memberRows) {
+    entry(b).apartments.push({
+      id: apartmentId,
+      number,
+      relation,
+      isVotingRepresentative,
+    });
   }
 
   return [...result.values()].sort((x, y) => x.kuName.localeCompare(y.kuName));

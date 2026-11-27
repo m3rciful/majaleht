@@ -8,6 +8,7 @@ import {
   findActiveMember,
   getApartment,
   listBuildingApartments,
+  setMemberPermissions,
   setVotingRepresentative,
   updateApartment,
 } from "./apartments";
@@ -124,6 +125,7 @@ describe("apartments", () => {
     expect(await findActiveMember(tx, owner.id)).toEqual({
       apartmentId: id,
       buildingId,
+      userId: owner.userId,
       relation: "owner",
     });
 
@@ -178,5 +180,34 @@ describe("apartments", () => {
     await owner(two);
     await endMembership(tx, rep2.id);
     expect(await active(two)).toEqual([]);
+  });
+
+  test("member permissions are replaced as a set", async ({ tx }) => {
+    const { apartments: rows } = await createBuilding(tx);
+    const id = rows[0]!.id;
+    const owner = await createUser(tx);
+    const resident = await addMember(tx, {
+      apartmentId: id,
+      relation: "resident",
+    });
+    const permissions = async () =>
+      (await getApartment(tx, id))!.members[0]!.permissions.sort();
+
+    await setMemberPermissions(
+      tx,
+      resident.id,
+      ["members.invite", "documents.owners"],
+      owner.id,
+    );
+    expect(await permissions()).toEqual(["documents.owners", "members.invite"]);
+    await setMemberPermissions(
+      tx,
+      resident.id,
+      ["documents.owners", "votes.cast"],
+      owner.id,
+    );
+    expect(await permissions()).toEqual(["documents.owners", "votes.cast"]);
+    await setMemberPermissions(tx, resident.id, [], owner.id);
+    expect(await permissions()).toEqual([]);
   });
 });

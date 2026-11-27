@@ -21,6 +21,7 @@ import {
   type BuildingRules,
   type RulesEditInput,
 } from "@/lib/building/rules";
+import { permissionKey } from "@/lib/permissions";
 import { updateRulesAction } from "@/server/actions/building-rules";
 
 type TextFieldName =
@@ -37,6 +38,7 @@ export function RulesForm({
   rules: BuildingRules;
 }) {
   const t = useTranslations("Rules");
+  const permissionName = useTranslations("Permissions");
   const [text, setText] = useState<Record<TextFieldName, string>>({
     maxRepresentedOwners: rules.maxRepresentedOwners?.toString() ?? "",
     readingsDeadlineDay: String(rules.readingsDeadlineDay),
@@ -175,7 +177,7 @@ export function RulesForm({
                 <Checkbox.Control>
                   <Checkbox.Indicator />
                 </Checkbox.Control>
-                <Label>{t(`permissions.${p}`)}</Label>
+                <Label>{permissionName(permissionKey(p))}</Label>
               </Checkbox.Content>
             </Checkbox>
           ))}

@@ -120,3 +120,13 @@ export async function setPilotRules(rules: unknown) {
       where b.id = r.building_id and b.ku_reg_code = '80015524'`,
   );
 }
+
+/** The id of an apartment of the seeded pilot building. */
+export async function pilotApartmentId(number: string): Promise<string> {
+  return withDb(async (sql) => {
+    const [row] = await sql<{ id: string }[]>`
+      select a.id from apartments a join buildings b on b.id = a.building_id
+      where b.ku_reg_code = '80015524' and a.number = ${number}`;
+    return row!.id;
+  });
+}

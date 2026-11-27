@@ -16,6 +16,9 @@ test.describe("building rules", () => {
     await expect(
       page.getByRole("radio", { name: "One vote per apartment" }),
     ).toBeChecked();
+    await expect(
+      page.getByRole("checkbox", { name: "Submit meter readings" }),
+    ).toBeChecked();
     await expectNoA11yViolations(page);
 
     await page.getByLabel("Deadline: day of the month").fill("40");

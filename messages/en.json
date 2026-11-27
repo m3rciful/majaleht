@@ -327,14 +327,6 @@
     "residents": "Residents",
     "residentPermissions": "What every resident may do",
     "residentPermissionsHint": "Owners can give their residents more. Owners always have all of these.",
-    "permissions": {
-      "readings.submit": "Submit meter readings",
-      "faults.create": "Report faults",
-      "documents.owners": "Read documents for owners",
-      "members.invite": "Invite people to the apartment",
-      "billing.view": "See bills",
-      "votes.cast": "Vote for the apartment"
-    },
     "faults": "Fault reports",
     "faultCategories": "Categories",
     "ownCategories": "Your own categories",
@@ -355,5 +347,29 @@
     "invalid": "Check the value.",
     "save": "Save",
     "saved": "Saved."
+  },
+  "Permissions": {
+    "readings_submit": "Submit meter readings",
+    "faults_create": "Report faults",
+    "documents_owners": "Read documents for owners",
+    "members_invite": "Invite people to the apartment",
+    "billing_view": "See bills",
+    "votes_cast": "Vote for the apartment"
+  },
+  "Apartment": {
+    "title": "Apartment {number}",
+    "you": "you",
+    "edit": "Edit apartment details",
+    "alsoMay": "Also may: {list}",
+    "permissionsLabel": "What else {name} may do",
+    "savePermissions": "Save permissions",
+    "saved": "Saved.",
+    "remove": "Remove from the apartment",
+    "removeLabel": "Remove from the apartment: {name}",
+    "removeHeading": "Remove {name}?",
+    "removeBody": "Use this when the person has moved out of apartment {number}. They lose access to the apartment; the record stays in the history.",
+    "invite": "Invite a resident",
+    "defaults": "Every resident may: {list} (building rules).",
+    "kept": "Also has: {list} (given by someone you cannot override)."
   }
 }
