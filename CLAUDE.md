@@ -42,6 +42,7 @@ Roles: system admin → chairman (one per building) → board members (same righ
 - E-mails in tests: `e2e/helpers/mailpit.ts` (`uniqueEmail`, `waitForEmail`, `extractLink`) for the login-link flow. Tests run in parallel against one Mailpit: give each test its own `uniqueEmail()`, never clear the whole mailbox
 - `.mcp.json` → `next-devtools-mcp`: runtime errors, logs, routes and route compilation from the dev server (`/_next/mcp`)
 - Claude settings: `~/.claude` in the container is the host folder `~/.claude-devcontainer`, shared by all dev containers (login, model, plugins, history; `CLAUDE_CONFIG_DIR`). Project-wide Claude settings go in `.claude/settings.json` (committed); personal ones in `.claude/settings.local.json` (git-ignored)
+- CI: `.github/workflows/ci.yml` on pushes to `main` and on PRs — `check` + `build`, e2e with Postgres 17 and Mailpit services (report uploaded on failure), production Docker image build
 - Production: root `Dockerfile` + `compose.yaml`, config in `.env` (see `.env.example`)
 
 ## Docs

@@ -1,0 +1,98 @@
+# Runs on every push to main and on every pull request.
+# Mirrors the dev container: Node 22, PostgreSQL 17, Mailpit, Europe/Tallinn.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new push to the same branch cancels the run that is still going
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  TZ: Europe/Tallinn
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  check:
+    name: Lint, types, unit tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # lint + format check + typecheck + Vitest + knip
+      - run: npm run check
+      - run: npm run build
+
+  e2e:
+    name: E2E (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      db:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: ku
+          POSTGRES_PASSWORD: ku
+          POSTGRES_DB: ku_test
+          TZ: Europe/Tallinn
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ku -d ku_test"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+      mailpit:
+        image: axllent/mailpit:v1.34.0
+        ports: ["1025:1025", "8025:8025"]
+    env:
+      # CI has no separate dev database: the app runs against ku_test
+      DATABASE_URL: postgres://ku:ku@localhost:5432/ku_test
+      TEST_DATABASE_URL: postgres://ku:ku@localhost:5432/ku_test
+      SMTP_URL: smtp://localhost:1025
+      MAILPIT_URL: http://localhost:8025
+      APP_URL: http://localhost:3000
+      STORAGE_DIR: ${{ github.workspace }}/storage
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Playwright starts `npm run dev` itself (webServer in playwright.config.ts)
+      - run: npm run test:e2e
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  docker:
+    name: Production image builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      # Build only, no push (publishing to GHCR comes in phase 4)
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
