@@ -7,4 +7,5 @@ export * from "./auth";
 export * from "./buildings";
 export * from "./members";
 export * from "./meters";
+export * from "./invitations";
 export * from "./relations";

@@ -64,3 +64,8 @@ export const meterTypeEnum = pgEnum("meter_type", METER_TYPES);
 export const METER_LOCATIONS = ["kitchen", "bathroom", "other"] as const;
 export type MeterLocation = (typeof METER_LOCATIONS)[number];
 export const meterLocationEnum = pgEnum("meter_location", METER_LOCATIONS);
+
+/** An invitation into the board/accountant role or into an apartment. */
+export const INVITATION_KINDS = ["building_role", "apartment_member"] as const;
+export type InvitationKind = (typeof INVITATION_KINDS)[number];
+export const invitationKindEnum = pgEnum("invitation_kind", INVITATION_KINDS);

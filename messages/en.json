@@ -73,6 +73,13 @@
       "button": "Sign in",
       "expires": "The link is valid for {minutes} minutes and works once.",
       "ignore": "If you did not ask to sign in, ignore this e-mail."
+    },
+    "invitation": {
+      "subject": "Invitation to the KÜ portal of {address}",
+      "intro": "{inviter} invites you to the KÜ portal of {address} as: {what}.",
+      "button": "Open the invitation",
+      "expires": "The invitation is valid for {days} days.",
+      "ignore": "If you do not know about this, ignore this e-mail."
     }
   },
   "Setup": {
@@ -149,6 +156,21 @@
     "staircaseEmpty": "Staircase {number}: no apartments",
     "floor": "Floor {floor}",
     "makeMeChairman": "I am the chairman of this building"
+  },
+  "Invite": {
+    "title": "Invitation",
+    "invitedBy": "{inviter} invites you to {address} as: {what}.",
+    "invitedNoInviter": "You are invited to {address} as: {what}.",
+    "forEmail": "The invitation is for {email}.",
+    "name": "Your name",
+    "nameRequired": "Enter your name.",
+    "accept": "Accept the invitation",
+    "accepted": "Done. A sign-in link was sent to {email}.",
+    "invalid": "This invitation link is not valid.",
+    "expired": "This invitation has expired. Ask for a new one.",
+    "used": "This invitation was already accepted.",
+    "revoked": "This invitation was cancelled.",
+    "toLogin": "Go to sign-in"
   },
   "NotFound": {
     "title": "Page not found",

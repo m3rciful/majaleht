@@ -73,6 +73,13 @@
       "button": "Logi sisse",
       "expires": "Link kehtib {minutes} minutit ja töötab ühe korra.",
       "ignore": "Kui sa ei soovinud sisse logida, jäta see kiri tähelepanuta."
+    },
+    "invitation": {
+      "subject": "Kutse KÜ portaali: {address}",
+      "intro": "{inviter} kutsub sind KÜ portaali ({address}) rollis: {what}.",
+      "button": "Ava kutse",
+      "expires": "Kutse kehtib {days} päeva.",
+      "ignore": "Kui sa sellest midagi ei tea, jäta see kiri tähelepanuta."
     }
   },
   "Setup": {
@@ -149,6 +156,21 @@
     "staircaseEmpty": "Trepikoda {number}: kortereid pole",
     "floor": "{floor}. korrus",
     "makeMeChairman": "Olen selle maja juhatuse esimees"
+  },
+  "Invite": {
+    "title": "Kutse",
+    "invitedBy": "{inviter} kutsub sind majja {address} rollis: {what}.",
+    "invitedNoInviter": "Sind kutsutakse majja {address} rollis: {what}.",
+    "forEmail": "Kutse on aadressile {email}.",
+    "name": "Sinu nimi",
+    "nameRequired": "Sisesta oma nimi.",
+    "accept": "Võta kutse vastu",
+    "accepted": "Valmis. Sisselogimislink saadeti aadressile {email}.",
+    "invalid": "See kutselink ei kehti.",
+    "expired": "Kutse on aegunud. Palu uut kutset.",
+    "used": "See kutse on juba vastu võetud.",
+    "revoked": "See kutse on tühistatud.",
+    "toLogin": "Sisselogimisele"
   },
   "NotFound": {
     "title": "Lehte ei leitud",
