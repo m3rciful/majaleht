@@ -2,10 +2,11 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
 // Test projects, chosen by file name:
-// - unit: `*.test.ts`  — plain logic, server code (Node environment, fast)
-// - ui:   `*.test.tsx` — React components (jsdom + Testing Library)
-// A `db` project (real Postgres `ku_test`, migrations, rollback per test)
-// is added together with Drizzle in phase 1.
+// - unit: `*.test.ts`    — plain logic, server code (Node environment, fast)
+// - ui:   `*.test.tsx`   — React components (jsdom + Testing Library)
+// - db:   `*.db.test.ts` — real Postgres `ku_test`: migrated once per run
+//   (src/test/db-global-setup.ts), every test in a rolled-back transaction
+//   (`dbTest` from src/test/db.ts)
 export default defineConfig({
   plugins: [react()],
   resolve: { tsconfigPaths: true },
@@ -28,6 +29,7 @@ export default defineConfig({
           name: "unit",
           environment: "node",
           include: ["src/**/*.test.ts"],
+          exclude: ["src/**/*.db.test.ts"],
         },
       },
       {
@@ -37,6 +39,15 @@ export default defineConfig({
           environment: "jsdom",
           include: ["src/**/*.test.tsx"],
           setupFiles: ["src/test/setup-ui.ts"],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "db",
+          environment: "node",
+          include: ["src/**/*.db.test.ts"],
+          globalSetup: ["src/test/db-global-setup.ts"],
         },
       },
     ],

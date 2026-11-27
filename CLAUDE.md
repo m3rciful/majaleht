@@ -19,7 +19,7 @@ Planning stage: do not start implementation phases until the user says so.
 
 - Next.js 16 (App Router, TypeScript, `src/`), output `standalone`
 - HeroUI v3 (`@heroui/react`, `@heroui/styles`) on Tailwind CSS v4 — no Provider needed; compound API (`Card.Header`, …); buttons use `onPress`
-- PostgreSQL 17 (ORM not chosen yet; Drizzle planned)
+- PostgreSQL 17, Drizzle ORM (`postgres` driver, `casing: snake_case`): schema in `src/db/schema/`, SQL migrations in `drizzle/`
 - Auth: e-mail login link first (Better Auth planned); Smart-ID/Mobile-ID later
 
 ## MVP modules
@@ -33,9 +33,11 @@ Roles: system admin → chairman (one per building) → board members (same righ
 - `DATABASE_URL`, `SMTP_URL`, `APP_URL`, `TEST_DATABASE_URL` (db `ku_test`), `MAILPIT_URL` are set by the dev compose file
 - Time zone is `Europe/Tallinn` (app and db, `TZ`); store timestamps as `timestamptz`, compute deadlines in the building's local time
 - SQL log in dev: every statement is logged by the db container (view from the host: `docker compose -p ku-portal-dev logs -f db`); `psql`/`pg_dump` are v17, connect with `psql "$DATABASE_URL"`
+- Database: `npm run db:generate` (migration from schema changes, review the SQL), `db:migrate`, `db:seed` (pilot building, fictional people, fixed logins in `SEED_LOGINS`, `src/db/seed/pilot.ts`), `db:reset` (wipes the dev db, migrates, seeds), `db:studio` (port 4983). The app applies migrations on start (`src/instrumentation.ts`)
+- Data functions take `db: DbOrTx` as the first argument (`src/db/client.ts`); the app uses `getDb()`. Building structure: `generateBuildingLayout` (`src/lib/building/layout.ts`) → `createBuildingWithStructure` (`src/server/buildings.ts`)
 - Uploaded files in dev: `STORAGE_DIR=/workspaces/ku-portal/storage` (named volume, git-ignored)
 - `npm run check` = lint + format check (Prettier) + typecheck + Vitest + knip (unused files/exports/deps); run it before calling a change done. `npm run format` fixes formatting
-- Vitest projects by file name: `*.test.ts` → `unit` (Node), `*.test.tsx` → `ui` (jsdom, Testing Library + jest-dom, setup in `src/test/setup-ui.ts`). A `db` project (real `ku_test`) comes with Drizzle. `npm run test:coverage` → `coverage/index.html`
+- Vitest projects by file name: `*.test.ts` → `unit` (Node), `*.test.tsx` → `ui` (jsdom, Testing Library + jest-dom, setup in `src/test/setup-ui.ts`). `*.db.test.ts` → `db` (real `ku_test`, migrated once per run; use `dbTest` from `src/test/db.ts`: every test gets a rolled-back `tx`; `expectConstraintError`, factories in `src/test/factories.ts`). `npm run test:coverage` → `coverage/index.html`
 - `npm run typecheck` runs `next typegen` first: global route types (`PageProps`, `LayoutProps`, `RouteContext`) live in `.next/types`, which a fresh clone or CI does not have
 - TypeScript is strict with `noUncheckedIndexedAccess`: `arr[0]` is `T | undefined`, check it
 - Claude hooks (`.claude/hooks/`): every edited file is run through Prettier + `eslint --fix`, remaining lint errors come back right away; any access to `.env*` (except `.env.example`) is blocked, also in Bash

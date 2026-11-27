@@ -1,0 +1,9 @@
+// Database schema (Drizzle). Migrations are generated from these files:
+// `npm run db:generate` → SQL in drizzle/, applied on server start and by
+// `npm run db:migrate`. Keep docs/data-model.md in sync.
+export * from "./enums";
+export * from "./users";
+export * from "./buildings";
+export * from "./members";
+export * from "./meters";
+export * from "./relations";

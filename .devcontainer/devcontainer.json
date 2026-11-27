@@ -16,10 +16,11 @@
   // Extensions (Vitest, ESLint) start only after npm ci has finished;
   // otherwise they load a half-installed node_modules and fail
   "waitFor": "postCreateCommand",
-  "forwardPorts": [3000, 8025],
+  "forwardPorts": [3000, 8025, 4983],
   "portsAttributes": {
     "3000": { "label": "App", "onAutoForward": "notify" },
-    "8025": { "label": "Mailpit (test e-mails)", "onAutoForward": "silent" }
+    "8025": { "label": "Mailpit (test e-mails)", "onAutoForward": "silent" },
+    "4983": { "label": "Drizzle Studio", "onAutoForward": "silent" }
   },
   "customizations": {
     "vscode": {

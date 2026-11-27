@@ -1,0 +1,64 @@
+import { pgEnum } from "drizzle-orm/pg-core";
+
+// Value lists are exported as constants too: zod schemas and UI code reuse
+// them, so a new value is added in one place.
+
+export const LOCALES = ["et", "ru", "en"] as const;
+export type Locale = (typeof LOCALES)[number];
+export const localeEnum = pgEnum("locale", LOCALES);
+
+export const HEATING_TYPES = ["central", "local", "other"] as const;
+export const heatingTypeEnum = pgEnum("heating_type", HEATING_TYPES);
+
+/** How a building was added: by hand or from a registry (RIK). */
+export const BUILDING_SOURCES = ["manual", "rik"] as const;
+export const buildingSourceEnum = pgEnum("building_source", BUILDING_SOURCES);
+
+/** Roles inside one building. Owners and residents are apartment members. */
+export const BUILDING_ROLES = [
+  "chairman",
+  "board_member",
+  "accountant",
+] as const;
+export type BuildingRole = (typeof BUILDING_ROLES)[number];
+export const buildingRoleEnum = pgEnum("building_role", BUILDING_ROLES);
+
+/** `vacant`: nobody lives there; skipped in "not submitted" lists and reminders. */
+export const APARTMENT_STATUSES = ["active", "vacant"] as const;
+export const apartmentStatusEnum = pgEnum(
+  "apartment_status",
+  APARTMENT_STATUSES,
+);
+
+export const MEMBER_RELATIONS = ["owner", "resident"] as const;
+export type MemberRelation = (typeof MEMBER_RELATIONS)[number];
+export const memberRelationEnum = pgEnum("member_relation", MEMBER_RELATIONS);
+
+/** Permissions an owner can give to a resident (docs/data-model.md). */
+export const MEMBER_PERMISSIONS = [
+  "readings.submit",
+  "faults.create",
+  "documents.owners",
+  "members.invite",
+  "billing.view",
+  "votes.cast",
+] as const;
+export type MemberPermission = (typeof MEMBER_PERMISSIONS)[number];
+export const memberPermissionEnum = pgEnum(
+  "member_permission",
+  MEMBER_PERMISSIONS,
+);
+
+export const METER_TYPES = [
+  "cold_water",
+  "hot_water",
+  "gas",
+  "heat",
+  "electricity",
+] as const;
+export type MeterType = (typeof METER_TYPES)[number];
+export const meterTypeEnum = pgEnum("meter_type", METER_TYPES);
+
+export const METER_LOCATIONS = ["kitchen", "bathroom", "other"] as const;
+export type MeterLocation = (typeof METER_LOCATIONS)[number];
+export const meterLocationEnum = pgEnum("meter_location", METER_LOCATIONS);
