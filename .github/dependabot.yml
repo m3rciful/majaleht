@@ -16,9 +16,15 @@ updates:
         patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
       heroui:
         patterns: ["@heroui/*"]
+      # tailwindcss and @tailwindcss/turbopack are pinned to the same version
       tailwind:
         patterns:
-          ["tailwindcss", "@tailwindcss/*", "prettier-plugin-tailwindcss"]
+          [
+            "tailwindcss",
+            "@tailwindcss/turbopack",
+            "@tailwindcss/*",
+            "prettier-plugin-tailwindcss",
+          ]
       testing:
         patterns:
           [
@@ -33,6 +39,14 @@ updates:
       dev-tools:
         dependency-type: development
         update-types: ["minor", "patch"]
+    ignore:
+      # Node 22 runtime (dev container, Dockerfile): types must match it
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # ESLint major waits until eslint-config-next and its plugins
+      # (eslint-plugin-react, eslint-plugin-import) support it
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
