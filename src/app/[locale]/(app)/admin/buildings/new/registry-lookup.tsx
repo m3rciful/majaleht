@@ -182,6 +182,14 @@ function LookupSummary({
   const format = useFormatter();
   const { draft, ku } = lookup;
   const staircases = draft.structure?.staircases.length;
+  // Floors per staircase type; without a structure the top apartment floor
+  const floorCounts =
+    draft.structure?.sections.map((s) => s.floors) ??
+    (draft.apartments.length > 0
+      ? [Math.max(...draft.apartments.map((a) => a.floor))]
+      : []);
+  const minFloors = Math.min(...floorCounts);
+  const maxFloors = Math.max(...floorCounts);
 
   return (
     <>
@@ -201,6 +209,16 @@ function LookupSummary({
               })
             : t("apartmentsOnly", { count: draft.apartments.length })}
         </dd>
+        {floorCounts.length > 0 && (
+          <>
+            <dt className="text-muted">{t("floorsLabel")}</dt>
+            <dd>
+              {minFloors === maxFloors
+                ? maxFloors
+                : t("floorsRange", { min: minFloors, max: maxFloors })}
+            </dd>
+          </>
+        )}
         {draft.building.builtYear !== null && (
           <>
             <dt className="text-muted">{t("builtYear")}</dt>

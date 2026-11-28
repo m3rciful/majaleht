@@ -64,6 +64,8 @@ test.describe("building wizard (system admin)", () => {
     // Step 5: 15 + 10 + 15 apartments, numbering 1–15, 16–25, 26–40
     await expect(page.getByText("40 apartments in 3 staircases")).toBeVisible();
     await expect(page.getByText("Staircase 2: apartments 16–25")).toBeVisible();
+    // Without the registry the facade has no room colours
+    await expect(page.getByText("Rooms, from Ehitisregister")).toHaveCount(0);
     await expect(page.getByText(/Expected apartments: 41/)).toBeVisible();
     await expectNoA11yViolations(page);
     await page.getByText("I am the chairman of this building").click();
@@ -104,6 +106,7 @@ test.describe("building wizard: find in the registries", () => {
 
     await expect(page.getByText("Elamu 65krt")).toBeVisible();
     await expect(page.getByText("65 apartments in 5 staircases")).toBeVisible();
+    await expect(page.getByText("Floors", { exact: true })).toBeVisible();
     await expect(
       page.getByText(/The energy label was issued on .*2009/),
     ).toBeVisible();
@@ -131,6 +134,13 @@ test.describe("building wizard: find in the registries", () => {
     const next = page.getByRole("button", { name: "Next", exact: true });
     await next.click();
     await expect(page.getByRole("group", { name: "Section B" })).toBeVisible();
+    // Section types, not staircases: A B A B A
+    await expect(page.getByRole("group", { name: "Section A" })).toContainText(
+      "Staircases 1, 3, and 5",
+    );
+    await expect(page.getByRole("group", { name: "Section B" })).toContainText(
+      "Staircases 2 and 4",
+    );
     await next.click();
     await expect(
       page.getByRole("group", { name: "Staircase 5" }),
@@ -143,6 +153,18 @@ test.describe("building wizard: find in the registries", () => {
 
     await expect(page.getByText("65 apartments in 5 staircases")).toBeVisible();
     await expect(page.getByText("Staircase 2: apartments 16–25")).toBeVisible();
+    // Rooms from Ehitisregister, every apartment matched
+    await expect(page.getByText("Rooms, from Ehitisregister")).toBeVisible();
+    for (const text of [
+      "1 room: 10",
+      "2 rooms: 25",
+      "3 rooms: 20",
+      "4 or more rooms: 10",
+    ]) {
+      await expect(page.getByText(text, { exact: true })).toBeVisible();
+    }
+    await expect(page.getByText(/No data in the registry/)).toHaveCount(0);
+    await expectNoA11yViolations(page);
     await expect(page.getByText(/Expected apartments/)).toHaveCount(0);
     await page.getByText("I am the chairman of this building").click();
     await page.getByRole("button", { name: "Create building" }).click();
