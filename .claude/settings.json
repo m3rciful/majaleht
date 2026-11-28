@@ -36,7 +36,8 @@
       "Bash(gh repo view:*)",
       "Bash(gh auth status:*)",
       "Bash(gh issue list:*)",
-      "Bash(gh issue view:*)"
+      "Bash(gh issue view:*)",
+      "Bash(rm -rf .next/dev)"
     ],
     "deny": [
       "Read(./.env)",

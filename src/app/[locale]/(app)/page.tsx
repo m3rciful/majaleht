@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { AnnouncementList } from "@/components/announcements/announcement-list";
 import { getDb } from "@/db/client";
 import { Link } from "@/i18n/navigation";
-import { buildingToday } from "@/lib/announcements";
+import { buildingToday } from "@/lib/dates";
 import {
   getAnnouncementReader,
   listAnnouncements,

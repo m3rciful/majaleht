@@ -10,6 +10,9 @@ import {
   buildingRoles,
   buildings,
   memberPermissions,
+  meterReadings,
+  meters,
+  readingSubmissions,
   staircases,
   users,
   type MemberRelation,
@@ -18,6 +21,8 @@ import {
   generateBuildingLayout,
   type StaircaseInput,
 } from "@/lib/building/layout";
+import { buildingToday } from "@/lib/dates";
+import { periodOf, shiftPeriod } from "@/lib/readings";
 import { createBuildingWithStructure } from "@/server/buildings";
 import {
   createEmailRegistry,
@@ -304,6 +309,14 @@ export async function seedPilotBuilding(db: DbOrTx): Promise<SeedSummary> {
       },
     ]);
 
+    // Submitted in the app by the apartment's first person
+    const submitters = new Map<string, string>();
+    for (const m of members) {
+      if (!submitters.has(m.apartmentId))
+        submitters.set(m.apartmentId, m.userId);
+    }
+    await seedReadingHistory(tx, buildingId, submitters, chairmanId);
+
     return {
       buildingId,
       apartments: rows.length,
@@ -313,4 +326,81 @@ export async function seedPilotBuilding(db: DbOrTx): Promise<SeedSummary> {
       residents: members.filter((m) => m.relation === "resident").length,
     };
   });
+}
+
+/** Monthly usage ranges per meter type (m³). */
+const USAGE: Record<string, [number, number]> = {
+  cold_water: [3, 8],
+  hot_water: [2, 5],
+  gas: [4, 15],
+};
+
+/**
+ * Readings of the two months before the current one, so the form shows
+ * previous values: most apartments in the app (by `submitters`), some on
+ * paper (typed in by the chairman). Vacant apartments have none. Values are deterministic;
+ * the months follow the date the seed runs.
+ */
+async function seedReadingHistory(
+  tx: DbOrTx,
+  buildingId: string,
+  submitters: Map<string, string>,
+  chairmanId: string,
+) {
+  const rnd = createRandom(86);
+  const current = periodOf(buildingToday());
+  const periods = [shiftPeriod(current, -2), shiftPeriod(current, -1)];
+  const rows = await tx
+    .select({
+      meterId: meters.id,
+      type: meters.type,
+      apartmentId: apartments.id,
+      number: apartments.number,
+      status: apartments.status,
+    })
+    .from(meters)
+    .innerJoin(apartments, eq(apartments.id, meters.apartmentId))
+    .where(eq(apartments.buildingId, buildingId))
+    .orderBy(sql`${apartments.number}::int`, meters.type);
+
+  const byApartment = new Map<string, typeof rows>();
+  for (const r of rows) {
+    if (r.status === "vacant") continue;
+    byApartment.set(r.apartmentId, [
+      ...(byApartment.get(r.apartmentId) ?? []),
+      r,
+    ]);
+  }
+  const round = (n: number) => Math.round(n * 1000) / 1000;
+  for (const [apartmentId, apartmentMeters] of byApartment) {
+    const onPaper = rnd.random() < 0.25;
+    const submittedBy = onPaper
+      ? chairmanId
+      : (submitters.get(apartmentId) ?? chairmanId);
+    let values = apartmentMeters.map(() => round(50 + rnd.random() * 400));
+    for (const period of periods) {
+      const [submission] = await tx
+        .insert(readingSubmissions)
+        .values({
+          apartmentId,
+          period,
+          channel: onPaper ? "paper" : "app",
+          readingDate: `${period}-${onPaper ? "25" : "20"}`,
+          submittedBy,
+          updatedBy: submittedBy,
+        })
+        .returning({ id: readingSubmissions.id });
+      values = apartmentMeters.map((m, i) => {
+        const [min, max] = USAGE[m.type] ?? [1, 5];
+        return round(values[i]! + min + rnd.random() * (max - min));
+      });
+      await tx.insert(meterReadings).values(
+        apartmentMeters.map((m, i) => ({
+          submissionId: submission!.id,
+          meterId: m.meterId,
+          value: values[i]!,
+        })),
+      );
+    }
+  }
 }

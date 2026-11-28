@@ -8,7 +8,7 @@ import { DeleteAnnouncementButton } from "@/components/announcements/delete-anno
 import { Markdown } from "@/components/markdown";
 import { getDb } from "@/db/client";
 import { Link } from "@/i18n/navigation";
-import { buildingToday } from "@/lib/announcements";
+import { buildingToday } from "@/lib/dates";
 import {
   getAnnouncement,
   getAnnouncementBuildingId,

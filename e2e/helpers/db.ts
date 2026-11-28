@@ -166,3 +166,53 @@ export async function deleteAnnouncementsByTitle(titles: string[]) {
     (sql) => sql`delete from announcements where title in ${sql(titles)}`,
   );
 }
+
+type MeterValues = Partial<Record<"cold_water" | "hot_water" | "gas", number>>;
+
+/**
+ * Sets an apartment's readings of the pilot building for a month (replaces
+ * what was there), as submitted in the app by the chairman.
+ */
+export async function setPilotReadings(
+  apartmentNumber: string,
+  period: string,
+  values: MeterValues,
+) {
+  await withDb(async (sql) => {
+    await sql.begin(async (tx) => {
+      await tx`
+        delete from reading_submissions s using apartments a, buildings b
+        where s.apartment_id = a.id and b.id = a.building_id
+          and b.ku_reg_code = '80000000' and a.number = ${apartmentNumber}
+          and s.period = ${period}`;
+      const [s] = await tx<{ id: string; apartment_id: string }[]>`
+        insert into reading_submissions
+          (apartment_id, period, channel, reading_date, submitted_by)
+        select a.id, ${period}, 'app', ${`${period}-20`},
+          (select id from users where email = 'chairman@example.test')
+        from apartments a join buildings b on b.id = a.building_id
+        where b.ku_reg_code = '80000000' and a.number = ${apartmentNumber}
+        returning id, apartment_id`;
+      for (const [type, value] of Object.entries(values)) {
+        await tx`
+          insert into meter_readings (submission_id, meter_id, value)
+          select ${s!.id}, m.id, ${value} from meters m
+          where m.apartment_id = ${s!.apartment_id} and m.type = ${type}
+            and m.is_active`;
+      }
+    });
+  });
+}
+
+export async function deletePilotReadings(
+  apartmentNumber: string,
+  period: string,
+) {
+  await withDb(
+    (sql) => sql`
+      delete from reading_submissions s using apartments a, buildings b
+      where s.apartment_id = a.id and b.id = a.building_id
+        and b.ku_reg_code = '80000000' and a.number = ${apartmentNumber}
+        and s.period = ${period}`,
+  );
+}

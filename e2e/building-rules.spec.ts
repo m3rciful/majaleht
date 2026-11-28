@@ -37,7 +37,8 @@ test.describe("building rules", () => {
     try {
       await page.goto("/en/building/rules");
       await page.waitForLoadState("networkidle");
-      await page.getByLabel("Deadline: day of the month").fill("25");
+      // 31, not earlier: e2e/readings.spec.ts may submit at the same time
+      await page.getByLabel("Deadline: day of the month").fill("31");
       await page.getByText("Cleaning", { exact: true }).click(); // the label
       await page.getByLabel("New category").fill("Parking");
       await page.getByRole("button", { name: "Add", exact: true }).click();
@@ -49,7 +50,7 @@ test.describe("building rules", () => {
 
       await page.reload();
       await expect(page.getByLabel("Deadline: day of the month")).toHaveValue(
-        "25",
+        "31",
       );
       await expect(
         page.getByRole("checkbox", { name: "Cleaning" }),
