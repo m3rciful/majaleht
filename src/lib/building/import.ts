@@ -12,24 +12,27 @@ type ImportField =
   | "shareNumerator"
   | "shareDenominator";
 
-// Header names as people write them in en / et / ru, normalized (see `norm`)
+/** Names of an apartment number column (normalized, see `normHeader`). */
+export const APARTMENT_HEADERS = [
+  "number",
+  "apartment",
+  "apartmentnumber",
+  "apt",
+  "nr",
+  "no",
+  "korter",
+  "korterinr",
+  "korterinumber",
+  "квартира",
+  "номер",
+  "номерквартиры",
+  "№",
+  "кв",
+];
+
+// Header names as people write them in en / et / ru, normalized (see `normHeader`)
 const HEADERS: Record<ImportField, string[]> = {
-  number: [
-    "number",
-    "apartment",
-    "apartmentnumber",
-    "apt",
-    "nr",
-    "no",
-    "korter",
-    "korterinr",
-    "korterinumber",
-    "квартира",
-    "номер",
-    "номерквартиры",
-    "№",
-    "кв",
-  ],
+  number: APARTMENT_HEADERS,
   rooms: [
     "rooms",
     "toad",
@@ -61,7 +64,7 @@ const HEADERS: Record<ImportField, string[]> = {
 };
 
 /** "Area, m²" → "aream2"; "Korteri nr." → "korterinr". */
-const norm = (s: string) =>
+export const normHeader = (s: string) =>
   s
     .toLowerCase()
     .replace(/²/g, "2")
@@ -69,7 +72,7 @@ const norm = (s: string) =>
 
 function headerField(cell: string): ImportField | null {
   // A unit after the name does not matter: "Pindala, m²", "Area (sq m)"
-  const n = norm(cell).replace(/(m2|м2|sqm|кв?м)$/, "");
+  const n = normHeader(cell).replace(/(m2|м2|sqm|кв?м)$/, "");
   if (n === "") return null;
   for (const [field, names] of Object.entries(HEADERS)) {
     if (names.includes(n)) return field as ImportField;
@@ -284,20 +287,38 @@ export function apartmentsToCsv(
   rows: TemplateRow[],
   decimalComma: boolean,
 ): string {
+  return csvFile(
+    [
+      ["number", "rooms", "area_m2", "share_numerator", "share_denominator"],
+      ...rows.map((r) => [
+        r.number,
+        r.rooms,
+        r.areaM2,
+        r.shareNumerator,
+        r.shareDenominator,
+      ]),
+    ],
+    decimalComma,
+  );
+}
+
+/**
+ * Rows as a CSV file for Excel: English uses "," and a decimal point,
+ * Estonian and Russian ";" and a decimal comma. Starts with a BOM so Excel
+ * reads UTF-8.
+ */
+export function csvFile(
+  rows: (string | number | null)[][],
+  decimalComma: boolean,
+): string {
   const sep = decimalComma ? ";" : ",";
-  const num = (n: number | null) =>
-    n === null ? "" : decimalComma ? String(n).replace(".", ",") : String(n);
-  const quote = (s: string) =>
-    /[";,\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  const lines = [
-    ["number", "rooms", "area_m2", "share_numerator", "share_denominator"],
-    ...rows.map((r) => [
-      quote(r.number),
-      num(r.rooms),
-      num(r.areaM2),
-      num(r.shareNumerator),
-      num(r.shareDenominator),
-    ]),
-  ];
-  return "﻿" + lines.map((l) => l.join(sep)).join("\r\n") + "\r\n";
+  const cell = (v: string | number | null) => {
+    if (v === null) return "";
+    if (typeof v === "number")
+      return decimalComma ? String(v).replace(".", ",") : String(v);
+    return /[";,\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  };
+  return (
+    "\uFEFF" + rows.map((r) => r.map(cell).join(sep)).join("\r\n") + "\r\n"
+  );
 }

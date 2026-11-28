@@ -1,6 +1,6 @@
 import { Chip, Skeleton } from "@heroui/react";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getDb } from "@/db/client";
@@ -46,6 +46,7 @@ async function Overview({
   if (!current || !(await getUserWithPermission(current.id, "readings.manage")))
     notFound();
   const t = await getTranslations("Readings");
+  const locale = await getLocale();
   const thisMonth = periodOf(buildingToday());
   const period = chosenPeriod((await searchParams).period, thisMonth);
   const staircases = await getReadingsOverview(getDb(), current.id, period);
@@ -77,6 +78,18 @@ async function Overview({
           </Link>
         )}
       </nav>
+      <div className="flex flex-col gap-1">
+        <a
+          href={`/${locale}/readings/export?period=${period}`}
+          className="font-medium underline"
+        >
+          {t("exportLink", { month: periodDate(period) })}
+        </a>
+        <p className="text-sm text-muted">{t("exportHint")}</p>
+        <Link href="/readings/import" className="font-medium underline">
+          {t("importLink")}
+        </Link>
+      </div>
       <p>
         {t("summary", {
           submitted,
@@ -128,7 +141,11 @@ function Status({ apartment: a }: { apartment: OverviewApartment }) {
   if (a.submission) {
     return (
       <Chip size="sm" color="success">
-        {a.submission.channel === "paper" ? t("statusPaper") : t("statusApp")}
+        {a.submission.channel === "paper"
+          ? t("statusPaper")
+          : a.submission.channel === "import"
+            ? t("statusImport")
+            : t("statusApp")}
       </Chip>
     );
   }
