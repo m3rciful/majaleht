@@ -99,7 +99,7 @@
     },
     {
       "label": "DB: seed pilot building",
-      "detail": "Ahtme mnt 35 with fictional people (fails if it exists)",
+      "detail": "Pilot building with fictional people (fails if it exists)",
       "type": "npm",
       "script": "db:seed",
       "presentation": { "panel": "shared", "clear": true },

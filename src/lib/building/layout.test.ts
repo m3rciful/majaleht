@@ -10,7 +10,7 @@ const range = (s: { apartments: { number: string }[] }) => [
 ];
 
 describe("generateBuildingLayout", () => {
-  it("numbers Ahtme mnt 35 like the real building (A, B, A, B, A)", () => {
+  it("numbers the pilot building like the real one (A, B, A, B, A)", () => {
     const result = generateBuildingLayout([
       sectionA,
       sectionB,

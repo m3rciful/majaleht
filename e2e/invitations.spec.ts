@@ -20,7 +20,7 @@ test.describe("accepting an invitation", () => {
   }) => {
     const token = await inviteResidentToPilot(email, "5");
     await page.goto(`/en/invite/${token}`);
-    await expect(page.getByText(/invites you to Ahtme mnt 35/)).toContainText(
+    await expect(page.getByText(/invites you to Näidise tn 1/)).toContainText(
       "Resident, Apartment 5",
     );
     await expectNoA11yViolations(page);

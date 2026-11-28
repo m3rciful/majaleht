@@ -49,7 +49,7 @@ export async function inviteResidentToPilot(
         now() + ${expired ? "-1 day" : "14 days"}::interval,
         (select id from users where email = 'owner@example.test')
       from apartments a join buildings b on b.id = a.building_id
-      where b.ku_reg_code = '80015524' and a.number = ${apartmentNumber}`,
+      where b.ku_reg_code = '80000000' and a.number = ${apartmentNumber}`,
   );
   return token;
 }
@@ -62,7 +62,7 @@ export async function resetPilotApartment(number: string) {
         share_numerator = null, share_denominator = null,
         status = 'active', status_changed_at = null, status_changed_by = null
       from buildings b
-      where b.id = a.building_id and b.ku_reg_code = '80015524'
+      where b.id = a.building_id and b.ku_reg_code = '80000000'
         and a.number = ${number}`,
   );
 }
@@ -88,7 +88,7 @@ export async function addPilotPerson(
       await sql`
         insert into building_roles (building_id, user_id, role)
         select id, ${user!.id}, ${place.role} from buildings
-        where ku_reg_code = '80015524'`;
+        where ku_reg_code = '80000000'`;
     } else {
       await sql`
         insert into apartment_members
@@ -96,7 +96,7 @@ export async function addPilotPerson(
         select a.id, ${user!.id}, ${place.relation},
           ${place.representative ?? false}
         from apartments a join buildings b on b.id = a.building_id
-        where b.ku_reg_code = '80015524' and a.number = ${place.apartmentNumber}`;
+        where b.ku_reg_code = '80000000' and a.number = ${place.apartmentNumber}`;
     }
   });
 }
@@ -107,7 +107,7 @@ export async function getPilotRules(): Promise<unknown> {
     const [row] = await sql<{ rules: unknown }[]>`
       select r.rules from building_rules r
       join buildings b on b.id = r.building_id
-      where b.ku_reg_code = '80015524'`;
+      where b.ku_reg_code = '80000000'`;
     return row?.rules;
   });
 }
@@ -117,7 +117,7 @@ export async function setPilotRules(rules: unknown) {
     (sql) => sql`
       update building_rules r set rules = ${sql.json(rules as never)}
       from buildings b
-      where b.id = r.building_id and b.ku_reg_code = '80015524'`,
+      where b.id = r.building_id and b.ku_reg_code = '80000000'`,
   );
 }
 
@@ -126,7 +126,7 @@ export async function pilotApartmentId(number: string): Promise<string> {
   return withDb(async (sql) => {
     const [row] = await sql<{ id: string }[]>`
       select a.id from apartments a join buildings b on b.id = a.building_id
-      where b.ku_reg_code = '80015524' and a.number = ${number}`;
+      where b.ku_reg_code = '80000000' and a.number = ${number}`;
     return row!.id;
   });
 }

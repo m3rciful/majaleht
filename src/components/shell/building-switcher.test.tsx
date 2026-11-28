@@ -8,14 +8,14 @@ const action = vi.hoisted(() => ({ selectBuilding: vi.fn() }));
 vi.mock("@/server/actions/building", () => action);
 
 const buildings = [
-  { id: "a", kuName: "KÜ A", address: "Ahtme mnt 35" },
+  { id: "a", kuName: "KÜ A", address: "Näidise tn 1" },
   { id: "b", kuName: "KÜ B", address: "Pargi 2" },
 ];
 
 describe("BuildingSwitcher", () => {
   it("shows the current building and switches to another", async () => {
     renderWithIntl(<BuildingSwitcher buildings={buildings} currentId="a" />);
-    const trigger = screen.getByRole("button", { name: /Ahtme mnt 35/ });
+    const trigger = screen.getByRole("button", { name: /Näidise tn 1/ });
 
     await userEvent.click(trigger);
     await userEvent.click(

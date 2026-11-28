@@ -61,7 +61,7 @@ export type Household = {
   person: (gender: "male" | "female") => Person;
 };
 
-/** A family: Kohtla-Järve is mostly Russian-speaking, so ~70% `ru`. */
+/** A family: about 70% `ru`, most of the rest `et`. */
 export function createHousehold(
   rnd: ReturnType<typeof createRandom>,
 ): Household {

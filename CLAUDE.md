@@ -4,10 +4,9 @@
 
 Majaleht (Estonian: "house newsletter"), github.com/m3rciful/majaleht. Open-source web app for an Estonian apartment association (korteriühistu, KÜ).
 Anyone can clone the repo, fill in `.env` and run it for their own KÜ.
-Pilot building: Ahtme mnt 35, Kohtla-Järve (65 apartments, 5 staircases).
+Pilot building: 65 apartments, 5 staircases (`npm run db:seed`).
 One installation supports multiple buildings (decision Р1): building → staircases → apartments; every query is scoped by `building_id`.
 Everything that depends on a KÜ's statutes or house rules is per-building configuration (`building_rules`), never hard-coded. Buildings are created by a wizard that generates staircases and apartments.
-Planning stage: do not start implementation phases until the user says so.
 
 ## Priorities
 

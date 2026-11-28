@@ -23,7 +23,7 @@ describe("parseCsv", () => {
 describe("parseImportTable", () => {
   it("reads the header in any of the languages, below a title", () => {
     const result = parseImportTable([
-      ["Ahtme mnt 35", "", ""],
+      ["Näidise tn 1", "", ""],
       ["Korteri nr.", "Pindala, m²", "Kaasomandi osa", "Märkus"],
       ["1", "54,3", "543/40000", "x"],
       ["", "", "", ""],
