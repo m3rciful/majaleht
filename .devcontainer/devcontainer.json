@@ -1,16 +1,16 @@
 {
-  "name": "KÜ portal",
+  "name": "Majaleht",
   "dockerComposeFile": "compose.yaml",
   "service": "app",
   // Unique path per project: Claude keys history and memory by it, and the
   // Claude folder below is shared by all projects
-  "workspaceFolder": "/workspaces/ku-portal",
+  "workspaceFolder": "/workspaces/majaleht",
   "shutdownAction": "stopCompose",
   "remoteUser": "node",
   // Runs on the host before the container starts: the shared Claude folder
   // must exist (otherwise Docker creates it as root) and the app image is
   // built here because Compose cannot build it (see Dockerfile)
-  "initializeCommand": "mkdir -p \"$HOME/.claude-devcontainer\" && docker build -q -t ku-portal-dev-app:local .devcontainer",
+  "initializeCommand": "mkdir -p \"$HOME/.claude-devcontainer\" && docker build -q -t majaleht-dev-app:local .devcontainer",
   "containerEnv": { "CLAUDE_CONFIG_DIR": "/home/node/.claude" },
   "postCreateCommand": "bash .devcontainer/post-create.sh",
   // Extensions (Vitest, ESLint) start only after npm ci has finished;

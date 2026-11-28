@@ -2,7 +2,7 @@
 #   cp .env.example .env   # fill in the values
 #   docker compose up -d
 # Put a reverse proxy with HTTPS (e.g. Caddy) in front of port 3000.
-name: ku-portal
+name: majaleht
 
 services:
   app:

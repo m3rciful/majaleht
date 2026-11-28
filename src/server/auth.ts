@@ -20,7 +20,7 @@ const DAY = 60 * 60 * 24;
 
 function createAuth() {
   return betterAuth({
-    appName: "KÜ portal",
+    appName: "Majaleht",
     baseURL: process.env.APP_URL,
     secret: process.env.BETTER_AUTH_SECRET,
     database: drizzleAdapter(getDb(), {

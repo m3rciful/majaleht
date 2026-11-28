@@ -15,7 +15,7 @@ function getTransport(): Transporter {
 
 export async function sendMail(mail: Mail): Promise<void> {
   await getTransport().sendMail({
-    from: process.env.MAIL_FROM ?? "KÜ portal <noreply@localhost>",
+    from: process.env.MAIL_FROM ?? "Majaleht <noreply@localhost>",
     ...mail,
   });
 }

@@ -1,18 +1,18 @@
 # Development environment: app workspace + PostgreSQL + Mailpit (catches e-mails).
-name: ku-portal-dev
+name: majaleht-dev
 
 services:
   app:
     # Built from .devcontainer/Dockerfile by initializeCommand (devcontainer.json);
     # Compose itself never builds or pulls it.
-    image: ku-portal-dev-app:local
+    image: majaleht-dev-app:local
     pull_policy: never
     command: sleep infinity
     volumes:
-      - ..:/workspaces/ku-portal:cached
-      - node_modules:/workspaces/ku-portal/node_modules
+      - ..:/workspaces/majaleht:cached
+      - node_modules:/workspaces/majaleht/node_modules
       # Uploaded files (documents, fault report photos); kept out of git
-      - storage:/workspaces/ku-portal/storage
+      - storage:/workspaces/majaleht/storage
       # Shared Claude folder on the host: login, model, plugins, history.
       # One login for all dev containers; created by initializeCommand.
       - ${HOME}/.claude-devcontainer:/home/node/.claude
@@ -29,7 +29,7 @@ services:
       SMTP_URL: smtp://mailpit:1025
       MAILPIT_URL: http://mailpit:8025
       APP_URL: http://localhost:3000
-      STORAGE_DIR: /workspaces/ku-portal/storage
+      STORAGE_DIR: /workspaces/majaleht/storage
       # Deadlines such as "readings by the 28th" are local Estonian time
       TZ: Europe/Tallinn
       NEXT_TELEMETRY_DISABLED: "1"

@@ -1,4 +1,4 @@
-# KÜ portal
+# Majaleht
 
 Open-source, mobile-first web app for an Estonian apartment association (korteriühistu).
 One installation serves one building.
@@ -13,7 +13,7 @@ Languages: English (default), Estonian, Russian.
 Requirements: a server with Docker.
 
 ```bash
-git clone <repo-url> ku-portal && cd ku-portal
+git clone https://github.com/m3rciful/majaleht.git && cd majaleht
 cp .env.example .env     # fill in APP_URL, secrets and SMTP settings
 docker compose up -d
 ```

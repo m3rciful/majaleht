@@ -11,9 +11,9 @@ describe("invitation e-mail", () => {
       invitedAs: { relation: "resident", apartmentNumber: "12" },
       days: 14,
     });
-    expect(mail.subject).toBe("Invitation to the KÜ portal of Ahtme mnt 35");
+    expect(mail.subject).toBe("Invitation to Majaleht: Ahtme mnt 35");
     expect(mail.text).toContain(
-      "Mari Tamm invites you to the KÜ portal of Ahtme mnt 35 as: Resident, Apartment 12.",
+      "Mari Tamm invites you to Ahtme mnt 35 on Majaleht as: Resident, Apartment 12.",
     );
     expect(mail.text).toContain("14 days");
     expect(mail.html).toContain("abc?x=1&amp;y=2");

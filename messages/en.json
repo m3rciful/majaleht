@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "KÜ portal",
+    "title": "Majaleht",
     "description": "Web app for apartment associations"
   },
   "Nav": {
@@ -13,7 +13,7 @@
     "profile": "Profile"
   },
   "Header": {
-    "appName": "KÜ portal",
+    "appName": "Majaleht",
     "switchBuilding": "Building"
   },
   "Home": {
@@ -71,21 +71,21 @@
   "Email": {
     "loginLink": {
       "subject": "Your sign-in link",
-      "intro": "Open this link to sign in to the KÜ portal:",
+      "intro": "Open this link to sign in to Majaleht:",
       "button": "Sign in",
       "expires": "The link is valid for {minutes} minutes and works once.",
       "ignore": "If you did not ask to sign in, ignore this e-mail."
     },
     "invitation": {
-      "subject": "Invitation to the KÜ portal of {address}",
-      "intro": "{inviter} invites you to the KÜ portal of {address} as: {what}.",
+      "subject": "Invitation to Majaleht: {address}",
+      "intro": "{inviter} invites you to {address} on Majaleht as: {what}.",
       "button": "Open the invitation",
       "expires": "The invitation is valid for {days} days.",
       "ignore": "If you do not know about this, ignore this e-mail."
     }
   },
   "Setup": {
-    "title": "Set up the portal",
+    "title": "Set up Majaleht",
     "intro": "Create the system administrator. They set up buildings and appoint chairmen. You can be the chairman yourself later.",
     "name": "Your name",
     "nameRequired": "Enter your name.",
@@ -93,7 +93,7 @@
     "invalidEmail": "Enter a valid e-mail address.",
     "submit": "Create administrator",
     "done": "Done. A sign-in link was sent to {email}.",
-    "closed": "The portal is already set up.",
+    "closed": "Majaleht is already set up.",
     "toLogin": "Go to sign-in",
     "noToken": "Setup is not enabled: set SETUP_TOKEN in .env and open /setup?token=… with it.",
     "invalidToken": "This setup link is not valid. Check the token in .env."
