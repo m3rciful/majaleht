@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 export function ModulePlaceholder({
   module,
 }: {
-  module: "readings" | "faults" | "documents";
+  module: "readings" | "faults";
 }) {
   const t = useTranslations("Modules");
   return (

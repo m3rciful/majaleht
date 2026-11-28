@@ -216,3 +216,51 @@ export async function deletePilotReadings(
         and s.period = ${period}`,
   );
 }
+
+/**
+ * Adds a document to the pilot building with one version, by the chairman.
+ * The file row points to nothing on disk: enough for lists and visibility.
+ */
+export async function addPilotDocument({
+  title,
+  visibility = "residents",
+  category = "other",
+}: {
+  title: string;
+  visibility?: "residents" | "owners" | "board";
+  category?: string;
+}): Promise<string> {
+  return withDb(async (sql) => {
+    const id = crypto.randomUUID();
+    const [row] = await sql<{ id: string }[]>`
+      with b as (select id from buildings where ku_reg_code = '80000000'),
+      chair as (select id from users where email = 'chairman@example.test'),
+      f as (
+        insert into files
+          (building_id, storage_key, original_name, mime, size_bytes, sha256, uploaded_by)
+        select b.id, ${`${id.slice(0, 2)}/${id}`}, 'test.pdf', 'application/pdf',
+          1000, ${"0".repeat(64)}, chair.id
+        from b, chair
+        returning id),
+      d as (
+        insert into documents (building_id, title, category, visibility, created_by)
+        select b.id, ${title}, ${category}, ${visibility}, chair.id from b, chair
+        returning id)
+      insert into document_versions (document_id, file_id, uploaded_by)
+      select d.id, f.id, chair.id from d, f, chair
+      returning document_id as id`;
+    return row!.id;
+  });
+}
+
+/** Deletes documents with these titles and their file rows (not files on disk). */
+export async function deleteDocumentsByTitle(titles: string[]) {
+  await withDb(async (sql) => {
+    const fileIds = await sql<{ id: string }[]>`
+      select v.file_id as id from document_versions v
+      join documents d on d.id = v.document_id where d.title in ${sql(titles)}`;
+    await sql`delete from documents where title in ${sql(titles)}`;
+    if (fileIds.length > 0)
+      await sql`delete from files where id in ${sql(fileIds.map((f) => f.id))}`;
+  });
+}

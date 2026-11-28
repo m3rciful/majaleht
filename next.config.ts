@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
   experimental: {
     // app/global-not-found.tsx: 404 for URLs outside the [locale] root layout
     globalNotFound: true,
+    // Document uploads (MAX_DOCUMENT_BYTES = 15 MB in src/lib/documents.ts)
+    // plus the form's overhead. Server actions allow 1 MB by default, and
+    // the proxy (src/proxy.ts) would cut bodies over 10 MB.
+    serverActions: { bodySizeLimit: "16mb" },
+    proxyClientMaxBodySize: "16mb",
   },
   turbopack: {
     rules: {

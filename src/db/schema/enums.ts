@@ -79,3 +79,14 @@ export const invitationKindEnum = pgEnum("invitation_kind", INVITATION_KINDS);
 export const READING_CHANNELS = ["app", "paper", "import"] as const;
 export type ReadingChannel = (typeof READING_CHANNELS)[number];
 export const readingChannelEnum = pgEnum("reading_channel", READING_CHANNELS);
+
+/**
+ * Who sees a document: everybody of the building, owners (and residents
+ * given `documents.owners`), or only the board.
+ */
+export const DOCUMENT_VISIBILITIES = ["residents", "owners", "board"] as const;
+export type DocumentVisibility = (typeof DOCUMENT_VISIBILITIES)[number];
+export const documentVisibilityEnum = pgEnum(
+  "document_visibility",
+  DOCUMENT_VISIBILITIES,
+);

@@ -16,12 +16,16 @@ WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     HOSTNAME=0.0.0.0 \
-    PORT=3000
+    PORT=3000 \
+    STORAGE_DIR=/app/storage
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
 # SQL migrations, applied on start (src/instrumentation.ts)
 COPY --from=build --chown=node:node /app/drizzle ./drizzle
+# Uploaded files (documents); a volume in compose.yaml. Created here so the
+# volume starts out owned by the app user.
+RUN mkdir -p /app/storage && chown node:node /app/storage
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \

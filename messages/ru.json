@@ -57,6 +57,76 @@
     "invalid": "Проверьте значение.",
     "past": "Эта дата уже прошла."
   },
+  "Documents": {
+    "title": "Документы",
+    "intro": "Устав, правила дома, протоколы собраний и другие документы вашего дома.",
+    "add": "Добавить документ",
+    "empty": "Документов пока нет.",
+    "categories": {
+      "statutes": "Устав",
+      "house_rules": "Правила дома",
+      "parking_rules": "Правила парковки",
+      "meeting_minutes": "Протоколы собраний",
+      "budget": "Хозяйственный план",
+      "annual_report": "Годовые отчёты",
+      "contract": "Договоры",
+      "other": "Другое"
+    },
+    "visibility": {
+      "residents": "Все жильцы дома",
+      "owners": "Собственники",
+      "board": "Только правление"
+    },
+    "visibilityHints": {
+      "residents": "Собственники и жильцы всех квартир.",
+      "owners": "Собственники и жильцы, которым собственник разрешил видеть такие документы.",
+      "board": "Только правление."
+    },
+    "badge": {
+      "owners": "Собственники",
+      "board": "Только правление"
+    },
+    "fieldTitle": "Название",
+    "fieldCategory": "Категория",
+    "fieldVisibility": "Кто видит",
+    "fieldDate": "Дата документа",
+    "dateHint": "Когда принят или подписан. Необязательно.",
+    "fieldNote": "Примечание",
+    "noteHint": "Необязательно, например: принят общим собранием.",
+    "fieldFile": "Файл",
+    "fileHint": "PDF, Word, Excel или OpenDocument, до {max} МБ.",
+    "required": "Заполните это поле.",
+    "tooLong": "Не больше {max} символов.",
+    "invalid": "Проверьте значение.",
+    "fileRequired": "Выберите файл.",
+    "fileTooLarge": "Файл больше {max} МБ.",
+    "fileBadType": "Такой тип файла не принимается. Используйте PDF, Word, Excel или OpenDocument.",
+    "upload": "Загрузить",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "back": "Все документы",
+    "newTitle": "Новый документ",
+    "editTitle": "Изменить документ",
+    "open": "Открыть",
+    "download": "Скачать",
+    "openLabel": "Открыть {name}",
+    "downloadLabel": "Скачать {name}",
+    "fileInfo": "{type} · {size}",
+    "dated": "От {date, date, long}",
+    "uploaded": "Загружен {date, date, long}",
+    "uploadedBy": "Загружен {date, date, long}, {name}",
+    "versions": "{count, plural, one {# редакция} few {# редакции} many {# редакций} other {# редакции}}",
+    "history": "Редакции",
+    "current": "Действующая",
+    "newVersion": "Новая редакция",
+    "newVersionHint": "Новый файл станет действующей редакцией. Прежние останутся в списке выше.",
+    "addVersion": "Загрузить редакцию",
+    "versionAdded": "Новая редакция загружена.",
+    "edit": "Изменить",
+    "delete": "Удалить",
+    "deleteHeading": "Удалить документ?",
+    "deleteBody": "«{title}» и все его редакции будут удалены безвозвратно."
+  },
   "Readings": {
     "title": "Показания счётчиков",
     "open": "Подайте показания за {month, date, ::LLLLyyyy} до {deadline, date, long} включительно.",
@@ -177,10 +247,6 @@
     "faults": {
       "title": "Заявки о неисправностях",
       "description": "Сообщите о проблеме в доме и приложите фото."
-    },
-    "documents": {
-      "title": "Документы",
-      "description": "Устав, правила дома и протоколы собраний вашего дома."
     }
   },
   "Profile": {

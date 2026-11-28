@@ -9,21 +9,22 @@ One installation can serve several buildings.
 
 Stages: **Ready to try**: built and covered by automated tests, you can try it with the seed data. **Pilot**: used in the pilot building. **In progress**: being built now. **Planned**: not started.
 
-| Feature                                                                                    | Stage        |
-| ------------------------------------------------------------------------------------------ | ------------ |
-| First run: create the system administrator                                                 | Ready to try |
-| Sign-in with an e-mail link                                                                | Ready to try |
-| Languages: English, Estonian, Russian                                                      | Ready to try |
-| Building wizard: staircases, floors and apartments, optional lookup in Estonian registries | Ready to try |
-| Roles and invitations: chairman, board, accountant, owners, residents                      | Ready to try |
-| Building management: apartments, areas and shares (also import from Excel/CSV), rules      | Ready to try |
-| Apartment page for owners: residents and their permissions                                 | Ready to try |
-| Announcements for the whole building or one staircase                                      | Ready to try |
-| Meter readings: submit on the phone, overview for the board, paper forms, CSV export       | Ready to try |
-| Reminder before the meter reading deadline                                                 | Planned      |
-| Documents (statutes, house rules, minutes)                                                 | Planned      |
-| Fault reports with photos                                                                  | Planned      |
-| Install as an app on the phone (PWA), e-mail and push notifications                        | Planned      |
+| Feature                                                                                            | Stage        |
+| -------------------------------------------------------------------------------------------------- | ------------ |
+| First run: create the system administrator                                                         | Ready to try |
+| Sign-in with an e-mail link                                                                        | Ready to try |
+| Languages: English, Estonian, Russian                                                              | Ready to try |
+| Building wizard: staircases, floors and apartments, optional lookup in Estonian registries         | Ready to try |
+| Roles and invitations: chairman, board, accountant, owners, residents                              | Ready to try |
+| Building management: apartments, areas and shares (also import from Excel/CSV), rules              | Ready to try |
+| Apartment page for owners: residents and their permissions                                         | Ready to try |
+| Announcements for the whole building or one staircase                                              | Ready to try |
+| Meter readings: submit on the phone, overview for the board, paper forms, CSV export               | Ready to try |
+| Documents: statutes, house rules, minutes with earlier versions; for everyone, owners or the board | Ready to try |
+| Reminder before the meter reading deadline                                                         | Planned      |
+| Own document categories for each building                                                          | Planned      |
+| Fault reports with photos                                                                          | Planned      |
+| Install as an app on the phone (PWA), e-mail and push notifications                                | Planned      |
 
 Detailed plan (in Russian): [docs/roadmap.md](docs/roadmap.md).
 
