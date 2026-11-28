@@ -2,6 +2,7 @@
 // staircase order, numbering, meters. Validated on the client per step and on
 // the server as a whole. Pure: shared by the form and the server action.
 import { z } from "zod";
+import { ENERGY_CLASSES } from "@/lib/registry/ehr";
 import { HEATING_TYPES, METER_TYPES, type MeterType } from "@/db/schema/enums";
 import {
   generateBuildingLayout,
@@ -42,6 +43,22 @@ const staircasePlanSchema = z.object({
   emptyFloors: z.array(z.number().int().min(1).max(30)),
 });
 
+/** Exact apartment values from Ehitisregister (docs/roadmap.md Р4). */
+const registrySchema = z.object({
+  ehrCode: z.string().regex(/^\d{1,15}$/),
+  energyClass: z.enum(ENERGY_CLASSES).nullable(),
+  apartments: z
+    .array(
+      z.object({
+        number: z.string().trim().min(1).max(20),
+        floor: z.number().int().min(-5).max(100),
+        rooms: optionalInt(0, 50),
+        areaM2: z.number().positive().max(10_000).nullable(),
+      }),
+    )
+    .max(2000),
+});
+
 const numberingSchema = z.object({
   mode: z.enum(["continuous", "per_staircase"]),
   start: z.number().int().min(1).max(9999),
@@ -58,6 +75,8 @@ export const buildingWizardSchema = z
     expectedApartments: optionalInt(1, 2000),
     /** The admin becomes the chairman of the new building. */
     makeMeChairman: z.boolean(),
+    /** Filled from the registries ("find in the registries"). */
+    registry: registrySchema.nullish(),
   })
   .superRefine((input, ctx) => {
     const ids = new Set(input.sections.map((s) => s.id));
@@ -103,6 +122,35 @@ export function previewBuilding(
   input: Pick<BuildingWizardInput, "sections" | "staircases" | "numbering">,
 ): GeneratedStaircase[] {
   return generateBuildingLayout(toStaircaseInputs(input), input.numbering);
+}
+
+/**
+ * The staircases to create: the preview, with exact rooms and areas from the
+ * registry for apartments whose number and floor match it.
+ */
+export function buildingStaircases(
+  input: Pick<
+    BuildingWizardInput,
+    "sections" | "staircases" | "numbering" | "registry"
+  >,
+): GeneratedStaircase[] {
+  const staircases = previewBuilding(input);
+  const exact = new Map(
+    (input.registry?.apartments ?? []).map((a) => [a.number, a]),
+  );
+  if (exact.size === 0) return staircases;
+  return staircases.map((s) => ({
+    ...s,
+    apartments: s.apartments.map((a) => {
+      const known = exact.get(a.number);
+      if (!known || known.floor !== a.floor) return a;
+      return {
+        ...a,
+        rooms: known.rooms ?? a.rooms,
+        areaM2: known.areaM2 ?? a.areaM2,
+      };
+    }),
+  }));
 }
 
 /** Where a meter of each type usually is (pilot building: bathroom, kitchen). */

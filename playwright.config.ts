@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { REGISTRY_STUB_PORT } from "./src/lib/registry/stub";
 
 const baseURL = process.env.E2E_BASE_URL ?? "http://localhost:3000";
 const chairman = "e2e/.auth/chairman.json";
@@ -48,11 +49,19 @@ export default defineConfig({
       dependencies: ["setup"],
     },
   ],
-  // Reuses an already running `npm run dev`, otherwise starts one
-  webServer: {
-    command: "npm run dev",
-    url: `${baseURL}/api/health`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: [
+    // Reuses an already running `npm run dev`, otherwise starts one
+    {
+      command: "npm run dev",
+      url: `${baseURL}/api/health`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+    // Answers instead of the public registries (building wizard lookup)
+    {
+      command: "npx tsx e2e/registry-stub.ts",
+      url: `http://localhost:${REGISTRY_STUB_PORT}/health`,
+      reuseExistingServer: !process.env.CI,
+    },
+  ],
 });

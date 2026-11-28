@@ -2,6 +2,7 @@
 // input (src/lib/building/wizard.ts). Text fields keep what the user typed;
 // numbers are parsed only here.
 import type { MeterType } from "@/db/schema/enums";
+import type { RegistryDraft } from "@/lib/building/registry-draft";
 import {
   buildingWizardSchema,
   SECTION_IDS,
@@ -25,6 +26,11 @@ export type WizardState = {
   meters: MeterType[];
   expected: string;
   makeMeChairman: boolean;
+  /** Filled from the registries: values the form has no fields for. */
+  registry: Pick<
+    RegistryDraft,
+    "ehrCode" | "energyClass" | "apartments"
+  > | null;
 };
 
 export const STEPS = [
@@ -60,6 +66,7 @@ export const initialWizardState: WizardState = {
   meters: ["cold_water", "hot_water", "gas"],
   expected: "",
   makeMeChairman: false,
+  registry: null,
 };
 
 /** "" → null; anything else → number (NaN fails validation). */
@@ -99,6 +106,7 @@ export function toWizardInput(state: WizardState): BuildingWizardInput {
     meters: state.meters,
     expectedApartments: optionalNumber(state.expected),
     makeMeChairman: state.makeMeChairman,
+    registry: state.registry,
   };
 }
 
@@ -118,4 +126,50 @@ export function invalidPaths(state: WizardState, steps: Step[]): string[] {
 export function nextSectionId(state: WizardState): SectionId | null {
   const used = new Set(state.sections.map((s) => s.id));
   return SECTION_IDS.find((id) => !used.has(id)) ?? null;
+}
+
+const text = (value: number | null) => (value === null ? "" : String(value));
+
+/**
+ * The wizard filled from the registries. The structure is replaced only if
+ * the draft has one; meters and the chairman choice stay as they are.
+ */
+export function applyRegistryDraft(
+  state: WizardState,
+  draft: RegistryDraft,
+  ku: { name: string; regCode: string } | null,
+): WizardState {
+  const { structure } = draft;
+  return {
+    ...state,
+    info: {
+      kuName: ku?.name ?? state.info.kuName,
+      kuRegCode: ku?.regCode ?? state.info.kuRegCode,
+      address: draft.building.address,
+      builtYear: text(draft.building.builtYear),
+      hasElevator: draft.building.hasElevator,
+      heatingType: draft.building.heatingType ?? "",
+    },
+    ...(structure && {
+      sections: structure.sections.map((s) => ({
+        id: s.id,
+        floors: String(s.floors),
+        perFloor: String(s.apartmentsPerFloor),
+      })),
+      staircases: structure.staircases.map((s) => ({
+        section: s.section,
+        emptyFloors: s.emptyFloors.join(", "),
+      })),
+      numbering: {
+        mode: structure.numbering.mode,
+        start: String(structure.numbering.start ?? 1),
+      },
+    }),
+    expected: text(draft.expectedApartments),
+    registry: {
+      ehrCode: draft.ehrCode,
+      energyClass: draft.energyClass,
+      apartments: draft.apartments,
+    },
+  };
 }

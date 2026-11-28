@@ -1,0 +1,2268 @@
+{
+  "ehitis": {
+    "ehitiseAndmed": {
+      "url": "URL pole kasutusel",
+      "oper": "U",
+      "adsOid": "EE00668043",
+      "ehitId": "31731904",
+      "ehrKood": "102011470",
+      "nimetus": "Elamu 65krt",
+      "seisund": "EHITIS_SEISUND_OLEMA",
+      "kaosKood": "11222",
+      "markused": null,
+      "kaosIdTxt": "Muu kolme või enama korteriga elamu",
+      "seisundTxt": "Olemas",
+      "verTekkAeg": "2026-06-15T14:13:32.708",
+      "taisaadress": "Ida-Viru maakond, Kohtla-Järve linn, Ahtme linnaosa, Ahtme mnt 35",
+      "rajatisHoone": "H",
+      "esmaneKasutus": "1986",
+      "kaosIdPeamine": "11222",
+      "katastriyksused": "katastriuksused on eraldi plokis",
+      "rajatishoonetxt": "hoone"
+    },
+    "ehitisePohiandmed": {
+      "lift": "0",
+      "laius": "12.4",
+      "korgus": "16.4",
+      "pikkus": "75.7",
+      "maakond": "45",
+      "kinavald": null,
+      "ehAlustKp": null,
+      "mahtBruto": "13340.0",
+      "oletuslik": "0",
+      "tubadeArv": "160",
+      "koetavPind": "0.0",
+      "omandiLiik": "EHITIS_OMANDI_LIIK_KINNIS",
+      "omavalitsus": "321",
+      "kavKasutusKp": null,
+      "toatemp_pind": "0.0",
+      "omandiLiikTxt": "kinnisasi",
+      "vetteEhitatud": null,
+      "yldkasut_pind": "734.1",
+      "abiruumidePind": "0.0",
+      "ajehKasutalgKp": null,
+      "maxKorrusteArv": "5",
+      "ajehKasutloppKp": null,
+      "ehitisalunePind": "951.2",
+      "suletud_netopind": "4249.5",
+      "mitteeluruumideArv": "0",
+      "soltumatuVallasAsi": null
+    },
+    "ehitiseKehand": {
+      "kehand": [
+        {
+          "ehitiseOsad": {
+            "ehitiseOsa": [
+              {
+                "liik": "K",
+                "tahis": "45",
+                "ehrKood": "102011470-1186766",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "75.3",
+                  "lahuspind": "4.4",
+                  "tubadeArv": "4",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "3",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "44",
+                "ehrKood": "102011470-1186764",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.6",
+                  "lahuspind": "4.5",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "2",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "43",
+                "ehrKood": "102011470-1186762",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "75.1",
+                  "lahuspind": "4.5",
+                  "tubadeArv": "4",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "2",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "42",
+                "ehrKood": "102011470-1186760",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.3",
+                  "lahuspind": "6.0",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "1",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "41",
+                "ehrKood": "102011470-1186758",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "75.4",
+                  "lahuspind": "5.8",
+                  "tubadeArv": "4",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "1",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "40",
+                "ehrKood": "102011470-1186756",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.7",
+                  "lahuspind": "0.0",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "5",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "39",
+                "ehrKood": "102011470-1186754",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.4",
+                  "lahuspind": "0.0",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "5",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "38",
+                "ehrKood": "102011470-1186752",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.8",
+                  "lahuspind": "0.0",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "5",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "37",
+                "ehrKood": "102011470-1186750",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.9",
+                  "lahuspind": "0.0",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "4",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "36",
+                "ehrKood": "102011470-1186748",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.0",
+                  "lahuspind": "2.4",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "4",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "35",
+                "ehrKood": "102011470-1186746",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.7",
+                  "lahuspind": "2.1",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "4",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "34",
+                "ehrKood": "102011470-1186744",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.3",
+                  "lahuspind": "2.1",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "3",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "33",
+                "ehrKood": "102011470-1186742",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.2",
+                  "lahuspind": "2.1",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "3",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "32",
+                "ehrKood": "102011470-1186740",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.3",
+                  "lahuspind": "3.9",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "3",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "31",
+                "ehrKood": "102011470-1186738",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.6",
+                  "lahuspind": "1.7",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "2",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "30",
+                "ehrKood": "102011470-1186736",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.2",
+                  "lahuspind": "1.8",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "2",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "elektriotseküte"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "29",
+                "ehrKood": "102011470-1186734",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.4",
+                  "lahuspind": "1.8",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "2",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "28",
+                "ehrKood": "102011470-1186732",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.6",
+                  "lahuspind": "1.9",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "1",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "27",
+                "ehrKood": "102011470-1186730",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.1",
+                  "lahuspind": "1.8",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "1",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "26",
+                "ehrKood": "102011470-1186728",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.5",
+                  "lahuspind": "1.8",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "1",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "25",
+                "ehrKood": "102011470-1186726",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.2",
+                  "lahuspind": "5.3",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "5",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "24",
+                "ehrKood": "102011470-1186724",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "74.9",
+                  "lahuspind": "5.5",
+                  "tubadeArv": "4",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "5",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "23",
+                "ehrKood": "102011470-1186722",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.8",
+                  "lahuspind": "5.6",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "4",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "elektriotseküte"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "22",
+                "ehrKood": "102011470-1186720",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "75.3",
+                  "lahuspind": "3.1",
+                  "tubadeArv": "4",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "4",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "21",
+                "ehrKood": "102011470-1186718",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.4",
+                  "lahuspind": "4.9",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "3",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "20",
+                "ehrKood": "102011470-1186716",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "75.1",
+                  "lahuspind": "4.8",
+                  "tubadeArv": "4",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "3",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "19",
+                "ehrKood": "102011470-1186714",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.6",
+                  "lahuspind": "4.8",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "2",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "18",
+                "ehrKood": "102011470-1186712",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "75.3",
+                  "lahuspind": "5.0",
+                  "tubadeArv": "4",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "2",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "17",
+                "ehrKood": "102011470-1186710",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.3",
+                  "lahuspind": "5.7",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "1",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "16",
+                "ehrKood": "102011470-1186708",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "75.4",
+                  "lahuspind": "6.1",
+                  "tubadeArv": "4",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "1",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "15",
+                "ehrKood": "102011470-1186706",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.9",
+                  "lahuspind": "2.9",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "5",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "14",
+                "ehrKood": "102011470-1186704",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "32.0",
+                  "lahuspind": "3.2",
+                  "tubadeArv": "1",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "5",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "13",
+                "ehrKood": "102011470-1186702",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.6",
+                  "lahuspind": "2.9",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "5",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "12",
+                "ehrKood": "102011470-1186700",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "62.0",
+                  "lahuspind": "2.9",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "4",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "11",
+                "ehrKood": "102011470-1186698",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "31.7",
+                  "lahuspind": "3.9",
+                  "tubadeArv": "1",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "4",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "10",
+                "ehrKood": "102011470-1186696",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.5",
+                  "lahuspind": "3.2",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "4",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "9",
+                "ehrKood": "102011470-1186694",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.8",
+                  "lahuspind": "2.0",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "3",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "8",
+                "ehrKood": "102011470-1186692",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "31.7",
+                  "lahuspind": "2.3",
+                  "tubadeArv": "1",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "3",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "7",
+                "ehrKood": "102011470-1186690",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.7",
+                  "lahuspind": "4.5",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "3",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "6",
+                "ehrKood": "102011470-1186688",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.9",
+                  "lahuspind": "5.1",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "2",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "5",
+                "ehrKood": "102011470-1186686",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "31.5",
+                  "lahuspind": "3.2",
+                  "tubadeArv": "1",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "2",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "4",
+                "ehrKood": "102011470-1186684",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.5",
+                  "lahuspind": "3.5",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "2",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "3",
+                "ehrKood": "102011470-1186682",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.7",
+                  "lahuspind": "2.8",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "1",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "elektriotseküte"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "2",
+                "ehrKood": "102011470-1186680",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "31.7",
+                  "lahuspind": "2.8",
+                  "tubadeArv": "1",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "1",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "1",
+                "ehrKood": "102011470-1186678",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.4",
+                  "lahuspind": "3.1",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "1",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "65",
+                "ehrKood": "102011470-1187296",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.7",
+                  "lahuspind": "4.3",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "5",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "64",
+                "ehrKood": "102011470-1187294",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "32.4",
+                  "lahuspind": "2.6",
+                  "tubadeArv": "1",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "5",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "63",
+                "ehrKood": "102011470-1187292",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.8",
+                  "lahuspind": "2.7",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "5",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "62",
+                "ehrKood": "102011470-1187290",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.8",
+                  "lahuspind": "2.7",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "4",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "61",
+                "ehrKood": "102011470-1187288",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "32.1",
+                  "lahuspind": "2.9",
+                  "tubadeArv": "1",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "4",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "60",
+                "ehrKood": "102011470-1187286",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.7",
+                  "lahuspind": "2.6",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "4",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "59",
+                "ehrKood": "102011470-1187284",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.8",
+                  "lahuspind": "2.3",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "3",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "58",
+                "ehrKood": "102011470-1187282",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "31.8",
+                  "lahuspind": "2.0",
+                  "tubadeArv": "1",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "3",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "57",
+                "ehrKood": "102011470-1187280",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.3",
+                  "lahuspind": "4.7",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "3",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "56",
+                "ehrKood": "102011470-1187278",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.3",
+                  "lahuspind": "4.3",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "2",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "55",
+                "ehrKood": "102011470-1187276",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "31.8",
+                  "lahuspind": "3.6",
+                  "tubadeArv": "1",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "2",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "53",
+                "ehrKood": "102011470-1187272",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "48.2",
+                  "lahuspind": "3.0",
+                  "tubadeArv": "2",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "1",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "52",
+                "ehrKood": "102011470-1187270",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "32.0",
+                  "lahuspind": "3.0",
+                  "tubadeArv": "1",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "1",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "51",
+                "ehrKood": "102011470-1187268",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.9",
+                  "lahuspind": "3.1",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "1",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "50",
+                "ehrKood": "102011470-1187266",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.5",
+                  "lahuspind": "0.0",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "5",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "49",
+                "ehrKood": "102011470-1187264",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "74.8",
+                  "lahuspind": "0.0",
+                  "tubadeArv": "4",
+                  "koetavPind": "74.8",
+                  "valipindadePind": "2.3",
+                  "sissepaasuKorrus": "5",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "küttegaas (täpsustamata)",
+                      "energiaTehnosysteemiLiik": "TEHNO_MAJAPIDAMISGAAS",
+                      "energiaallikaLiikNimetus": "täpsustamata gaas"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "48",
+                "ehrKood": "102011470-1187262",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.8",
+                  "lahuspind": "0.0",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "4",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "47",
+                "ehrKood": "102011470-1187260",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "75.1",
+                  "lahuspind": "0.0",
+                  "tubadeArv": "4",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "4",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "46",
+                "ehrKood": "102011470-1187258",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.5",
+                  "lahuspind": "0.0",
+                  "tubadeArv": "3",
+                  "koetavPind": "0.0",
+                  "sissepaasuKorrus": "3",
+                  "tualettruumide_arv": "1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "Y",
+                "tahis": null,
+                "ehrKood": "102011470-3809743",
+                "liikTxt": null,
+                "ehitiseOsaPohiandmed": {
+                  "pind": "734.1"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              },
+              {
+                "liik": "K",
+                "tahis": "54",
+                "ehrKood": "102011470-1187274",
+                "liikTxt": "Eluruum",
+                "ehitiseOsaPohiandmed": {
+                  "kook": "1",
+                  "pind": "61.8",
+                  "kooginish": "0",
+                  "tubadeArv": "3",
+                  "koetavPind": "61.8",
+                  "toatemp_pind": "61.8",
+                  "valipindadePind": "0.0",
+                  "sissepaasuKorrus": "2"
+                },
+                "ehitiseOsaTehnosysteemid": {
+                  "energiaTehnosysteem": [
+                    {
+                      "energiakandjaNimetus": "puudub",
+                      "energiaTehnosysteemiLiik": "TEHNO_VENT",
+                      "energiaallikaLiikNimetus": "loomulik ventilatsioon"
+                    },
+                    {
+                      "energiakandjaNimetus": "puudub",
+                      "energiaTehnosysteemiLiik": "TEHNO_JAHUTUSA",
+                      "energiaallikaLiikNimetus": "puudub"
+                    },
+                    {
+                      "energiakandjaNimetus": "elekter",
+                      "energiaTehnosysteemiLiik": "TEHNO_ELEKLIIK",
+                      "energiaallikaLiikNimetus": "võrk"
+                    },
+                    {
+                      "energiakandjaNimetus": "maagaas",
+                      "energiaTehnosysteemiLiik": "TEHNO_MAJAPIDAMISGAAS",
+                      "energiaallikaLiikNimetus": "võrgugaas"
+                    },
+                    {
+                      "energiakandjaNimetus": "soojus (kaugküte)",
+                      "energiaTehnosysteemiLiik": "TEHNO_SOOJUSA",
+                      "energiaallikaLiikNimetus": "kaugküte"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ehitiseEnergiamargised": {
+      "energiamargis": [
+        {
+          "dokNr": "1237863",
+          "dotyId": "11564",
+          "osaKood": [21121885, 25548246, 28296497, 29622120],
+          "etaKekVal": null,
+          "onOsaline": false,
+          "dokNimetus": "Olemasoleva hoone energiamärgise teatis",
+          "dokSeisund": "DO_DOKUSEIS_REG_KANTUD",
+          "enMargisId": "14954",
+          "etaKekType": null,
+          "energiaKlass": "ENERGIAKL_E",
+          "enrgiaDokuId": "10657938",
+          "energiaMargiseKp": "2009-02-20T00:00:00.000",
+          "energiaValjastKp": "2009-02-20T00:00:00.000",
+          "energiaKaalKasutus": null,
+          "energiaKehtibKuniKp": null,
+          "energiamargiseUlatus": null,
+          "energiaValjastRegkood": "11158230",
+          "energiaValjastAsutusId": null
+        }
+      ]
+    },
+    "ehitiseKasutusotstarbed": {
+      "kasutusotstarve": [
+        {
+          "oper": "A",
+          "kaosId": "11222",
+          "ehos_id": null,
+          "kaosKood": "11222",
+          "kaosIdTxt": "Muu kolme või enama korteriga elamu",
+          "eluruumidePind": "3515.4",
+          "mitteeluruumidePind": null
+        }
+      ]
+    },
+    "ehitiseTehnilisedNaitajad": {
+      "tehnilineNaitaja": [
+        {
+          "oper": "A",
+          "jrkNr": "0",
+          "klKood": "KONS_VUND",
+          "tenaId": "103",
+          "nimetus": "madalvundament",
+          "klNimetus": "Vundamendi liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "1",
+          "klKood": "KONS_KKONSTR",
+          "tenaId": "213",
+          "nimetus": "monteeritav raudbetoon",
+          "klNimetus": "Kande- ja jäigastavate konstruktsioonide materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "6",
+          "klKood": "KONS_VLAED",
+          "tenaId": "406",
+          "nimetus": "monteeritav raudbetoon",
+          "klNimetus": "Vahelagede kandva osa materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "4",
+          "klKood": "KONS_VSEIN",
+          "tenaId": "516",
+          "nimetus": "mitmekihiline raudbetoonpaneel",
+          "klNimetus": "Välisseina liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "7",
+          "klKood": "KONS_KATUS",
+          "tenaId": "609",
+          "nimetus": "bituumen või  PVC  plaat või rullmaterjal",
+          "klNimetus": "Katusekatte materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "3",
+          "klKood": "KONS_VALISV",
+          "tenaId": "703",
+          "nimetus": "krohv",
+          "klNimetus": "Välisseina välisviimistluse materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "20",
+          "klKood": "TEHNO_VESI",
+          "tenaId": "1103",
+          "nimetus": "võrk",
+          "klNimetus": "Veevarustuse liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "10",
+          "klKood": "TEHNO_ELEKLIIK",
+          "tenaId": "2303",
+          "nimetus": "võrk",
+          "klNimetus": "Elektrisüsteemi liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "30",
+          "klKood": "TEHNO_KANAL",
+          "tenaId": "1403",
+          "nimetus": "võrk",
+          "klNimetus": "Kanalisatsiooni liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "5",
+          "klKood": "KONS_SARIKAD",
+          "tenaId": "906",
+          "nimetus": "monteeritav raudbetoon",
+          "klNimetus": "Katuste ja katuselagede kandva osa materjal",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "70",
+          "klKood": "TEHNO_VENT",
+          "tenaId": "2703",
+          "nimetus": "loomulik ventilatsioon",
+          "klNimetus": "Ventilatsiooni liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "40",
+          "klKood": "TEHNO_SOOJAVLIIK",
+          "tenaId": "2405",
+          "nimetus": "kohtküte",
+          "klNimetus": "Soojusvarustuse liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "50",
+          "klKood": "TEHNO_SOOJUSA",
+          "tenaId": "2508",
+          "nimetus": "elektriotseküte",
+          "klNimetus": "Soojusallikas",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "60",
+          "klKood": "TEHNO_ENERGIA",
+          "tenaId": "2607",
+          "nimetus": "elekter",
+          "klNimetus": "Energiakandja",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "40",
+          "klKood": "TEHNO_SOOJAVLIIK",
+          "tenaId": "2403",
+          "nimetus": "kaugküte",
+          "klNimetus": "Soojusvarustuse liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "A",
+          "jrkNr": "50",
+          "klKood": "TEHNO_SOOJUSA",
+          "tenaId": "2510",
+          "nimetus": "kaugküte",
+          "klNimetus": "Soojusallikas",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "I",
+          "jrkNr": "60",
+          "klKood": "TEHNO_ENERGIA",
+          "tenaId": "2621",
+          "nimetus": "soojus (kaugküte)",
+          "klNimetus": "Energiakandja",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "I",
+          "jrkNr": "91",
+          "klKood": "TEHNO_MAJAPIDAMISGAAS",
+          "tenaId": "20405",
+          "nimetus": "täpsustamata gaas",
+          "klNimetus": "Majapidamisgaasi liik",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "I",
+          "jrkNr": "60",
+          "klKood": "TEHNO_ENERGIA",
+          "tenaId": "2614",
+          "nimetus": "maagaas",
+          "klNimetus": "Energiakandja",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "I",
+          "jrkNr": "60",
+          "klKood": "TEHNO_ENERGIA",
+          "tenaId": "2613",
+          "nimetus": "küttegaas (täpsustamata)",
+          "klNimetus": "Energiakandja",
+          "eh_tehna_id": null,
+          "lisavaartus": null
+        },
+        {
+          "oper": "I",
+          "jrkNr": "83",
+          "klKood": "TEHNO_JAHUTUSA",
+          "tenaId": "20102",
+          "nimetus": "puudub",
+          "klNimetus": "Jahutusallika liik",
+          "eh_tehna_id": null,
+          "lisavaartus": "null"
+        },
+        {
+          "oper": "I",
+          "jrkNr": "91",
+          "klKood": "TEHNO_MAJAPIDAMISGAAS",
+          "tenaId": "20403",
+          "nimetus": "võrgugaas",
+          "klNimetus": "Majapidamisgaasi liik",
+          "eh_tehna_id": null,
+          "lisavaartus": "null"
+        }
+      ]
+    }
+  }
+}

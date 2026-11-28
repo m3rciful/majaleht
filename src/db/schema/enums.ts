@@ -10,10 +10,11 @@ export type Locale = (typeof LOCALES)[number];
 export const localeEnum = pgEnum("locale", LOCALES);
 
 export const HEATING_TYPES = ["central", "local", "other"] as const;
+export type HeatingType = (typeof HEATING_TYPES)[number];
 export const heatingTypeEnum = pgEnum("heating_type", HEATING_TYPES);
 
-/** How a building was added: by hand or from a registry (RIK). */
-export const BUILDING_SOURCES = ["manual", "rik"] as const;
+/** How a building was added: by hand or from the registries (EHR, RIK). */
+export const BUILDING_SOURCES = ["manual", "registry"] as const;
 export const buildingSourceEnum = pgEnum("building_source", BUILDING_SOURCES);
 
 /** Roles inside one building. Owners and residents are apartment members. */

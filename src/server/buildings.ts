@@ -12,7 +12,7 @@ import {
 import type { GeneratedStaircase } from "@/lib/building/layout";
 import { type BuildingRules, defaultBuildingRules } from "@/lib/building/rules";
 import {
-  previewBuilding,
+  buildingStaircases,
   rulesFromWizard,
   type BuildingWizardInput,
 } from "@/lib/building/wizard";
@@ -98,6 +98,10 @@ export async function createBuildingFromWizard(
   input: BuildingWizardInput,
   adminId: string,
 ): Promise<string> {
+  const staircases = buildingStaircases(input);
+  const areas = staircases.flatMap((s) => s.apartments.map((a) => a.areaM2));
+  const registry = input.registry ?? null;
+
   return db.transaction(async (tx) => {
     const buildingId = await createBuildingWithStructure(tx, {
       building: {
@@ -108,9 +112,17 @@ export async function createBuildingFromWizard(
         floors: Math.max(...input.sections.map((s) => s.floors)),
         hasElevator: input.building.hasElevator,
         heatingType: input.building.heatingType,
-        source: "manual",
+        ehrCode: registry?.ehrCode ?? null,
+        energyClass: registry?.energyClass ?? null,
+        // Shares are computed from it by default: only when every area is known
+        totalApartmentAreaM2:
+          registry && areas.length > 0 && areas.every((a) => a !== null)
+            ? Math.round(areas.reduce((sum, a) => sum + (a ?? 0), 0) * 100) /
+              100
+            : null,
+        source: registry ? "registry" : "manual",
       },
-      staircases: previewBuilding(input),
+      staircases,
       rules: rulesFromWizard(input),
     });
     if (input.makeMeChairman) {
