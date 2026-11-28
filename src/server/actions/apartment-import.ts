@@ -6,11 +6,11 @@ import { getDb } from "@/db/client";
 import { requirePermission } from "../access";
 import {
   applyApartmentImport,
-  ImportFileError,
   previewApartmentImport,
   readImportFile,
   type ImportPreview,
 } from "../apartment-import";
+import { ImportFileError } from "../table-file";
 
 export type ImportResult =
   | { status: "fileError"; code: ImportFileError["code"] }

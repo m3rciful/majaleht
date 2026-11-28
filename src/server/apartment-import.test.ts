@@ -1,10 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
-import {
-  ImportFileError,
-  MAX_IMPORT_BYTES,
-  readImportFile,
-} from "./apartment-import";
+import { readImportFile } from "./apartment-import";
+import { ImportFileError, MAX_IMPORT_BYTES } from "./table-file";
 
 const file = (
   bytes: Uint8Array<ArrayBuffer> | string,

@@ -325,3 +325,80 @@ export async function getReadingsOverview(
     };
   });
 }
+
+export type HistoryMonth = {
+  period: Period;
+  channel: ReadingChannel;
+  readingDate: string;
+  /** meter id → value and usage since the meter's reading before. */
+  values: Record<string, { value: number; usage: number | null }>;
+};
+
+/**
+ * All readings of an apartment, newest month first, with the meters that
+ * appear in them or are active (a replaced meter keeps its history).
+ */
+export async function getReadingHistory(
+  db: DbOrTx,
+  apartmentId: string,
+): Promise<{
+  meters: Pick<MeterWithReadings, "id" | "type" | "location">[];
+  months: HistoryMonth[];
+}> {
+  const [meterRows, rows] = await Promise.all([
+    db
+      .select({
+        id: meters.id,
+        type: meters.type,
+        location: meters.location,
+        isActive: meters.isActive,
+      })
+      .from(meters)
+      .where(eq(meters.apartmentId, apartmentId))
+      .orderBy(meterOrder, asc(meters.location)),
+    db
+      .select({
+        period: readingSubmissions.period,
+        channel: readingSubmissions.channel,
+        readingDate: readingSubmissions.readingDate,
+        meterId: meterReadings.meterId,
+        value: meterReadings.value,
+      })
+      .from(readingSubmissions)
+      .leftJoin(
+        meterReadings,
+        eq(meterReadings.submissionId, readingSubmissions.id),
+      )
+      .where(eq(readingSubmissions.apartmentId, apartmentId))
+      .orderBy(asc(readingSubmissions.period)),
+  ]);
+
+  const last = new Map<string, number>();
+  const months = new Map<Period, HistoryMonth>();
+  for (const r of rows) {
+    const month = months.get(r.period) ?? {
+      period: r.period,
+      channel: r.channel,
+      readingDate: r.readingDate,
+      values: {},
+    };
+    months.set(r.period, month);
+    if (r.meterId === null || r.value === null) continue;
+    const before = last.get(r.meterId);
+    month.values[r.meterId] = {
+      value: r.value,
+      usage:
+        before === undefined
+          ? null
+          : Math.round((r.value - before) * 1000) / 1000,
+    };
+    last.set(r.meterId, r.value);
+  }
+  const used = new Set(rows.map((r) => r.meterId));
+  return {
+    meters: meterRows
+      .filter((m) => m.isActive || used.has(m.id))
+      .map(({ id, type, location }) => ({ id, type, location })),
+    months: [...months.values()].reverse(),
+  };
+}

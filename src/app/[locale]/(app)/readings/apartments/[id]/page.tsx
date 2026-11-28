@@ -4,15 +4,11 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { z } from "zod";
 import { ReadingsForm } from "@/components/readings/readings-form";
+import { SubmissionNote } from "@/components/readings/submission-note";
 import { getDb } from "@/db/client";
 import { Link } from "@/i18n/navigation";
 import { buildingToday } from "@/lib/dates";
-import {
-  calendarDate,
-  chosenPeriod,
-  periodDate,
-  periodOf,
-} from "@/lib/readings";
+import { chosenPeriod, periodDate, periodOf } from "@/lib/readings";
 import { getUserWithPermission } from "@/server/access";
 import { getApartmentReadings, listApartmentsByIds } from "@/server/readings";
 
@@ -67,15 +63,17 @@ async function ApartmentReadings({
         </h1>
       </div>
       <p className="text-sm text-muted">
-        {submission
-          ? submission.channel === "paper"
-            ? t("submittedPaper", {
-                date: calendarDate(submission.readingDate),
-              })
-            : t("submittedApp", { date: submission.submittedAt })
-          : t("notSubmitted")}
+        <SubmissionNote submission={submission} />
       </p>
       <p>{t("boardHint")}</p>
+      <p>
+        <Link
+          href={`/readings/history/${id}`}
+          className="font-medium underline"
+        >
+          {t("historyLink")}
+        </Link>
+      </p>
       {meters.length === 0 ? (
         <p className="text-muted">{t("noMeters")}</p>
       ) : (

@@ -43,6 +43,13 @@
       "when": 1795842908997,
       "tag": "0005_readings",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795845476243,
+      "tag": "0006_reading_channel_import",
+      "breakpoints": true
     }
   ]
 }

@@ -42,7 +42,8 @@ function MarkdownLink(props: ComponentProps<"a"> & { node?: unknown }) {
 
 function MarkdownTable(props: ComponentProps<"table"> & { node?: unknown }) {
   return (
-    <div className="overflow-x-auto">
+    // Focusable: a wide table scrolls by keyboard too
+    <div tabIndex={0} className="overflow-x-auto">
       <table className="border-collapse text-sm" {...withoutNode(props)} />
     </div>
   );

@@ -1,0 +1,1 @@
+ALTER TYPE "public"."reading_channel" ADD VALUE 'import';
