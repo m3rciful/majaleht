@@ -29,16 +29,18 @@ export function shortAddress({
 }
 
 /**
- * From a full address in registry order, most general first:
+ * Parts of a full address in registry order, most general first:
  * "Ida-Viru maakond, Kohtla-Järve linn, Ahtme linnaosa, Ahtme mnt 35".
  */
-export function shortAddressFromFull(full: string): string {
+export function addressParts(full: string): Required<AddressParts> {
   const parts = full.split(", ").map((p) => p.trim());
-  const street = parts.at(-1) ?? full;
-  if (parts.length < 3) return street;
-  return shortAddress({
-    street,
-    municipality: parts[1],
-    settlement: parts.length > 3 ? parts[2] : null,
-  });
+  return {
+    street: parts.at(-1) ?? full,
+    municipality: parts.length >= 3 ? (parts[1] ?? null) : null,
+    settlement: parts.length > 3 ? (parts[2] ?? null) : null,
+  };
 }
+
+/** Short address from a full one in registry order. */
+export const shortAddressFromFull = (full: string): string =>
+  shortAddress(addressParts(full));

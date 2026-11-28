@@ -31,18 +31,28 @@ export class RegistryError extends Error {
   }
 }
 
-type Options = { fetch?: typeof fetch };
+type Options = {
+  fetch?: typeof fetch;
+  /** Other base URLs (e2e registry stub). */
+  baseUrls?: Partial<Record<Registry, string>>;
+};
 
 const TIMEOUT_MS = 10_000;
 const USER_AGENT = "Majaleht (+https://github.com/m3rciful/majaleht)";
 
-const urls = () => ({
+const urls = (options: Options) => ({
   inads:
-    process.env.INADS_URL ?? "https://inaadress.maaamet.ee/inaadress/gazetteer",
+    options.baseUrls?.inads ??
+    process.env.INADS_URL ??
+    "https://inaadress.maaamet.ee/inaadress/gazetteer",
   ehr:
+    options.baseUrls?.ehr ??
     process.env.EHR_URL ??
     "https://livekluster.ehr.ee/api/building/v3/buildingData",
-  rik: process.env.RIK_API_URL ?? "https://ariregxmlv6.rik.ee/",
+  rik:
+    options.baseUrls?.rik ??
+    process.env.RIK_API_URL ??
+    "https://ariregxmlv6.rik.ee/",
 });
 
 async function send(
@@ -77,7 +87,7 @@ export async function searchBuildings(
 ): Promise<BuildingCandidate[]> {
   const address = query.trim();
   if (address.length < MIN_ADDRESS_QUERY_LENGTH) return [];
-  const url = new URL(urls().inads);
+  const url = new URL(urls(options).inads);
   url.search = new URLSearchParams({
     address,
     results: "10",
@@ -96,7 +106,7 @@ export async function fetchEhrBuilding(
   options: Options = {},
 ): Promise<EhrBuilding> {
   if (!/^\d{1,15}$/.test(ehrCode)) throw new RegistryError("ehr", "notFound");
-  const url = new URL(urls().ehr);
+  const url = new URL(urls(options).ehr);
   url.searchParams.set("ehr_code", ehrCode);
 
   const res = await send("ehr", url.toString(), {}, options);
@@ -122,7 +132,7 @@ async function rikSearch(
     : "lihtandmedTasuta_v1";
   const res = await send(
     "rik",
-    urls().rik,
+    urls(options).rik,
     {
       method: "POST",
       headers: {

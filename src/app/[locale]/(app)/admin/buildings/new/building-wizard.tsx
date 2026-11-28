@@ -21,7 +21,9 @@ import { useRouter } from "@/i18n/navigation";
 import { previewBuilding } from "@/lib/building/wizard";
 import { createBuilding } from "@/server/actions/buildings";
 import { FacadePreview } from "./facade-preview";
+import { RegistryLookup } from "./registry-lookup";
 import {
+  applyRegistryDraft,
   initialWizardState,
   invalidPaths,
   nextSectionId,
@@ -92,6 +94,12 @@ export function BuildingWizard() {
 
         {step === "info" && (
           <>
+            <RegistryLookup
+              onApply={(draft, ku) => {
+                setState((s) => applyRegistryDraft(s, draft, ku));
+                setShowErrors(false);
+              }}
+            />
             <Field
               label={t("kuName")}
               value={state.info.kuName}
