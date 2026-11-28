@@ -3,9 +3,9 @@ import {
   BODY_MAX,
   TITLE_MAX,
   announcementSchema,
-  buildingToday,
   isExpired,
 } from "./announcements";
+import { buildingToday } from "./dates";
 
 const TODAY = "2026-11-28";
 const schema = announcementSchema(TODAY);

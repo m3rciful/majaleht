@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import { routing, type AppLocale } from "@/i18n/routing";
-import { announcementSchema, buildingToday } from "@/lib/announcements";
+import { announcementSchema } from "@/lib/announcements";
+import { buildingToday } from "@/lib/dates";
 import { requirePermission } from "../access";
 import {
   createAnnouncement,

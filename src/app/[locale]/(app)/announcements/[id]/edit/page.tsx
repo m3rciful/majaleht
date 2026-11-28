@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { z } from "zod";
 import { AnnouncementForm } from "@/components/announcements/announcement-form";
 import { getDb } from "@/db/client";
-import { buildingToday } from "@/lib/announcements";
+import { buildingToday } from "@/lib/dates";
 import {
   getAnnouncement,
   getAnnouncementBuildingId,

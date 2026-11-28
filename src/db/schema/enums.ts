@@ -70,3 +70,8 @@ export const meterLocationEnum = pgEnum("meter_location", METER_LOCATIONS);
 export const INVITATION_KINDS = ["building_role", "apartment_member"] as const;
 export type InvitationKind = (typeof INVITATION_KINDS)[number];
 export const invitationKindEnum = pgEnum("invitation_kind", INVITATION_KINDS);
+
+/** How readings reached the app: by a resident, or a paper form the board typed in. */
+export const READING_CHANNELS = ["app", "paper"] as const;
+export type ReadingChannel = (typeof READING_CHANNELS)[number];
+export const readingChannelEnum = pgEnum("reading_channel", READING_CHANNELS);

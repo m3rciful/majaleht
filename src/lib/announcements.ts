@@ -1,28 +1,10 @@
 // Announcements: the form schema and the building's local date
 // (docs/data-model.md, "Объявления").
 import { z } from "zod";
+import { isRealDate } from "./dates";
 
 export const TITLE_MAX = 120;
 export const BODY_MAX = 10_000;
-
-/** Time zone of the buildings (Estonia); see src/i18n/request.ts. */
-const BUILDING_TIME_ZONE = "Europe/Tallinn";
-
-/** Today's date ("YYYY-MM-DD") in the building's time zone. */
-export function buildingToday(now = new Date()): string {
-  // en-CA formats dates as YYYY-MM-DD
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: BUILDING_TIME_ZONE,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now);
-}
-
-const isRealDate = (s: string) => {
-  const d = new Date(`${s}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(s);
-};
 
 /**
  * The announcement form (strings as typed). `today` is the building's local
@@ -41,10 +23,10 @@ export const announcementSchema = (today: string) =>
     visibleUntil: z
       .string()
       .trim()
-      .refine(
-        (s) => s === "" || (/^\d{4}-\d{2}-\d{2}$/.test(s) && isRealDate(s)),
-        { message: "invalid", abort: true },
-      )
+      .refine((s) => s === "" || isRealDate(s), {
+        message: "invalid",
+        abort: true,
+      })
       .refine((s) => s === "" || s >= today, "past")
       .transform((s) => (s === "" ? null : s)),
   });
