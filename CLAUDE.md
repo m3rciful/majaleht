@@ -52,7 +52,7 @@ Roles: system admin → chairman (one per building) → board members (same righ
 - TypeScript is strict with `noUncheckedIndexedAccess`: `arr[0]` is `T | undefined`, check it
 - Claude hooks (`.claude/hooks/`): every edited file is run through Prettier + `eslint --fix`, remaining lint errors come back right away; any access to `.env*` (except `.env.example`), the `gh` login and the Claude login (`~/.claude/.credentials.json`, shared by all dev containers) is blocked, also in Bash
 - `npm run test:e2e` = Playwright (`e2e/`), projects mobile / iphone / desktop, Chromium only; reuses a running `npm run dev`. Every page test also calls `expectNoA11yViolations(page)` (`e2e/helpers/a11y.ts`, axe, WCAG 2.1 AA). `npm run test:e2e:ui` = Playwright UI in the browser (port 8081), `test:e2e:report` = last HTML report (port 9323)
-- VS Code tasks for all of these: `.vscode/tasks.json` (cheat sheet in README)
+- VS Code tasks for all of these: `.vscode/tasks.json` (cheat sheet in `docs/development.md`)
 - Registries (docs/roadmap.md Р4): parsing in `src/lib/registry/` (In-ADS, Ehitisregister, Äriregister XML API; fixtures are real responses), requests in `src/server/registry.ts`, wizard draft in `src/lib/building/registry-draft.ts`, actions in `src/server/actions/registry.ts`. Optional `RIK_API_USER` / `RIK_API_PASSWORD` (without them the free Äriregister search is used). Tests never call the real registries: e2e sets `REGISTRY_STUB_COOKIE` and the dev server then asks `e2e/registry-stub.ts` (port 4010, started by Playwright); the cookie is ignored outside development
 - e2e sessions: `e2e/auth.setup.ts` signs in once per role (chairman, owner, resident) through Mailpit and saves `e2e/.auth/<role>.json`; tests run as the chairman by default, choose another with `test.use({ storageState: storageStateFor("owner") })` or none with `{ cookies: [], origins: [] }`. Needs the seed (CI seeds `ku_test` before e2e)
 - E-mails in tests: `e2e/helpers/mailpit.ts` (`uniqueEmail`, `waitForEmail`, `extractLink`, `expectNoEmail`, `deleteEmailsTo`) and `e2e/helpers/auth.ts` (`signIn`, `requestLoginLink`). Tests run in parallel against one Mailpit: one address per test or per project, never clear the whole mailbox
@@ -66,6 +66,30 @@ Roles: system admin → chairman (one per building) → board members (same righ
 
 - `docs/roadmap.md` — phases and next steps (keep checkboxes up to date)
 - `docs/data-model.md` — data model and permissions; update it when the schema changes
+- `docs/development.md` — commands, VS Code tasks, local addresses, test logins (moved out of the README to keep it short); update it when a command, task, port or seed login changes
+
+### Keep the README status up to date
+
+The table "What works" in `README.md` (right under "Status: early development.") tells visitors, in plain English, what they can already use. Keep it in the same change (same PR) as the feature, not later.
+
+When to update it:
+
+- a user-visible feature is finished (also a smaller part, e.g. "reminder before the deadline");
+- work on a planned feature starts (Planned → In progress) or it is dropped;
+- the board starts using a feature in the pilot building (→ Pilot). Only when the user says so: Claude cannot know it from the code.
+
+How:
+
+1. One row per feature that a resident or the board would recognize. Describe what a person can do, not how it is built: no file names, routes, table names or library names. Keep rows short; details belong in `docs/roadmap.md`.
+2. Use only these stages (they are explained above the table):
+   - **Ready to try**: built, covered by tests (`npm run check` and e2e pass), can be tried with the seed data;
+   - **Pilot**: used by real people in the pilot building;
+   - **In progress**: work started, not finished;
+   - **Planned**: not started yet.
+3. Order: finished rows first, then In progress, then Planned. If only part of a feature is done, write the done part as one row and the missing part as its own row (e.g. "Meter readings" Ready to try + "Reminder before the meter reading deadline" Planned).
+4. The table must agree with the checkboxes in `docs/roadmap.md`: tick the roadmap box and change the README row together.
+5. Do not add instructions, commands or long explanations to the README. Setup for a building stays in "Run it for your building"; everything for developers goes to `docs/development.md` (README only links to it). If a README section grows past a screen, move it to `docs/` and leave a one-line link.
+6. Run `npm run format` afterwards (Prettier aligns the table).
 
 ## Conventions
 
