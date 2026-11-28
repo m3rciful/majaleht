@@ -14,9 +14,7 @@ import {
 } from "./apartments";
 
 describe("apartments", () => {
-  test("listed by staircase, top floor first, with member counts", async ({
-    tx,
-  }) => {
+  test("listed by staircase, by number, with member counts", async ({ tx }) => {
     const { buildingId, apartments: rows } = await createBuilding(tx);
     await addMember(tx, { apartmentId: rows[0]!.id, relation: "owner" });
     await addMember(tx, { apartmentId: rows[0]!.id, relation: "resident" });
@@ -30,12 +28,12 @@ describe("apartments", () => {
     const [staircase] = await listBuildingApartments(tx, buildingId);
     expect(staircase?.number).toBe(1);
     expect(staircase?.apartments.map((a) => [a.number, a.floor])).toEqual([
-      ["3", 2],
-      ["4", 2],
       ["1", 1],
       ["2", 1],
+      ["3", 2],
+      ["4", 2],
     ]);
-    expect(staircase?.apartments[2]).toMatchObject({
+    expect(staircase?.apartments[0]).toMatchObject({
       number: "1",
       owners: 1,
       residents: 1,

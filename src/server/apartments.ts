@@ -33,7 +33,7 @@ export type StaircaseWithApartments = {
   apartments: ApartmentRow[];
 };
 
-/** Staircases in order, each with its apartments from the top floor down. */
+/** Staircases in order, each with its apartments by number (12, 12a, 13). */
 export async function listBuildingApartments(
   db: DbOrTx,
   buildingId: string,
@@ -77,10 +77,8 @@ export async function listBuildingApartments(
     ...s,
     apartments: rows
       .filter((r) => r.staircaseId === s.id)
-      .sort(
-        (a, b) =>
-          b.floor - a.floor ||
-          a.number.localeCompare(b.number, undefined, { numeric: true }),
+      .sort((a, b) =>
+        a.number.localeCompare(b.number, undefined, { numeric: true }),
       ),
   }));
 }

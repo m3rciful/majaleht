@@ -14,11 +14,11 @@ import {
   Select,
   TextField,
 } from "@heroui/react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useRef, useState, useTransition } from "react";
 import { METER_TYPES, type MeterType } from "@/db/schema/enums";
 import { useRouter } from "@/i18n/navigation";
-import { previewBuilding } from "@/lib/building/wizard";
+import { buildingStaircases } from "@/lib/building/wizard";
 import { createBuilding } from "@/server/actions/buildings";
 import { FacadePreview } from "./facade-preview";
 import { RegistryLookup } from "./registry-lookup";
@@ -35,6 +35,7 @@ import {
 
 export function BuildingWizard() {
   const t = useTranslations("Wizard");
+  const format = useFormatter();
   const router = useRouter();
   const [state, setState] = useState<WizardState>(initialWizardState);
   const [stepIndex, setStepIndex] = useState(0);
@@ -49,7 +50,8 @@ export function BuildingWizard() {
     errors.some((e) => e === path || e.startsWith(`${path}.`));
 
   const preview = useMemo(
-    () => (step === "preview" ? previewBuilding(toWizardInput(state)) : null),
+    () =>
+      step === "preview" ? buildingStaircases(toWizardInput(state)) : null,
     [step, state],
   );
 
@@ -176,6 +178,13 @@ export function BuildingWizard() {
                 <legend className="px-1 font-medium">
                   {t("section", { id: section.id })}
                 </legend>
+                <SectionUsage
+                  staircases={state.staircases.flatMap((s, j) =>
+                    s.section === section.id ? [String(j + 1)] : [],
+                  )}
+                  format={format}
+                  t={t}
+                />
                 <div className="grid grid-cols-2 gap-3">
                   <Field
                     label={t("floors")}
@@ -438,7 +447,7 @@ function PreviewStep({
   onChairmanChange,
 }: {
   state: WizardState;
-  preview: ReturnType<typeof previewBuilding>;
+  preview: ReturnType<typeof buildingStaircases>;
   onChairmanChange: (value: boolean) => void;
 }) {
   const t = useTranslations("Wizard");
@@ -456,7 +465,10 @@ function PreviewStep({
           {t("mismatch", { expected, apartments })}
         </p>
       )}
-      <FacadePreview staircases={preview} />
+      <FacadePreview
+        staircases={preview}
+        showRooms={(state.registry?.apartments.length ?? 0) > 0}
+      />
       <Checkbox isSelected={state.makeMeChairman} onChange={onChairmanChange}>
         <Checkbox.Content>
           <Checkbox.Control>
@@ -513,5 +525,25 @@ function Choice({ value, label }: { value: string; label: string }) {
         <Label>{label}</Label>
       </Radio.Content>
     </Radio>
+  );
+}
+
+/** Which staircases use a section type (they are chosen in the next step). */
+function SectionUsage({
+  staircases,
+  format,
+  t,
+}: {
+  staircases: string[];
+  format: ReturnType<typeof useFormatter>;
+  t: ReturnType<typeof useTranslations<"Wizard">>;
+}) {
+  return (
+    <p className="text-sm text-muted">
+      {t("sectionStaircases", {
+        count: staircases.length,
+        list: format.list(staircases),
+      })}
+    </p>
   );
 }
