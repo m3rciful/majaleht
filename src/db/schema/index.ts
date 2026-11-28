@@ -8,4 +8,5 @@ export * from "./buildings";
 export * from "./members";
 export * from "./meters";
 export * from "./invitations";
+export * from "./announcements";
 export * from "./relations";

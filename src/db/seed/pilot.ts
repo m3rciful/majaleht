@@ -4,11 +4,13 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
 import type { DbOrTx } from "@/db/client";
 import {
+  announcements,
   apartmentMembers,
   apartments,
   buildingRoles,
   buildings,
   memberPermissions,
+  staircases,
   users,
   type MemberRelation,
 } from "@/db/schema";
@@ -262,6 +264,43 @@ export async function seedPilotBuilding(db: DbOrTx): Promise<SeedSummary> {
         userId: accountantId,
         role: "accountant",
         assignedBy: adminId,
+      },
+    ]);
+
+    const [staircase2] = await tx
+      .select({ id: staircases.id })
+      .from(staircases)
+      .where(
+        and(eq(staircases.buildingId, buildingId), eq(staircases.number, 2)),
+      );
+    const chairmanId = roleUsers.chairman!;
+    await tx.insert(announcements).values([
+      {
+        buildingId,
+        title: "Veenäidud kuu 28. kuupäevaks",
+        body: "Palun sisestage külma ja sooja vee ning gaasi näidud **iga kuu 28. kuupäevaks**.\n\nPaberil vormi võib veel panna postkasti „VESI”.",
+        isPinned: true,
+        authorId: chairmanId,
+        updatedBy: chairmanId,
+        publishedAt: new Date("2026-09-01T09:00:00+03:00"),
+      },
+      {
+        buildingId,
+        staircaseId: staircase2!.id,
+        title: "Keldri koristus",
+        body: "2. trepikoja keldrikoridor koristatakse. Palun viige oma asjad koridorist ära.\n\n- jalgrattad\n- kastid\n- vana mööbel",
+        authorId: chairmanId,
+        updatedBy: chairmanId,
+        publishedAt: new Date("2026-10-10T18:00:00+03:00"),
+      },
+      {
+        buildingId,
+        title: "Sooja vee katkestus",
+        body: "Sooja vett ei ole 15. jaanuaril kella 9–15.",
+        visibleUntil: "2025-01-15",
+        authorId: chairmanId,
+        updatedBy: chairmanId,
+        publishedAt: new Date("2025-01-10T12:00:00+02:00"),
       },
     ]);
 

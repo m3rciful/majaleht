@@ -130,3 +130,39 @@ export async function pilotApartmentId(number: string): Promise<string> {
     return row!.id;
   });
 }
+
+/**
+ * Adds an announcement to the seeded pilot building, by the chairman.
+ * `staircase` null = the whole building.
+ */
+export async function addPilotAnnouncement({
+  title,
+  body = "Test announcement.",
+  staircase = null,
+  visibleUntil = null,
+}: {
+  title: string;
+  body?: string;
+  staircase?: number | null;
+  visibleUntil?: string | null;
+}): Promise<string> {
+  return withDb(async (sql) => {
+    const [row] = await sql<{ id: string }[]>`
+      insert into announcements
+        (building_id, staircase_id, title, body, visible_until, author_id)
+      select b.id,
+        (select s.id from staircases s
+         where s.building_id = b.id and s.number = ${staircase}),
+        ${title}, ${body}, ${visibleUntil},
+        (select id from users where email = 'chairman@example.test')
+      from buildings b where b.ku_reg_code = '80000000'
+      returning id`;
+    return row!.id;
+  });
+}
+
+export async function deleteAnnouncementsByTitle(titles: string[]) {
+  await withDb(
+    (sql) => sql`delete from announcements where title in ${sql(titles)}`,
+  );
+}
