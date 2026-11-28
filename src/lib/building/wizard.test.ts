@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildingStaircases,
   buildingWizardSchema,
   previewBuilding,
   rulesFromWizard,
@@ -87,5 +88,61 @@ describe("building wizard", () => {
     expect(rules.faultCategories).toContain("elevator");
     expect(rules.faultCategories.at(-1)).toBe("other");
     expect(rules.readingsDeadlineDay).toBe(28);
+  });
+});
+
+describe("buildingStaircases", () => {
+  const registry = {
+    ehrCode: "102011470",
+    energyClass: "E" as const,
+    apartments: [
+      { number: "1", floor: 1, rooms: 2, areaM2: 48.4 },
+      // Wrong floor for the wizard's layout: not applied
+      { number: "4", floor: 1, rooms: 2, areaM2: 48.5 },
+      { number: "16", floor: 1, rooms: 4, areaM2: null },
+    ],
+  };
+  const apartment = (
+    staircases: ReturnType<typeof buildingStaircases>,
+    number: string,
+  ) => staircases.flatMap((s) => s.apartments).find((a) => a.number === number);
+
+  it("takes rooms and areas from the registry where number and floor match", () => {
+    const staircases = buildingStaircases({ ...pilot, registry });
+    expect(apartment(staircases, "1")).toMatchObject({
+      rooms: 2,
+      areaM2: 48.4,
+    });
+    expect(apartment(staircases, "4")).toMatchObject({
+      floor: 2,
+      rooms: null,
+      areaM2: null,
+    });
+    expect(apartment(staircases, "16")).toMatchObject({
+      rooms: 4,
+      areaM2: null,
+    });
+  });
+
+  it("is the preview without registry data", () => {
+    expect(buildingStaircases(pilot)).toEqual(previewBuilding(pilot));
+  });
+
+  it("validates registry data", () => {
+    expect(buildingWizardSchema.safeParse({ ...pilot, registry }).success).toBe(
+      true,
+    );
+    for (const bad of [
+      { ...registry, ehrCode: "1&x" },
+      { ...registry, energyClass: "Z" },
+      {
+        ...registry,
+        apartments: [{ number: "", floor: 1, rooms: null, areaM2: null }],
+      },
+    ]) {
+      expect(
+        buildingWizardSchema.safeParse({ ...pilot, registry: bad }).success,
+      ).toBe(false);
+    }
   });
 });

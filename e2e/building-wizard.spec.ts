@@ -144,8 +144,18 @@ test.describe("building wizard: find in the registries", () => {
     await expect(page.getByText("65 apartments in 5 staircases")).toBeVisible();
     await expect(page.getByText("Staircase 2: apartments 16–25")).toBeVisible();
     await expect(page.getByText(/Expected apartments/)).toHaveCount(0);
+    await page.getByText("I am the chairman of this building").click();
     await page.getByRole("button", { name: "Create building" }).click();
     await expect(page).toHaveURL(/\/en$/);
+
+    // Exact rooms and areas from Ehitisregister
+    await page.goto("/en/building");
+    const row = (number: string) =>
+      page.getByRole("link", { name: new RegExp(`^Apartment ${number}\\b`) });
+    await expect(row("1")).toContainText("2 rooms");
+    await expect(row("1")).toContainText("48.4 m²");
+    await expect(row("16")).toContainText("4 rooms");
+    await expect(row("16")).toContainText("75.4 m²");
   });
 
   test("tells when nothing is found or the registry is down", async ({

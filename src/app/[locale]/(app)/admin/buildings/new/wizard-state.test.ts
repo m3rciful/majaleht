@@ -89,7 +89,6 @@ describe("applyRegistryDraft", () => {
     expect(state.expected).toBe("65");
     expect(state.registry).toMatchObject({
       ehrCode: "102011470",
-      floors: 5,
       energyClass: "E",
     });
     expect(state.registry?.apartments).toHaveLength(65);

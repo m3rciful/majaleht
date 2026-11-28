@@ -217,5 +217,5 @@
 3. Создание дома из реестров (Р4):
    - [x] клиенты In-ADS, EHR, RIK (`src/server/registry.ts`), разбор ответов (`src/lib/registry/`) и черновик мастера (`src/lib/building/registry-draft.ts`) с тестами на фикстурах
    - [x] шаг «Найти в реестре» в мастере: адрес → здание → KÜ → черновик мастера (блок на первом шаге, `registry-lookup.tsx`)
-   - [ ] создание дома с точными площадями и комнатами, `ehr_code`, `source = registry`
+   - [x] создание дома с точными площадями и комнатами, `ehr_code`, `energy_class`, `total_apartment_area_m2`, `source = registry`
    - [x] e2e со stub-сервером реестров (`e2e/registry-stub.ts`)

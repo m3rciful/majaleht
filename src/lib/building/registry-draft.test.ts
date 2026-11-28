@@ -81,7 +81,6 @@ describe("draftFromRegistry", () => {
     });
     expect(draft).toMatchObject({
       ehrCode: "102011470",
-      floors: 5,
       energyClass: "E",
     });
     expect(draftFromRegistry(pilot, null, "2026-11-28").building).toMatchObject(
@@ -92,7 +91,7 @@ describe("draftFromRegistry", () => {
   it("keeps a fresh energy label without a warning", () => {
     const fresh = {
       ...pilot,
-      energyLabel: { energyClass: "C", issuedOn: "2020-05-01" },
+      energyLabel: { energyClass: "C" as const, issuedOn: "2020-05-01" },
     };
     expect(draftFromRegistry(fresh, ku, "2026-11-28").warnings).toEqual([]);
   });

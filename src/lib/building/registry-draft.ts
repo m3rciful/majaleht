@@ -37,8 +37,7 @@ export type RegistryDraft = {
   /** Exact values from EHR, applied by number when the building is created. */
   apartments: EhrApartment[];
   ehrCode: string;
-  floors: number | null;
-  energyClass: string | null;
+  energyClass: NonNullable<EhrBuilding["energyLabel"]>["energyClass"] | null;
   warnings: DraftWarning[];
 };
 
@@ -213,7 +212,6 @@ export function draftFromRegistry(
     expectedApartments: ehr.apartments.length || null,
     apartments: ehr.apartments,
     ehrCode: ehr.ehrCode,
-    floors: ehr.floors,
     energyClass: label?.energyClass ?? null,
     warnings,
   };

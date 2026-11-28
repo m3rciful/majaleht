@@ -5,6 +5,11 @@ import { z } from "zod";
 import type { HeatingType } from "@/db/schema/enums";
 import { shortAddressFromFull } from "./address";
 
+export const ENERGY_CLASSES = ["A", "B", "C", "D", "E", "F", "G", "H"] as const;
+type EnergyClass = (typeof ENERGY_CLASSES)[number];
+const isEnergyClass = (v: string | undefined): v is EnergyClass =>
+  (ENERGY_CLASSES as readonly (string | undefined)[]).includes(v);
+
 export type EhrApartment = {
   /** Text: numbers like "12a" exist. */
   number: string;
@@ -26,7 +31,7 @@ export type EhrBuilding = {
   floors: number | null;
   hasElevator: boolean | null;
   heatingType: HeatingType | null;
-  energyLabel: { energyClass: string; issuedOn: string | null } | null;
+  energyLabel: { energyClass: EnergyClass; issuedOn: string | null } | null;
   /** Residential area of the building ("eluruumide pind"). */
   residentialAreaM2: number | null;
   /** Sorted by number. */
@@ -196,14 +201,13 @@ function heatingType(apartments: Part[], e: Response): HeatingType | null {
 /** The newest label; "ENERGIAKL_E" → "E". */
 function latestEnergyLabel(e: Response): EhrBuilding["energyLabel"] {
   const labels = (e.ehitiseEnergiamargised?.energiamargis ?? [])
-    .map((m) => ({
-      energyClass: /^ENERGIAKL_([A-H])$/.exec(m.energiaKlass ?? "")?.[1],
-      issuedOn: m.energiaMargiseKp?.slice(0, 10) ?? null,
-    }))
-    .filter(
-      (m): m is { energyClass: string; issuedOn: string | null } =>
-        m.energyClass !== undefined,
-    )
+    .flatMap((m) => {
+      const energyClass = /^ENERGIAKL_(.)$/.exec(m.energiaKlass ?? "")?.[1];
+      if (!isEnergyClass(energyClass)) return [];
+      return [
+        { energyClass, issuedOn: m.energiaMargiseKp?.slice(0, 10) ?? null },
+      ];
+    })
     .sort((a, b) => (b.issuedOn ?? "").localeCompare(a.issuedOn ?? ""));
   return labels[0] ?? null;
 }

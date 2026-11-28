@@ -29,7 +29,7 @@ export type WizardState = {
   /** Filled from the registries: values the form has no fields for. */
   registry: Pick<
     RegistryDraft,
-    "ehrCode" | "floors" | "energyClass" | "apartments"
+    "ehrCode" | "energyClass" | "apartments"
   > | null;
 };
 
@@ -106,6 +106,7 @@ export function toWizardInput(state: WizardState): BuildingWizardInput {
     meters: state.meters,
     expectedApartments: optionalNumber(state.expected),
     makeMeChairman: state.makeMeChairman,
+    registry: state.registry,
   };
 }
 
@@ -167,7 +168,6 @@ export function applyRegistryDraft(
     expected: text(draft.expectedApartments),
     registry: {
       ehrCode: draft.ehrCode,
-      floors: draft.floors,
       energyClass: draft.energyClass,
       apartments: draft.apartments,
     },
