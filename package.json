@@ -30,6 +30,7 @@
     "@heroui/styles": "^3.2.8",
     "better-auth": "^1.7.28",
     "drizzle-orm": "^0.45.4",
+    "fast-xml-parser": "^5.12.1",
     "next": "16.4.6",
     "next-intl": "^4.16.2",
     "nodemailer": "^10.6.1",

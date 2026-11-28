@@ -50,6 +50,13 @@
       "when": 1795845476243,
       "tag": "0006_reading_channel_import",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795861464319,
+      "tag": "0007_building_source_registry",
+      "breakpoints": true
     }
   ]
 }
