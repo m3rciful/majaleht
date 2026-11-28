@@ -72,8 +72,19 @@ Stack: Next.js 16, HeroUI v3, Tailwind CSS v4, PostgreSQL 17, Drizzle ORM, next-
 | Playwright UI          | http://localhost:8081        |
 | Playwright report      | http://localhost:9323        |
 
-Sign in at http://localhost:3000/en/login with a seed address, then open the link from Mailpit (http://localhost:8025).
-Seed logins (fictional people, all `@example.test`): `admin`, `chairman`, `board1`, `board2`, `accountant`, `owner`, `resident`.
+### Sign in locally
+
+Open http://localhost:3000/en/login, enter one of the seed addresses below, then open the sign-in link from Mailpit (http://localhost:8025).
+The addresses exist after `npm run db:seed` (or `db:reset`); they are defined in `SEED_LOGINS` (`src/db/seed/pilot.ts`).
+
+| Role                              | E-mail                                       |
+| --------------------------------- | -------------------------------------------- |
+| System admin                      | `admin@example.test`                         |
+| Chairman                          | `chairman@example.test`                      |
+| Board members                     | `board1@example.test`, `board2@example.test` |
+| Accountant                        | `accountant@example.test`                    |
+| Owner (only owner of apartment 2) | `owner@example.test`                         |
+| Resident (tenant in apartment 3)  | `resident@example.test`                      |
 
 ## License
 
