@@ -57,6 +57,76 @@
     "invalid": "Check the value.",
     "past": "This date has already passed."
   },
+  "Documents": {
+    "title": "Documents",
+    "intro": "Statutes, house rules, meeting minutes and other documents of your building.",
+    "add": "Add document",
+    "empty": "No documents yet.",
+    "categories": {
+      "statutes": "Statutes",
+      "house_rules": "House rules",
+      "parking_rules": "Parking rules",
+      "meeting_minutes": "Meeting minutes",
+      "budget": "Budget",
+      "annual_report": "Annual reports",
+      "contract": "Contracts",
+      "other": "Other"
+    },
+    "visibility": {
+      "residents": "Everyone in the building",
+      "owners": "Owners",
+      "board": "Board only"
+    },
+    "visibilityHints": {
+      "residents": "Owners and residents of all apartments.",
+      "owners": "Owners, and residents whom an owner allowed to see such documents.",
+      "board": "The board only."
+    },
+    "badge": {
+      "owners": "Owners",
+      "board": "Board only"
+    },
+    "fieldTitle": "Title",
+    "fieldCategory": "Category",
+    "fieldVisibility": "Who can see it",
+    "fieldDate": "Date of the document",
+    "dateHint": "When it was adopted or signed. Optional.",
+    "fieldNote": "Note",
+    "noteHint": "Optional, for example: adopted by the general meeting.",
+    "fieldFile": "File",
+    "fileHint": "PDF, Word, Excel or OpenDocument, up to {max} MB.",
+    "required": "Fill in this field.",
+    "tooLong": "At most {max} characters.",
+    "invalid": "Check this value.",
+    "fileRequired": "Choose a file.",
+    "fileTooLarge": "The file is larger than {max} MB.",
+    "fileBadType": "This file type is not accepted. Use PDF, Word, Excel or OpenDocument.",
+    "upload": "Upload",
+    "save": "Save",
+    "cancel": "Cancel",
+    "back": "All documents",
+    "newTitle": "New document",
+    "editTitle": "Edit document",
+    "open": "Open",
+    "download": "Download",
+    "openLabel": "Open {name}",
+    "downloadLabel": "Download {name}",
+    "fileInfo": "{type} · {size}",
+    "dated": "Dated {date, date, long}",
+    "uploaded": "Uploaded {date, date, long}",
+    "uploadedBy": "Uploaded {date, date, long} by {name}",
+    "versions": "{count, plural, one {# version} other {# versions}}",
+    "history": "Versions",
+    "current": "Current",
+    "newVersion": "New version",
+    "newVersionHint": "The new file becomes the current version. Earlier versions stay in the list above.",
+    "addVersion": "Upload version",
+    "versionAdded": "The new version is uploaded.",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteHeading": "Delete the document?",
+    "deleteBody": "“{title}” and all its versions will be deleted for good."
+  },
   "Readings": {
     "title": "Meter readings",
     "open": "Submit the readings for {month, date, ::MMMMyyyy} by {deadline, date, long}.",
@@ -177,10 +247,6 @@
     "faults": {
       "title": "Fault reports",
       "description": "Report a problem in the building, with a photo."
-    },
-    "documents": {
-      "title": "Documents",
-      "description": "Statutes, house rules and meeting minutes of your building."
     }
   },
   "Profile": {

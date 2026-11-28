@@ -57,6 +57,76 @@
     "invalid": "Kontrolli väärtust.",
     "past": "See kuupäev on juba möödas."
   },
+  "Documents": {
+    "title": "Dokumendid",
+    "intro": "Teie maja põhikiri, kodukord, koosolekute protokollid ja muud dokumendid.",
+    "add": "Lisa dokument",
+    "empty": "Dokumente veel ei ole.",
+    "categories": {
+      "statutes": "Põhikiri",
+      "house_rules": "Kodukord",
+      "parking_rules": "Parkimiskord",
+      "meeting_minutes": "Koosolekute protokollid",
+      "budget": "Majanduskava",
+      "annual_report": "Majandusaasta aruanded",
+      "contract": "Lepingud",
+      "other": "Muu"
+    },
+    "visibility": {
+      "residents": "Kõik maja elanikud",
+      "owners": "Omanikud",
+      "board": "Ainult juhatus"
+    },
+    "visibilityHints": {
+      "residents": "Kõigi korterite omanikud ja elanikud.",
+      "owners": "Omanikud ning elanikud, kellele omanik on lubanud selliseid dokumente näha.",
+      "board": "Ainult juhatus."
+    },
+    "badge": {
+      "owners": "Omanikud",
+      "board": "Ainult juhatus"
+    },
+    "fieldTitle": "Pealkiri",
+    "fieldCategory": "Kategooria",
+    "fieldVisibility": "Kes näeb",
+    "fieldDate": "Dokumendi kuupäev",
+    "dateHint": "Millal see vastu võeti või allkirjastati. Ei ole kohustuslik.",
+    "fieldNote": "Märkus",
+    "noteHint": "Ei ole kohustuslik, näiteks: vastu võetud üldkoosolekul.",
+    "fieldFile": "Fail",
+    "fileHint": "PDF, Word, Excel või OpenDocument, kuni {max} MB.",
+    "required": "Täida see väli.",
+    "tooLong": "Kõige rohkem {max} märki.",
+    "invalid": "Kontrolli väärtust.",
+    "fileRequired": "Vali fail.",
+    "fileTooLarge": "Fail on suurem kui {max} MB.",
+    "fileBadType": "Seda failitüüpi ei saa lisada. Kasuta PDF-, Wordi-, Exceli- või OpenDocumenti faili.",
+    "upload": "Laadi üles",
+    "save": "Salvesta",
+    "cancel": "Tühista",
+    "back": "Kõik dokumendid",
+    "newTitle": "Uus dokument",
+    "editTitle": "Muuda dokumenti",
+    "open": "Ava",
+    "download": "Laadi alla",
+    "openLabel": "Ava {name}",
+    "downloadLabel": "Laadi alla {name}",
+    "fileInfo": "{type} · {size}",
+    "dated": "Kuupäev {date, date, long}",
+    "uploaded": "Üles laaditud {date, date, long}",
+    "uploadedBy": "Üles laaditud {date, date, long}, {name}",
+    "versions": "{count, plural, one {# versioon} other {# versiooni}}",
+    "history": "Versioonid",
+    "current": "Kehtiv",
+    "newVersion": "Uus versioon",
+    "newVersionHint": "Uus fail saab kehtivaks versiooniks. Varasemad versioonid jäävad ülal olevasse loendisse.",
+    "addVersion": "Laadi versioon üles",
+    "versionAdded": "Uus versioon on üles laaditud.",
+    "edit": "Muuda",
+    "delete": "Kustuta",
+    "deleteHeading": "Kas kustutada dokument?",
+    "deleteBody": "„{title}” ja kõik selle versioonid kustutatakse jäädavalt."
+  },
   "Readings": {
     "title": "Arvestinäidud",
     "open": "Esita {month, date, ::MMMMyyyy} näidud hiljemalt {deadline, date, long}.",
@@ -177,10 +247,6 @@
     "faults": {
       "title": "Rikketeated",
       "description": "Teata majas olevast probleemist koos fotoga."
-    },
-    "documents": {
-      "title": "Dokumendid",
-      "description": "Sinu maja põhikiri, kodukord ja koosolekute protokollid."
     }
   },
   "Profile": {

@@ -32,7 +32,8 @@ erDiagram
     buildings ||--o{ fault_reports : ""
     fault_reports ||--o{ fault_report_comments : ""
     buildings ||--o{ documents : ""
-    files ||--o{ documents : ""
+    documents ||--o{ document_versions : "редакции"
+    files ||--|| document_versions : ""
     buildings ||--o{ invitations : ""
 ```
 
@@ -264,12 +265,15 @@ erDiagram
 - **fault_reports**: title, description, category, apartment_id (null — места общего пользования), location_note, status (`new` / `in_progress` / `resolved` / `rejected`), reporter_id.
   - **fault_report_comments**: комментарии к заявке и записи о смене статуса.
   - **fault_report_files**: фото к заявке.
-- **documents**: title, category, file_id, visibility (`residents` / `owners` / `board`), document_date, valid_from, replaces_document_id (новая редакция устава заменяет старую, история сохраняется).
-  - Категории по умолчанию: `statutes` (põhikiri), `house_rules` (kodukord), `parking_rules` (parkimiskord), `meeting_minutes`, `budget` (majanduskava), `annual_report`, `contract`, `other`. Дом может добавить свои категории (таблица **document_categories**).
+- **documents**: title, category (код, см. ниже), visibility (`residents` / `owners` / `board`), created_by, updated_at, updated_by. Сам файл — в редакциях.
+  - **document_versions**: document_id, file_id (у каждой редакции свой файл), document_date (дата принятия или подписания, может быть пустой), note («принят общим собранием»), uploaded_by, created_at (`clock_timestamp()`). Действующая редакция — самая новая; прежние остаются в истории. Новая редакция устава — новая строка здесь, а не новый документ.
+  - Категории: `statutes` (põhikiri), `house_rules` (kodukord), `parking_rules` (parkimiskord), `meeting_minutes`, `budget` (majanduskava), `annual_report`, `contract`, `other` (`DOCUMENT_CATEGORIES` в `src/lib/documents.ts`). Свои категории дома — позже, в правилах дома (как категории заявок); колонка `category` уже текстовая.
+  - Кто видит (`readableVisibilities`): `residents` — все, у кого есть квартира в доме, и правление; `owners` — собственники и жильцы с правом `documents.owners` (выданным или по умолчанию в правилах дома); `board` — только правление. Бухгалтер без квартиры и системный admin документов не видят. Загружает, правит и удаляет правление (`documents.manage`).
+  - Страницы: `/[locale]/documents` (по категориям), `/documents/new`, `/documents/<id>` (редакции, новая редакция, правка, удаление), `/documents/<id>/edit`. Файл отдаёт `/documents/<id>/file` (`?version=<id>` — прежняя редакция) с проверкой прав: PDF открывается в браузере, остальное скачивается; `X-Content-Type-Options: nosniff`. Данные в `src/server/documents.ts`, формы и проверки в `src/lib/documents.ts`.
 
 ### Общие таблицы
 
-- **files**: storage_key, original_name, mime, size_bytes, uploaded_by. Из фото при загрузке удаляем EXIF, в том числе GPS-координаты, и уменьшаем размер.
+- **files**: building_id, storage_key, original_name, mime, size_bytes, sha256, uploaded_by, created_at. Сами файлы лежат на диске в `STORAGE_DIR` под случайным ключом (`src/server/storage.ts`; в продакшне том `files`, его нужно бэкапить вместе с базой). `mime` определяется по содержимому файла, а не по тому, что прислал браузер; имя файла очищается от пути и управляющих символов. Документы принимают PDF, Word (docx, doc), Excel (xlsx, xls) и OpenDocument (odt, ods) до 15 МБ (`MAX_DOCUMENT_BYTES`; лимит запроса в `next.config.ts`). При удалении документа удаляются строки и файлы на диске. Из фото (заявки, позже) при загрузке удаляем EXIF, в том числе GPS-координаты, и уменьшаем размер.
 - **settings**: технические настройки установки (почта, языки по умолчанию). Всё, что относится к конкретному дому, хранится в `building_rules` (см. ниже).
 - **integration_credentials**: provider (`rik`, …), зашифрованный токен и параметры. Вводятся через веб-интерфейс системным admin; ключ шифрования хранится в `.env`.
 - **audit_log**: building_id, actor_id, action, entity, entity_id, data (jsonb), created_at.

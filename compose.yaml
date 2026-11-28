@@ -13,6 +13,9 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
     ports:
       - "3000:3000"
+    volumes:
+      # Uploaded files (documents). Back it up together with the database.
+      - files:/app/storage
     depends_on:
       db:
         condition: service_healthy
@@ -36,3 +39,4 @@ services:
 
 volumes:
   pgdata:
+  files:
