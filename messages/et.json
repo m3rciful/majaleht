@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "KÜ portaal",
+    "title": "Majaleht",
     "description": "Korteriühistu veebirakendus"
   },
   "Nav": {
@@ -13,7 +13,7 @@
     "profile": "Profiil"
   },
   "Header": {
-    "appName": "KÜ portaal",
+    "appName": "Majaleht",
     "switchBuilding": "Maja"
   },
   "Home": {
@@ -71,21 +71,21 @@
   "Email": {
     "loginLink": {
       "subject": "Sinu sisselogimislink",
-      "intro": "KÜ portaali sisselogimiseks ava see link:",
+      "intro": "Majalehte sisselogimiseks ava see link:",
       "button": "Logi sisse",
       "expires": "Link kehtib {minutes} minutit ja töötab ühe korra.",
       "ignore": "Kui sa ei soovinud sisse logida, jäta see kiri tähelepanuta."
     },
     "invitation": {
-      "subject": "Kutse KÜ portaali: {address}",
-      "intro": "{inviter} kutsub sind KÜ portaali ({address}) rollis: {what}.",
+      "subject": "Kutse Majalehte: {address}",
+      "intro": "{inviter} kutsub sind Majalehte ({address}) rollis: {what}.",
       "button": "Ava kutse",
       "expires": "Kutse kehtib {days} päeva.",
       "ignore": "Kui sa sellest midagi ei tea, jäta see kiri tähelepanuta."
     }
   },
   "Setup": {
-    "title": "Portaali seadistamine",
+    "title": "Majalehe seadistamine",
     "intro": "Loo süsteemi administraator. Tema lisab majad ja määrab juhatuse esimehed. Esimeheks saad hiljem ka ise olla.",
     "name": "Sinu nimi",
     "nameRequired": "Sisesta oma nimi.",
@@ -93,7 +93,7 @@
     "invalidEmail": "Sisesta korrektne e-posti aadress.",
     "submit": "Loo administraator",
     "done": "Valmis. Sisselogimislink saadeti aadressile {email}.",
-    "closed": "Portaal on juba seadistatud.",
+    "closed": "Majaleht on juba seadistatud.",
     "toLogin": "Sisselogimisele",
     "noToken": "Seadistamine ei ole lubatud: määra .env failis SETUP_TOKEN ja ava sellega /setup?token=….",
     "invalidToken": "See seadistuslink ei kehti. Kontrolli tokenit .env failis."

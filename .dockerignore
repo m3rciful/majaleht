@@ -5,3 +5,18 @@ node_modules
 .env*
 !.env.example
 npm-debug.log*
+
+# local data and test output (never in the image)
+storage
+coverage
+test-results
+playwright-report
+playwright/.cache
+e2e/.auth
+*.tsbuildinfo
+next-env.d.ts
+
+# editor and tooling
+.vscode
+.claude
+.github

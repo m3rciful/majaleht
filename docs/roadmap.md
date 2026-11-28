@@ -73,7 +73,7 @@
 - [x] Каркас Next.js 16, HeroUI v3, Tailwind v4
 - [x] Продакшн-сборка: `Dockerfile`, `compose.yaml`, `.env.example`
 - [x] Модель данных и план (этот документ)
-- [x] Лицензия AGPL-3.0, название `ku-portal`
+- [x] Лицензия AGPL-3.0, название `majaleht` (сначала было `ku-portal`)
 - [x] Первый коммит и публикация на GitHub (приватный репозиторий до выхода из беты)
 - [x] CI на GitHub Actions: проверки, unit- и e2e-тесты, сборка, Docker-образ (`.github/workflows/ci.yml`)
 
@@ -184,7 +184,7 @@
 ### Решения за вами
 
 - [x] Лицензия: AGPL-3.0-only
-- [x] Название проекта и репозитория: `ku-portal` (github.com/m3rciful/KU-Portal)
+- [x] Название проекта и репозитория: `majaleht` (github.com/m3rciful/majaleht)
 - [ ] Хостинг для вашего дома (свой сервер, Hetzner, Zone.ee…)
 - [ ] Домен (например, `ahtme35.ee` или поддомен)
 

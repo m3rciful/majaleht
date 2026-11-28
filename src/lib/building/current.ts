@@ -2,7 +2,7 @@
 // a cookie (src/server/current-building.ts).
 
 /** Cookie with the id of the building chosen in the switcher. */
-export const CURRENT_BUILDING_COOKIE = "ku_building";
+export const CURRENT_BUILDING_COOKIE = "majaleht_building";
 
 /**
  * The chosen building if the user still has access to it, otherwise the

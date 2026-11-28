@@ -32,7 +32,7 @@ test.describe("signed out", () => {
 
   test("setup is closed once an admin exists (seed)", async ({ page }) => {
     await page.goto("/en/setup?token=anything");
-    await expect(page.getByText("The portal is already set up.")).toBeVisible();
+    await expect(page.getByText("Majaleht is already set up.")).toBeVisible();
     await expectNoA11yViolations(page);
   });
 
