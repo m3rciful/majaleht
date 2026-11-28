@@ -249,7 +249,10 @@ erDiagram
 
 Структура как в предыдущей версии, к каждой таблице добавлен `building_id`:
 
-- **announcements**: title, body (Markdown), author_id, is_pinned, published_at, staircase_id (null — для всего дома).
+- **announcements**: title, body (Markdown), author_id, is_pinned, published_at, staircase_id (null — для всего дома; подъезд того же дома, составной внешний ключ), visible_until (дата, включительно; null — без срока), updated_at, updated_by.
+  - Жильцы и собственники видят объявления всего дома и подъездов своих квартир, пока не прошёл `visible_until` (по дате дома, `Europe/Tallinn`). Правление видит все, просроченные с пометкой; публикует, правит и удаляет любые (`announcements.publish`). Бухгалтер без квартиры в доме объявлений не видит (по таблице прав).
+  - Markdown показывается без HTML и картинок (картинки с чужих сайтов выдали бы читателей), ссылки только безопасные (`src/components/markdown.tsx`).
+  - Страницы: главная `/[locale]` (список: сначала закреплённые, потом новые), `/[locale]/announcements/<id>`, `/new`, `/<id>/edit`. Данные в `src/server/announcements.ts`, форма в `src/lib/announcements.ts`.
 - **fault_reports**: title, description, category, apartment_id (null — места общего пользования), location_note, status (`new` / `in_progress` / `resolved` / `rejected`), reporter_id.
   - **fault_report_comments**: комментарии к заявке и записи о смене статуса.
   - **fault_report_files**: фото к заявке.

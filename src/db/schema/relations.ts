@@ -1,4 +1,5 @@
 import { relations } from "drizzle-orm";
+import { announcements } from "./announcements";
 import {
   apartments,
   buildingRoles,
@@ -23,6 +24,7 @@ export const buildingsRelations = relations(buildings, ({ one, many }) => ({
   staircases: many(staircases),
   apartments: many(apartments),
   roles: many(buildingRoles),
+  announcements: many(announcements),
 }));
 
 export const buildingRulesRelations = relations(buildingRules, ({ one }) => ({
@@ -95,5 +97,20 @@ export const metersRelations = relations(meters, ({ one }) => ({
   apartment: one(apartments, {
     fields: [meters.apartmentId],
     references: [apartments.id],
+  }),
+}));
+
+export const announcementsRelations = relations(announcements, ({ one }) => ({
+  building: one(buildings, {
+    fields: [announcements.buildingId],
+    references: [buildings.id],
+  }),
+  staircase: one(staircases, {
+    fields: [announcements.staircaseId],
+    references: [staircases.id],
+  }),
+  author: one(users, {
+    fields: [announcements.authorId],
+    references: [users.id],
   }),
 }));

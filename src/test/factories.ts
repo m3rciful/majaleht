@@ -33,30 +33,44 @@ export async function createUser(
 }
 
 /**
- * A building with one staircase: `floors` × `perFloor` apartments numbered
- * from 1, each with the default meters. Returns ids for convenience.
+ * A building with `staircaseCount` staircases (default one) of `floors` ×
+ * `perFloor` apartments, numbered from 1, each with the default meters.
+ * `staircase` is the first one; `staircases` lists all by number.
  */
 export async function createBuilding(
   db: DbOrTx,
-  { floors = 2, perFloor = 2 }: { floors?: number; perFloor?: number } = {},
+  {
+    floors = 2,
+    perFloor = 2,
+    staircaseCount = 1,
+  }: { floors?: number; perFloor?: number; staircaseCount?: number } = {},
 ) {
-  const layout = generateBuildingLayout([
-    { floors, floorLayout: Array.from({ length: perFloor }, () => ({})) },
-  ]);
+  const layout = generateBuildingLayout(
+    Array.from({ length: staircaseCount }, () => ({
+      floors,
+      floorLayout: Array.from({ length: perFloor }, () => ({})),
+    })),
+  );
   const buildingId = await createBuildingWithStructure(db, {
     building: { kuName: `Test KÜ ${next()}`, address: "Testi 1, Tallinn" },
     staircases: layout,
   });
-  const [staircase] = await db
+  const allStaircases = await db
     .select()
     .from(staircases)
-    .where(eq(staircases.buildingId, buildingId));
+    .where(eq(staircases.buildingId, buildingId))
+    .orderBy(staircases.number);
   const rows = await db
     .select()
     .from(apartments)
     .where(eq(apartments.buildingId, buildingId))
     .orderBy(apartments.floor, apartments.position);
-  return { buildingId, staircase: staircase!, apartments: rows };
+  return {
+    buildingId,
+    staircase: allStaircases[0]!,
+    staircases: allStaircases,
+    apartments: rows,
+  };
 }
 
 export async function addMember(
