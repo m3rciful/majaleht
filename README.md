@@ -1,7 +1,7 @@
 # Majaleht
 
 Open-source, mobile-first web app for an Estonian apartment association (korteriühistu).
-One installation serves one building.
+One installation can serve several buildings.
 
 > Status: early development.
 

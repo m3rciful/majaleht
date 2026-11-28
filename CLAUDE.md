@@ -4,10 +4,9 @@
 
 Majaleht (Estonian: "house newsletter"), github.com/m3rciful/majaleht. Open-source web app for an Estonian apartment association (korteriühistu, KÜ).
 Anyone can clone the repo, fill in `.env` and run it for their own KÜ.
-Pilot building: Ahtme mnt 35, Kohtla-Järve (65 apartments, 5 staircases).
+Pilot building: 65 apartments, 5 staircases (`npm run db:seed`).
 One installation supports multiple buildings (decision Р1): building → staircases → apartments; every query is scoped by `building_id`.
 Everything that depends on a KÜ's statutes or house rules is per-building configuration (`building_rules`), never hard-coded. Buildings are created by a wizard that generates staircases and apartments.
-Planning stage: do not start implementation phases until the user says so.
 
 ## Priorities
 
@@ -51,7 +50,7 @@ Roles: system admin → chairman (one per building) → board members (same righ
 - Never delete `.next/dev` (or its `types`) while `next dev` runs. Stop `next dev` with Ctrl+C / SIGINT, not SIGKILL. A hard kill, and apparently a `next build` between two dev runs, can leave Turbopack's cache in `.next/dev` broken: every page then reloads endlessly ("HMR hash mismatch" in the browser, e2e setup times out on `networkidle`). To fix: stop `next dev`, delete `.next/dev`, start again
 - `npm run typecheck` runs `next typegen` first: global route types (`PageProps`, `LayoutProps`, `RouteContext`) live in `.next/types`, which a fresh clone or CI does not have
 - TypeScript is strict with `noUncheckedIndexedAccess`: `arr[0]` is `T | undefined`, check it
-- Claude hooks (`.claude/hooks/`): every edited file is run through Prettier + `eslint --fix`, remaining lint errors come back right away; any access to `.env*` (except `.env.example`) is blocked, also in Bash
+- Claude hooks (`.claude/hooks/`): every edited file is run through Prettier + `eslint --fix`, remaining lint errors come back right away; any access to `.env*` (except `.env.example`), the `gh` login and the Claude login (`~/.claude/.credentials.json`, shared by all dev containers) is blocked, also in Bash
 - `npm run test:e2e` = Playwright (`e2e/`), projects mobile / iphone / desktop, Chromium only; reuses a running `npm run dev`. Every page test also calls `expectNoA11yViolations(page)` (`e2e/helpers/a11y.ts`, axe, WCAG 2.1 AA). `npm run test:e2e:ui` = Playwright UI in the browser (port 8081), `test:e2e:report` = last HTML report (port 9323)
 - VS Code tasks for all of these: `.vscode/tasks.json` (cheat sheet in README)
 - e2e sessions: `e2e/auth.setup.ts` signs in once per role (chairman, owner, resident) through Mailpit and saves `e2e/.auth/<role>.json`; tests run as the chairman by default, choose another with `test.use({ storageState: storageStateFor("owner") })` or none with `{ cookies: [], origins: [] }`. Needs the seed (CI seeds `ku_test` before e2e)

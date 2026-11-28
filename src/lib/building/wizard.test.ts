@@ -6,12 +6,12 @@ import {
   type BuildingWizardInput,
 } from "./wizard";
 
-// Ahtme mnt 35: section A (3 per floor), B (2 per floor), 5 floors, A B A B A
-const ahtme: BuildingWizardInput = {
+// Pilot building: section A (3 per floor), B (2 per floor), 5 floors, A B A B A
+const pilot: BuildingWizardInput = {
   building: {
-    kuName: "Kohtla-Järve linn, Ahtme mnt 35 korteriühistu",
-    kuRegCode: "80015524",
-    address: "Ahtme mnt 35, Kohtla-Järve",
+    kuName: "Näidise 1 korteriühistu",
+    kuRegCode: "80000000",
+    address: "Näidise tn 1, Näidiselinn",
     builtYear: 1986,
     hasElevator: false,
     heatingType: "central",
@@ -31,8 +31,8 @@ const ahtme: BuildingWizardInput = {
 };
 
 describe("building wizard", () => {
-  it("previews Ahtme mnt 35 with the real numbering", () => {
-    const preview = previewBuilding(ahtme);
+  it("previews the pilot building with the real numbering", () => {
+    const preview = previewBuilding(pilot);
     expect(
       preview.map((s) => [
         s.apartments[0]?.number,
@@ -45,12 +45,12 @@ describe("building wizard", () => {
       ["41", "50"],
       ["51", "65"],
     ]);
-    expect(buildingWizardSchema.safeParse(ahtme).success).toBe(true);
+    expect(buildingWizardSchema.safeParse(pilot).success).toBe(true);
   });
 
   it("leaves out floors without apartments", () => {
     const preview = previewBuilding({
-      ...ahtme,
+      ...pilot,
       staircases: [{ section: "B", emptyFloors: [1] }],
     });
     expect(preview[0]?.apartments).toHaveLength(8);
@@ -59,8 +59,8 @@ describe("building wizard", () => {
 
   it("validates the input", () => {
     const bad = buildingWizardSchema.safeParse({
-      ...ahtme,
-      building: { ...ahtme.building, kuRegCode: "123", address: " " },
+      ...pilot,
+      building: { ...pilot.building, kuRegCode: "123", address: " " },
       staircases: [{ section: "C", emptyFloors: [] }],
     });
     expect(bad.success).toBe(false);
@@ -76,9 +76,9 @@ describe("building wizard", () => {
 
   it("puts the chosen meters and an elevator category into the rules", () => {
     const rules = rulesFromWizard({
-      ...ahtme,
+      ...pilot,
       meters: ["cold_water", "electricity"],
-      building: { ...ahtme.building, hasElevator: true },
+      building: { ...pilot.building, hasElevator: true },
     });
     expect(rules.meterTemplate).toEqual([
       { type: "cold_water", location: "bathroom" },

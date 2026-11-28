@@ -1,4 +1,4 @@
-// npm run db:seed — pilot building Ahtme mnt 35 with fictional people.
+// npm run db:seed — pilot building (fictional address and people).
 // Fails if it exists already; `npm run db:reset` starts from scratch.
 import { createDb } from "@/db/client";
 import { seedPilotBuilding, SEED_LOGINS } from "@/db/seed/pilot";

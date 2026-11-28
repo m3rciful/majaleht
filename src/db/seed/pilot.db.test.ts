@@ -12,7 +12,7 @@ import { dbTest as test } from "@/test/db";
 import { SEED_LOGINS, seedPilotBuilding } from "./pilot";
 
 describe("pilot building seed", () => {
-  test("has the real structure of Ahtme mnt 35", async ({ tx }) => {
+  test("has the structure of the pilot building", async ({ tx }) => {
     const { buildingId } = await seedPilotBuilding(tx);
 
     const perStaircase = await tx

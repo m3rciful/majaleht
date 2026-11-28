@@ -7,13 +7,13 @@ describe("invitation e-mail", () => {
       locale: "en",
       url: "http://localhost:3000/en/invite/abc?x=1&y=2",
       inviterName: "Mari Tamm",
-      address: "Ahtme mnt 35",
+      address: "Näidise tn 1",
       invitedAs: { relation: "resident", apartmentNumber: "12" },
       days: 14,
     });
-    expect(mail.subject).toBe("Invitation to Majaleht: Ahtme mnt 35");
+    expect(mail.subject).toBe("Invitation to Majaleht: Näidise tn 1");
     expect(mail.text).toContain(
-      "Mari Tamm invites you to Ahtme mnt 35 on Majaleht as: Resident, Apartment 12.",
+      "Mari Tamm invites you to Näidise tn 1 on Majaleht as: Resident, Apartment 12.",
     );
     expect(mail.text).toContain("14 days");
     expect(mail.html).toContain("abc?x=1&amp;y=2");

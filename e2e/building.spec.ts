@@ -25,9 +25,7 @@ test.describe("apartments of the building", () => {
     await page.getByRole("link", { name: "Apartments" }).click();
     await expect(page).toHaveURL(/\/en\/building$/);
     await expect(
-      page.getByText(
-        "Ahtme mnt 35, Kohtla-Järve: 5 staircases, 65 apartments.",
-      ),
+      page.getByText("Näidise tn 1, Näidiselinn: 5 staircases, 65 apartments."),
     ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "Staircase 5" }),

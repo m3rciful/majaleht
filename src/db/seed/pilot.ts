@@ -1,5 +1,5 @@
-// Seed: the pilot building Ahtme mnt 35 with its real structure (5 staircases,
-// 65 apartments, numbering as in the building) and fictional people.
+// Seed: the pilot building with its real structure (5 staircases, 65
+// apartments, numbering as in the building), a fictional address and people.
 // Deterministic: the same data on every run.
 import { and, eq, inArray, sql } from "drizzle-orm";
 import type { DbOrTx } from "@/db/client";
@@ -24,7 +24,7 @@ import {
   type Household,
 } from "./people";
 
-const PILOT_REG_CODE = "80015524";
+const PILOT_REG_CODE = "80000000";
 
 /** Fixed logins for development and e2e tests (fictional people). */
 export const SEED_LOGINS = {
@@ -122,9 +122,9 @@ export async function seedPilotBuilding(db: DbOrTx): Promise<SeedSummary> {
 
     const buildingId = await createBuildingWithStructure(tx, {
       building: {
-        kuName: "Kohtla-Järve linn, Ahtme mnt 35 korteriühistu",
+        kuName: "Näidise 1 korteriühistu",
         kuRegCode: PILOT_REG_CODE,
-        address: "Ahtme mnt 35, Kohtla-Järve",
+        address: "Näidise tn 1, Näidiselinn",
         builtYear: 1986,
         floors: 5,
         hasElevator: false,

@@ -51,7 +51,7 @@ test.describe("app shell", () => {
   test("shows the building in the header", async ({ page }) => {
     await page.goto("/en");
     await expect(
-      page.getByRole("banner").getByText("Ahtme mnt 35, Kohtla-Järve"),
+      page.getByRole("banner").getByText("Näidise tn 1, Näidiselinn"),
     ).toBeVisible();
   });
 

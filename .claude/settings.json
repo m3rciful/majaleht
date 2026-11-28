@@ -55,6 +55,8 @@
       "Bash(gh repo delete:*)",
       "Read(~/.config/gh/**)",
       "Edit(~/.config/gh/**)",
+      "Read(~/.claude/.credentials.json)",
+      "Edit(~/.claude/.credentials.json)",
       "Bash(git push origin main:*)",
       "Bash(git push origin HEAD:main:*)",
       "Bash(git push --force:*)",

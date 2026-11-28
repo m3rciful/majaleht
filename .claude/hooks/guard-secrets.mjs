@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // PreToolUse hook: blocks Claude from reading or touching secret env files
-// (.env, .env.prod, .env.local, ...) and the GitHub CLI login (~/.config/gh).
-// Only .env.example is allowed.
+// (.env, .env.prod, .env.local, ...), the GitHub CLI login (~/.config/gh) and
+// the Claude login (~/.claude/.credentials.json). Only .env.example is allowed.
 // Exit code 2 = block the tool call; stderr is shown to Claude.
 import { basename } from "node:path";
 
@@ -11,10 +11,14 @@ const args = input.tool_input ?? {};
 
 // GitHub CLI token lives in ~/.config/gh/hosts.yml
 const GH_CONFIG = /\.config\/gh(\/|$)/;
+// Claude login token; ~/.claude is the host folder shared by all dev
+// containers, so this one token is valid for every project
+const CLAUDE_CREDENTIALS = /\.credentials\.json\b/;
 
 const isSecretFile = (p) => {
   const name = basename(String(p));
   if (GH_CONFIG.test(String(p))) return true;
+  if (CLAUDE_CREDENTIALS.test(name)) return true;
   return /^\.env(\..+)?$/.test(name) && name !== ".env.example";
 };
 
@@ -23,6 +27,7 @@ const isSecretFile = (p) => {
 const secretInCommand = (cmd) =>
   /(^|[\s/"'=<>])\.env(?!\.example\b)(\.[\w-]+)?(?![\w.-])/.test(cmd) ||
   GH_CONFIG.test(cmd) ||
+  CLAUDE_CREDENTIALS.test(cmd) ||
   /\bgh\s+auth\s+token\b/.test(cmd);
 
 let blocked = false;
@@ -36,14 +41,15 @@ if (tool === "Bash") {
     // Grep's `pattern` is file content (e.g. "process.env"), only its glob counts
     const fileGlob = String((tool === "Grep" ? args.glob : args.pattern) ?? "");
     blocked =
-      /(^|[/{,*])\.env/.test(fileGlob) && !/\.env\.example/.test(fileGlob);
+      (/(^|[/{,*])\.env/.test(fileGlob) && !/\.env\.example/.test(fileGlob)) ||
+      /(^|[/{,*])\.credentials/.test(fileGlob);
   }
 }
 
 if (blocked) {
   process.stderr.write(
     "Blocked by .claude/hooks/guard-secrets.mjs: secret env files (.env, .env.prod, ...) " +
-      "and the GitHub CLI login (~/.config/gh) " +
+      "the GitHub CLI login (~/.config/gh) and the Claude login (~/.claude/.credentials.json) " +
       "must not be read or changed. Use .env.example for variable names.\n",
   );
   process.exit(2);
