@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { DocumentList } from "@/components/documents/document-list";
 import { getDb } from "@/db/client";
 import { Link } from "@/i18n/navigation";
+import { getBuildingRules } from "@/server/building-rules";
 import { getCurrentContext } from "@/server/current-building";
 import { getDocumentReader, listDocuments } from "@/server/documents";
 
@@ -31,14 +32,20 @@ async function Documents() {
   const { current } = await getCurrentContext();
   const db = getDb();
   const reader = current ? await getDocumentReader(db, current.id) : null;
-  const documents =
+  const [documents, rules] =
     current && reader
-      ? await listDocuments(db, current.id, reader.visibilities)
-      : [];
+      ? await Promise.all([
+          listDocuments(db, current.id, reader.visibilities),
+          getBuildingRules(db, current.id),
+        ])
+      : [[], null];
   return (
     <div className="flex flex-col gap-4">
       {reader?.canManage && <NewDocumentLink />}
-      <DocumentList documents={documents} />
+      <DocumentList
+        categories={rules?.documentCategories ?? []}
+        documents={documents}
+      />
     </div>
   );
 }

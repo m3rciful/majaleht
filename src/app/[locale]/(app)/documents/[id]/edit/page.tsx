@@ -5,7 +5,8 @@ import { Suspense } from "react";
 import { z } from "zod";
 import { DocumentForm } from "@/components/documents/document-form";
 import { getDb } from "@/db/client";
-import { isDocumentCategory } from "@/lib/documents";
+import { documentCategoryOptions } from "@/lib/documents";
+import { getBuildingRules } from "@/server/building-rules";
 import {
   getDocument,
   getDocumentBuildingId,
@@ -41,15 +42,18 @@ async function EditDocument({
   if (!buildingId || !reader?.canManage) notFound();
   const document = await getDocument(db, buildingId, id, reader.visibilities);
   if (!document) notFound();
+  const rules = await getBuildingRules(db, buildingId);
   return (
     <DocumentForm
       mode="edit"
       documentId={id}
+      categories={documentCategoryOptions(
+        rules.documentCategories,
+        document.category,
+      )}
       initial={{
         title: document.title,
-        category: isDocumentCategory(document.category)
-          ? document.category
-          : "other",
+        category: document.category,
         visibility: document.visibility,
       }}
       cancelHref={`/documents/${id}`}

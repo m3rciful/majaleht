@@ -2,9 +2,10 @@
 // permissions: pages use getDocumentReader, actions use requirePermission.
 // What a reader sees is limited by the visibilities they may read
 // (readableVisibilities in src/lib/documents.ts).
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import type { DbOrTx } from "@/db/client";
 import {
+  buildingRules,
   documents,
   documentVersions,
   files,
@@ -18,6 +19,7 @@ import {
 } from "@/lib/documents";
 import { can } from "@/lib/permissions";
 import { getBuildingAccess } from "./access";
+import { getBuildingRules } from "./building-rules";
 import { getCurrentUser } from "./session";
 import type { StoredFile } from "./storage";
 
@@ -147,6 +149,40 @@ export async function getDocument(
   return versions[0] ? { ...row, current: versions[0], versions } : null;
 }
 
+/**
+ * Whether a document of the building may get this category: one of the
+ * building's (rules), or the one it already has (`documentId`).
+ */
+export async function isAllowedCategory(
+  db: DbOrTx,
+  buildingId: string,
+  category: string,
+  documentId?: string,
+): Promise<boolean> {
+  const rules = await getBuildingRules(db, buildingId);
+  if (rules.documentCategories.includes(category)) return true;
+  if (!documentId) return false;
+  const [row] = await db
+    .select({ category: documents.category })
+    .from(documents)
+    .where(
+      and(eq(documents.id, documentId), eq(documents.buildingId, buildingId)),
+    );
+  return row?.category === category;
+}
+
+/** All documents of the building, statutes first, for the rules page. */
+export async function listDocumentTitles(
+  db: DbOrTx,
+  buildingId: string,
+): Promise<{ id: string; title: string }[]> {
+  return db
+    .select({ id: documents.id, title: documents.title })
+    .from(documents)
+    .where(eq(documents.buildingId, buildingId))
+    .orderBy(sql`${documents.category} <> 'statutes'`, documents.title);
+}
+
 /** The building a document belongs to (for permission checks). */
 export async function getDocumentBuildingId(
   db: DbOrTx,
@@ -273,8 +309,9 @@ export async function updateDocument(
 }
 
 /**
- * Deletes a document with all versions and their file rows. Returns the
- * storage keys to remove from disk afterwards, or null if there is none.
+ * Deletes a document with all versions and their file rows; the rules no
+ * longer point to it as their source. Returns the storage keys to remove
+ * from disk afterwards, or null if there is none.
  */
 export async function deleteDocument(
   db: DbOrTx,
@@ -293,6 +330,17 @@ export async function deleteDocument(
       .where(and(eq(documents.id, id), eq(documents.buildingId, buildingId)))
       .returning({ id: documents.id });
     if (deleted.length === 0) return null;
+    await tx
+      .update(buildingRules)
+      .set({
+        rules: sql`${buildingRules.rules} || '{"rulesSourceDocumentId": null}'::jsonb`,
+      })
+      .where(
+        and(
+          eq(buildingRules.buildingId, buildingId),
+          sql`${buildingRules.rules}->>'rulesSourceDocumentId' = ${id}`,
+        ),
+      );
     if (stored.length > 0) {
       await tx.delete(files).where(
         inArray(

@@ -1,7 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { expectNoA11yViolations } from "./helpers/a11y";
 import { storageStateFor } from "./helpers/auth";
-import { getPilotRules, setPilotRules } from "./helpers/db";
+import {
+  addPilotDocument,
+  deleteDocumentsByTitle,
+  getPilotRules,
+  setPilotRules,
+} from "./helpers/db";
 
 test.describe("building rules", () => {
   test("the chairman opens the rules; invalid values are not saved", async ({
@@ -39,9 +44,10 @@ test.describe("building rules", () => {
       await page.waitForLoadState("networkidle");
       // 31, not earlier: e2e/readings.spec.ts may submit at the same time
       await page.getByLabel("Deadline: day of the month").fill("31");
-      await page.getByText("Cleaning", { exact: true }).click(); // the label
-      await page.getByLabel("New category").fill("Parking");
-      await page.getByRole("button", { name: "Add", exact: true }).click();
+      const faults = page.getByRole("region", { name: "Fault reports" });
+      await faults.getByText("Cleaning", { exact: true }).click(); // the label
+      await faults.getByLabel("New category").fill("Parking");
+      await faults.getByRole("button", { name: "Add", exact: true }).click();
       await expect(
         page.getByRole("button", { name: "Remove: Parking" }),
       ).toBeVisible();
@@ -60,6 +66,53 @@ test.describe("building rules", () => {
       ).toContainText("Parking");
     } finally {
       await setPilotRules(before);
+    }
+  });
+
+  test("the chairman sets document categories and the statutes", async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop");
+    const before = await getPilotRules();
+    const title = `Statutes ${crypto.randomUUID().slice(0, 8)}`;
+    const id = await addPilotDocument({ title, category: "statutes" });
+    try {
+      await page.goto("/en/building/rules");
+      await page.waitForLoadState("networkidle");
+      const documents = page.getByRole("region", { name: "Documents" });
+      await documents.getByText("Contracts", { exact: true }).click();
+      await documents.getByLabel("New document category").fill("Insurance");
+      await documents.getByRole("button", { name: "Add", exact: true }).click();
+      await documents.getByRole("button", { name: /Statutes/ }).click();
+      await page.getByRole("option", { name: title }).click();
+      await page.getByRole("button", { name: "Save" }).click();
+      await expect(page.getByRole("status")).toHaveText("Saved.");
+      await expectNoA11yViolations(page);
+
+      await page.reload();
+      await expect(
+        documents.getByRole("checkbox", { name: "Contracts" }),
+      ).not.toBeChecked();
+      await expect(
+        documents.getByRole("list", { name: "Your own document categories" }),
+      ).toContainText("Insurance");
+      await expect(
+        documents.getByRole("link", { name: "Open the statutes" }),
+      ).toHaveAttribute("href", `/en/documents/${id}`);
+
+      // The upload form offers the building's categories
+      await page.goto("/en/documents/new");
+      await page.waitForLoadState("networkidle");
+      await page.getByRole("button", { name: "Category" }).click();
+      await expect(
+        page.getByRole("option", { name: "Insurance" }),
+      ).toBeVisible();
+      await expect(page.getByRole("option", { name: "Contracts" })).toHaveCount(
+        0,
+      );
+    } finally {
+      await setPilotRules(before);
+      await deleteDocumentsByTitle([title]);
     }
   });
 

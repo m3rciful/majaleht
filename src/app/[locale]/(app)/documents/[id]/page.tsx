@@ -49,8 +49,8 @@ async function DocumentView({
   if (!reader || !document) notFound();
   const t = await getTranslations("Documents");
   const category = isDocumentCategory(document.category)
-    ? document.category
-    : "other";
+    ? t(`categories.${document.category}`)
+    : document.category;
 
   return (
     <article aria-labelledby="document-title" className="flex flex-col gap-6">
@@ -62,7 +62,7 @@ async function DocumentView({
           {document.title}
         </h1>
         <p className="mt-1 flex flex-wrap items-center gap-2 text-muted">
-          <span>{t(`categories.${category}`)}</span>
+          <span>{category}</span>
           <VisibilityBadge visibility={document.visibility} />
         </p>
       </div>

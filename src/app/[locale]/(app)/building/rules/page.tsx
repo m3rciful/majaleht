@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { getUserWithPermission } from "@/server/access";
 import { getBuildingRules } from "@/server/building-rules";
 import { getCurrentContext } from "@/server/current-building";
+import { listDocumentTitles } from "@/server/documents";
 import { RulesForm } from "./rules-form";
 
 // Rules of the current building that the app follows (statutes, house
@@ -34,11 +35,20 @@ async function Rules() {
   const { current } = await getCurrentContext();
   if (!current || !(await getUserWithPermission(current.id, "building.manage")))
     notFound();
-  const rules = await getBuildingRules(getDb(), current.id);
+  const db = getDb();
+  const [rules, documents] = await Promise.all([
+    getBuildingRules(db, current.id),
+    listDocumentTitles(db, current.id),
+  ]);
   return (
     <>
       <p className="text-muted">{t("intro", { address: current.address })}</p>
-      <RulesForm key={current.id} buildingId={current.id} rules={rules} />
+      <RulesForm
+        key={current.id}
+        buildingId={current.id}
+        rules={rules}
+        documents={documents}
+      />
     </>
   );
 }

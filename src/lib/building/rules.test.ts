@@ -20,6 +20,8 @@ describe("building rules", () => {
       "readings.submit",
       "faults.create",
     ]);
+    expect(rules.documentCategories).toContain("statutes");
+    expect(rules.rulesSourceDocumentId).toBeNull();
   });
 
   it("fills in parameters missing in stored rules", () => {
@@ -47,6 +49,8 @@ describe("rules edit", () => {
     readingsReminderDaysBefore: "2",
     residentDefaultPermissions: ["readings.submit", "readings.submit"],
     faultCategories: ["plumbing", " Parking "],
+    documentCategories: ["statutes", " Insurance "],
+    rulesSourceDocumentId: null,
   };
 
   it("turns the typed values into rules and keeps the other parameters", () => {
@@ -63,6 +67,7 @@ describe("rules edit", () => {
       readingsReminderDaysBefore: 2,
       residentDefaultPermissions: ["readings.submit"],
       faultCategories: ["plumbing", "Parking"],
+      documentCategories: ["statutes", "Insurance"],
     });
   });
 
@@ -84,6 +89,10 @@ describe("rules edit", () => {
     expect(paths({ faultCategories: [] })).toEqual(["faultCategories"]);
     expect(paths({ faultCategories: ["Lift", "lift "] })).toEqual([
       "faultCategories",
+    ]);
+    expect(paths({ documentCategories: [] })).toEqual(["documentCategories"]);
+    expect(paths({ rulesSourceDocumentId: "statutes.pdf" })).toEqual([
+      "rulesSourceDocumentId",
     ]);
   });
 });

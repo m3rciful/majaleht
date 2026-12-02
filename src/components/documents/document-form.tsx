@@ -17,7 +17,6 @@ import { useRef, useState, useTransition } from "react";
 import { DOCUMENT_VISIBILITIES } from "@/db/schema/enums";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
-  DOCUMENT_CATEGORIES,
   TITLE_MAX,
   type DocumentInput,
   type VersionInput,
@@ -27,20 +26,21 @@ import {
   updateDocumentAction,
   type SaveDocumentResult,
 } from "@/server/actions/documents";
+import { useDocumentCategoryName } from "./category-name";
 import {
   uploadFormData,
   useDocumentErrors,
   VersionFields,
 } from "./version-fields";
 
-type Props =
-  | { mode: "create"; buildingId: string; cancelHref: string }
-  | {
-      mode: "edit";
-      documentId: string;
-      initial: DocumentInput;
-      cancelHref: string;
-    };
+type Props = {
+  /** The building's categories (for an edit also the document's own). */
+  categories: string[];
+  cancelHref: string;
+} & (
+  | { mode: "create"; buildingId: string }
+  | { mode: "edit"; documentId: string; initial: DocumentInput }
+);
 
 /**
  * A new document with its file, or the title, category and visibility of an
@@ -49,11 +49,18 @@ type Props =
 export function DocumentForm(props: Props) {
   const t = useTranslations("Documents");
   const errorText = useDocumentErrors();
+  const categoryName = useDocumentCategoryName();
   const router = useRouter();
   const [values, setValues] = useState<DocumentInput>(
     props.mode === "edit"
       ? props.initial
-      : { title: "", category: "other", visibility: "residents" },
+      : {
+          title: "",
+          category: props.categories.includes("other")
+            ? "other"
+            : (props.categories[0] ?? ""),
+          visibility: "residents",
+        },
   );
   const [version, setVersion] = useState<VersionInput>({
     documentDate: "",
@@ -104,7 +111,7 @@ export function DocumentForm(props: Props) {
           key !== null &&
           setValues({
             ...values,
-            category: String(key) as DocumentInput["category"],
+            category: String(key),
           })
         }
         isInvalid={!!errors.category}
@@ -116,9 +123,9 @@ export function DocumentForm(props: Props) {
         </Select.Trigger>
         <Select.Popover>
           <ListBox>
-            {DOCUMENT_CATEGORIES.map((c) => (
-              <ListBox.Item key={c} id={c} textValue={t(`categories.${c}`)}>
-                {t(`categories.${c}`)}
+            {props.categories.map((c) => (
+              <ListBox.Item key={c} id={c} textValue={categoryName(c)}>
+                {categoryName(c)}
                 <ListBox.ItemIndicator />
               </ListBox.Item>
             ))}
