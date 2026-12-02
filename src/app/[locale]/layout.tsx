@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ThemeSync } from "@/components/theme/theme-sync";
 import { routing } from "@/i18n/routing";
+import { themeScript } from "@/lib/theme";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -31,7 +33,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-// Root layout: document, fonts, translations, skip link. The app shell
+// Root layout: document, fonts, translations, skip link, colour theme (the
+// inline script sets data-theme before the first paint, hence
+// suppressHydrationWarning on <html>). The app shell
 // (navigation, building header) is in (app)/layout.tsx; sign-in in (auth).
 export default async function LocaleLayout({
   children,
@@ -43,8 +47,13 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full bg-background text-foreground">
+        <ThemeSync />
         <NextIntlClientProvider>
           <a
             href="#main"

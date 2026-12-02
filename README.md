@@ -14,6 +14,7 @@ Stages: **Ready to try**: built and covered by automated tests, you can try it w
 | First run: create the system administrator                                                         | Ready to try |
 | Sign-in with an e-mail link                                                                        | Ready to try |
 | Languages: English, Estonian, Russian                                                              | Ready to try |
+| Light and dark theme, or as on the phone                                                           | Ready to try |
 | Building wizard: staircases, floors and apartments, optional lookup in Estonian registries         | Ready to try |
 | Roles and invitations: chairman, board, accountant, owners, residents                              | Ready to try |
 | Building management: apartments, areas and shares (also import from Excel/CSV), rules              | Ready to try |

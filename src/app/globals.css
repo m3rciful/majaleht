@@ -8,17 +8,27 @@
 
 /* HeroUI's light `--muted` (oklch 55%) gives 4.43:1 on the page background,
    below WCAG AA 4.5:1 for small text (found by the axe e2e check). Slightly
-   darker, same hue. The dark theme value already passes. */
-:root,
+   darker, same hue. The dark theme value already passes.
+   Not on a dark <html>: these unlayered values would beat HeroUI's dark
+   theme (in @layer base) at equal specificity. */
+:root:not(.dark, [data-theme="dark"]),
 .light,
 [data-theme="light"] {
   --muted: oklch(50% 0.0138 285.94);
-  /* HeroUI's light accent (oklch 62%) gives white button text 3.58:1, below
-     AA 4.5:1 (axe on the sign-in page). Darker, same hue. */
-  --accent: oklch(54% 0.195 253.83);
-  /* Hover mixes in white by default (4.14:1 with white text): darken instead */
-  --accent-hover: color-mix(in oklab, var(--accent) 88%, black 12%);
   /* HeroUI's light danger (oklch 65%) gives invalid field labels and errors
      3.27:1 on the page background (axe on the rules page). Darker, same hue. */
   --danger: oklch(52% 0.2 25.74);
+}
+
+/* HeroUI's accent (oklch 62%, the same in both themes) gives white button
+   text 3.58:1, below AA 4.5:1 (axe on the sign-in page). Darker, same hue;
+   on the dark background it still stands out 3.4:1 as an icon or focus ring.
+   Hover mixes in white by default (4.14:1 with white text): darken instead. */
+:root,
+.light,
+.dark,
+[data-theme="light"],
+[data-theme="dark"] {
+  --accent: oklch(54% 0.195 253.83);
+  --accent-hover: color-mix(in oklab, var(--accent) 88%, black 12%);
 }
