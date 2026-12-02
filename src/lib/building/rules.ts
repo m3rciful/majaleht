@@ -8,6 +8,7 @@ import {
   METER_LOCATIONS,
   METER_TYPES,
 } from "@/db/schema/enums";
+import { DOCUMENT_CATEGORIES } from "@/lib/documents";
 
 export const VOTING_RULES = [
   "per_apartment",
@@ -49,6 +50,10 @@ export const buildingRulesSchema = z.object({
   faultCategories: z
     .array(z.string().min(1))
     .default([...DEFAULT_FAULT_CATEGORIES]),
+  /** Codes from DOCUMENT_CATEGORIES and the building's own names, in order. */
+  documentCategories: z
+    .array(z.string().min(1))
+    .default([...DOCUMENT_CATEGORIES]),
   /** Document (statutes) the parameters are taken from. */
   rulesSourceDocumentId: z.uuid().nullable().default(null),
 });
@@ -82,9 +87,20 @@ const typedInt = (min: number, max: number) =>
     .transform((s) => (s === "" ? null : /^\d+$/.test(s) ? Number(s) : NaN))
     .refine((n) => n === null || (n >= min && n <= max), "invalid");
 
+/** A list of categories typed by the board: codes or own names. */
+const categoryList = z
+  .array(z.string().trim().min(1).max(40))
+  .min(1, "empty")
+  .max(20)
+  .refine(
+    (list) => new Set(list.map((c) => c.toLowerCase())).size === list.length,
+    "duplicate",
+  );
+
 /**
  * What the board edits on the rules page (strings as typed). Parameters not
- * listed here (meter template, source document) keep their stored values.
+ * listed here (meter template) keep their stored values. The action checks
+ * that the source document belongs to the building.
  */
 export const rulesEditSchema = z.object({
   votingRule: z.enum(VOTING_RULES),
@@ -95,14 +111,9 @@ export const rulesEditSchema = z.object({
     "invalid",
   ),
   residentDefaultPermissions: z.array(z.enum(MEMBER_PERMISSIONS)),
-  faultCategories: z
-    .array(z.string().trim().min(1).max(40))
-    .min(1, "empty")
-    .max(20)
-    .refine(
-      (list) => new Set(list.map((c) => c.toLowerCase())).size === list.length,
-      "duplicate",
-    ),
+  faultCategories: categoryList,
+  documentCategories: categoryList,
+  rulesSourceDocumentId: z.uuid("invalid").nullable(),
 });
 
 export type RulesEditInput = z.input<typeof rulesEditSchema>;

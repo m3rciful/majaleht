@@ -19,6 +19,7 @@ import {
   createDocument,
   deleteDocument,
   getDocumentBuildingId,
+  isAllowedCategory,
   updateDocument,
   type UploadedFile,
 } from "../documents";
@@ -28,6 +29,8 @@ type FieldError = { field: string; message: string };
 
 export type SaveDocumentResult =
   { status: "saved"; id: string } | { status: "invalid"; fields: FieldError[] };
+
+const badCategory: FieldError = { field: "category", message: "invalid" };
 
 const issues = (error: z.ZodError): FieldError[] =>
   error.issues.map((i) => ({ field: String(i.path[0]), message: i.message }));
@@ -107,7 +110,13 @@ export async function createDocumentAction(
     ...(parsed.success ? [] : issues(parsed.error)),
     ...(upload.ok ? [] : [upload.error]),
   ];
-  if (!parsed.success || !upload.ok) return { status: "invalid", fields };
+  if (
+    parsed.success &&
+    !(await isAllowedCategory(getDb(), building, parsed.data.category))
+  )
+    fields.push(badCategory);
+  if (!parsed.success || !upload.ok || fields.length > 0)
+    return { status: "invalid", fields };
 
   const { documentDate, note, ...values } = parsed.data;
   const id = await storeAndRecord(upload, (file) =>
@@ -152,7 +161,10 @@ export async function addDocumentVersionAction(
   return { status: "saved", id };
 }
 
-/** Edits title, category and visibility; the board only. */
+/**
+ * Edits title, category (one of the building's, or the one it has) and
+ * visibility; the board only.
+ */
 export async function updateDocumentAction(
   documentId: unknown,
   input: unknown,
@@ -166,6 +178,8 @@ export async function updateDocumentAction(
   const parsed = documentSchema.safeParse(input);
   if (!parsed.success)
     return { status: "invalid", fields: issues(parsed.error) };
+  if (!(await isAllowedCategory(db, building, parsed.data.category, id)))
+    return { status: "invalid", fields: [badCategory] };
   if (!(await updateDocument(db, building, id, parsed.data, user.id)))
     throw new Error("Unknown document");
   return { status: "saved", id };

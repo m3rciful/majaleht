@@ -3,7 +3,9 @@ import { useTranslations } from "next-intl";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DocumentForm } from "@/components/documents/document-form";
+import { getDb } from "@/db/client";
 import { getUserWithPermission } from "@/server/access";
+import { getBuildingRules } from "@/server/building-rules";
 import { getCurrentContext } from "@/server/current-building";
 
 // Uploads a document to the current building; the board only (404 for
@@ -27,11 +29,13 @@ async function NewDocument() {
     !(await getUserWithPermission(current.id, "documents.manage"))
   )
     notFound();
+  const rules = await getBuildingRules(getDb(), current.id);
   return (
     <DocumentForm
       key={current.id}
       mode="create"
       buildingId={current.id}
+      categories={rules.documentCategories}
       cancelHref="/documents"
     />
   );

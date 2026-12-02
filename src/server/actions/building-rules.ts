@@ -6,6 +6,7 @@ import { getDb } from "@/db/client";
 import { applyRulesEdit, rulesEditSchema } from "@/lib/building/rules";
 import { requirePermission } from "../access";
 import { getBuildingRules, saveBuildingRules } from "../building-rules";
+import { getDocumentBuildingId } from "../documents";
 
 export type UpdateRulesResult =
   | { status: "saved" }
@@ -29,6 +30,13 @@ export async function updateRulesAction(
     };
   }
   const db = getDb();
+  const source = parsed.data.rulesSourceDocumentId;
+  if (source && (await getDocumentBuildingId(db, source)) !== id) {
+    return {
+      status: "invalid",
+      fields: [{ field: "rulesSourceDocumentId", message: "invalid" }],
+    };
+  }
   const rules = applyRulesEdit(await getBuildingRules(db, id), parsed.data);
   await saveBuildingRules(db, id, rules, user.id);
   refresh();

@@ -3,7 +3,9 @@ import {
   cleanFileName,
   contentDisposition,
   detectDocumentType,
+  documentCategoryOptions,
   fileTypeLabel,
+  groupByCategory,
   newDocumentSchema,
   opensInBrowser,
   readableVisibilities,
@@ -96,7 +98,7 @@ describe("forms", () => {
   it("reports wrong fields", () => {
     const result = newDocumentSchema.safeParse({
       title: " ",
-      category: "secret",
+      category: " ",
       visibility: "everyone",
       documentDate: "2024-02-30",
       note: "x".repeat(501),
@@ -174,5 +176,40 @@ describe("readableVisibilities", () => {
     expect(readableVisibilities(access({}))).toBeNull();
     expect(readableVisibilities(access({ isSystemAdmin: true }))).toBeNull();
     expect(readableVisibilities(access({ roles: ["accountant"] }))).toBeNull();
+  });
+});
+
+describe("categories of a building", () => {
+  const building = ["statutes", "Insurance", "other"];
+
+  it("offers the building's categories and the document's own", () => {
+    expect(documentCategoryOptions(building)).toEqual(building);
+    expect(documentCategoryOptions(building, "Insurance")).toEqual(building);
+    // Removed from the rules since: still offered for this document
+    expect(documentCategoryOptions(building, "budget")).toEqual([
+      ...building,
+      "budget",
+    ]);
+  });
+
+  it("groups in the building's order; removed categories come last", () => {
+    const docs = [
+      { title: "a", category: "other" },
+      { title: "b", category: "Lift" },
+      { title: "c", category: "statutes" },
+      { title: "d", category: "budget" },
+      { title: "e", category: "other" },
+    ];
+    expect(
+      groupByCategory(building, docs).map((g) => [
+        g.category,
+        g.items.map((d) => d.title),
+      ]),
+    ).toEqual([
+      ["statutes", ["c"]],
+      ["other", ["a", "e"]],
+      ["budget", ["d"]],
+      ["Lift", ["b"]],
+    ]);
   });
 });

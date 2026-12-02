@@ -1,9 +1,11 @@
 import { eq } from "drizzle-orm";
 import { describe, expect } from "vitest";
 import { buildings, documentVersions, files } from "@/db/schema";
+import { defaultBuildingRules } from "@/lib/building/rules";
 import type { DocumentValues, VersionValues } from "@/lib/documents";
 import { dbTest as test, expectConstraintError } from "@/test/db";
 import { createBuilding, createUser } from "@/test/factories";
+import { getBuildingRules, saveBuildingRules } from "./building-rules";
 import {
   addDocumentVersion,
   createDocument,
@@ -11,6 +13,8 @@ import {
   getDocument,
   getDocumentBuildingId,
   getVersionFile,
+  isAllowedCategory,
+  listDocumentTitles,
   listDocuments,
   updateDocument,
   type UploadedFile,
@@ -280,6 +284,79 @@ describe("documents", () => {
         .insert(documentVersions)
         .values({ documentId: id, fileId: row!.fileId }),
     );
+  });
+
+  test("categories come from the building's rules", async ({ tx }) => {
+    const { buildingId } = await createBuilding(tx);
+    const user = await createUser(tx);
+    const id = await createDocument(
+      tx,
+      buildingId,
+      values({ category: "budget" }),
+      version(),
+      file(),
+      user.id,
+    );
+    await saveBuildingRules(
+      tx,
+      buildingId,
+      { ...defaultBuildingRules(), documentCategories: ["statutes", "Lift"] },
+      user.id,
+    );
+    expect(await isAllowedCategory(tx, buildingId, "Lift")).toBe(true);
+    expect(await isAllowedCategory(tx, buildingId, "budget")).toBe(false);
+    // The document keeps the category it has
+    expect(await isAllowedCategory(tx, buildingId, "budget", id)).toBe(true);
+    expect(await isAllowedCategory(tx, buildingId, "other", id)).toBe(false);
+  });
+
+  test("lists titles with the statutes first", async ({ tx }) => {
+    const { buildingId } = await createBuilding(tx);
+    const user = await createUser(tx);
+    for (const [title, category] of [
+      ["A minutes", "meeting_minutes"],
+      ["Põhikiri", "statutes"],
+    ] as const) {
+      await createDocument(
+        tx,
+        buildingId,
+        values({ title, category }),
+        version(),
+        file(),
+        user.id,
+      );
+    }
+    expect(
+      (await listDocumentTitles(tx, buildingId)).map((d) => d.title),
+    ).toEqual(["Põhikiri", "A minutes"]);
+  });
+
+  test("deleting the statutes clears the rules' source", async ({ tx }) => {
+    const { buildingId } = await createBuilding(tx);
+    const user = await createUser(tx);
+    const id = await createDocument(
+      tx,
+      buildingId,
+      values(),
+      version(),
+      file(),
+      user.id,
+    );
+    await saveBuildingRules(
+      tx,
+      buildingId,
+      {
+        ...defaultBuildingRules(),
+        readingsDeadlineDay: 25,
+        rulesSourceDocumentId: id,
+      },
+      user.id,
+    );
+    await deleteDocument(tx, buildingId, id);
+    expect(await getBuildingRules(tx, buildingId)).toMatchObject({
+      readingsDeadlineDay: 25,
+      rulesSourceDocumentId: null,
+    });
   });
 
   test("deleting the building removes its documents and files", async ({

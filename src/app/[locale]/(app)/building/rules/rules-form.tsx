@@ -8,37 +8,47 @@ import {
   FieldError,
   Input,
   Label,
+  ListBox,
   Radio,
   RadioGroup,
+  Select,
   TextField,
 } from "@heroui/react";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
+import { useDocumentCategoryName } from "@/components/documents/category-name";
 import { MEMBER_PERMISSIONS, type MemberPermission } from "@/db/schema/enums";
+import { Link } from "@/i18n/navigation";
 import {
   FAULT_CATEGORY_CODES,
   VOTING_RULES,
   type BuildingRules,
   type RulesEditInput,
 } from "@/lib/building/rules";
+import { DOCUMENT_CATEGORIES } from "@/lib/documents";
 import { permissionKey } from "@/lib/permissions";
 import { updateRulesAction } from "@/server/actions/building-rules";
+import { CategoryEditor } from "./category-editor";
 
 type TextFieldName =
   "maxRepresentedOwners" | "readingsDeadlineDay" | "readingsReminderDaysBefore";
 
-const isCode = (c: string): c is (typeof FAULT_CATEGORY_CODES)[number] =>
-  (FAULT_CATEGORY_CODES as readonly string[]).includes(c);
+/** Select key for "no statutes document". */
+const NO_DOCUMENT = "none";
 
 export function RulesForm({
   buildingId,
   rules,
+  documents,
 }: {
   buildingId: string;
   rules: BuildingRules;
+  /** Documents of the building, to choose the statutes from. */
+  documents: { id: string; title: string }[];
 }) {
   const t = useTranslations("Rules");
   const permissionName = useTranslations("Permissions");
+  const documentCategoryName = useDocumentCategoryName();
   const [text, setText] = useState<Record<TextFieldName, string>>({
     maxRepresentedOwners: rules.maxRepresentedOwners?.toString() ?? "",
     readingsDeadlineDay: String(rules.readingsDeadlineDay),
@@ -48,13 +58,16 @@ export function RulesForm({
   const [permissions, setPermissions] = useState<string[]>(
     rules.residentDefaultPermissions,
   );
-  const [codes, setCodes] = useState<string[]>(
-    rules.faultCategories.filter(isCode),
+  const [faultCategories, setFaultCategories] = useState(rules.faultCategories);
+  const [documentCategories, setDocumentCategories] = useState(
+    rules.documentCategories,
   );
-  const [custom, setCustom] = useState<string[]>(
-    rules.faultCategories.filter((c) => !isCode(c)),
+  // A deleted document is no longer offered
+  const [sourceDocument, setSourceDocument] = useState(
+    documents.some((d) => d.id === rules.rulesSourceDocumentId)
+      ? rules.rulesSourceDocumentId
+      : null,
   );
-  const [newCategory, setNewCategory] = useState("");
   const [errors, setErrors] = useState<Partial<Record<string, string>>>({});
   const [saved, setSaved] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -77,14 +90,6 @@ export function RulesForm({
     </TextField>
   );
 
-  function addCategory() {
-    const name = newCategory.trim();
-    if (name === "") return;
-    setCustom([...custom, name]);
-    setNewCategory("");
-    changed();
-  }
-
   function submit(event: React.FormEvent) {
     event.preventDefault();
     setSaved(false);
@@ -92,11 +97,9 @@ export function RulesForm({
       ...text,
       votingRule,
       residentDefaultPermissions: permissions as MemberPermission[],
-      // Codes in their usual order, then the building's own categories
-      faultCategories: [
-        ...FAULT_CATEGORY_CODES.filter((c) => codes.includes(c)),
-        ...custom,
-      ],
+      faultCategories,
+      documentCategories,
+      rulesSourceDocumentId: sourceDocument,
     };
     startTransition(async () => {
       const result = await updateRulesAction(buildingId, input);
@@ -110,8 +113,6 @@ export function RulesForm({
       }
     });
   }
-
-  const categoriesError = errors.faultCategories;
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-8" noValidate>
@@ -188,79 +189,86 @@ export function RulesForm({
         <h2 id="faults" className="text-lg font-semibold">
           {t("faults")}
         </h2>
-        <CheckboxGroup
-          value={codes}
+        <CategoryEditor
+          label={t("faultCategories")}
+          ownLabel={t("ownCategories")}
+          newLabel={t("newCategory")}
+          codes={FAULT_CATEGORY_CODES}
+          codeName={(c) =>
+            t(`categories.${c as (typeof FAULT_CATEGORY_CODES)[number]}`)
+          }
+          value={faultCategories}
           onChange={(v) => {
-            setCodes(v);
+            setFaultCategories(v);
             changed();
           }}
-          isInvalid={!!categoriesError}
+          error={errors.faultCategories}
+        />
+      </section>
+
+      <section aria-labelledby="documents" className="flex flex-col gap-4">
+        <h2 id="documents" className="text-lg font-semibold">
+          {t("documents")}
+        </h2>
+        <CategoryEditor
+          label={t("documentCategories")}
+          ownLabel={t("ownDocumentCategories")}
+          newLabel={t("newDocumentCategory")}
+          codes={DOCUMENT_CATEGORIES}
+          codeName={documentCategoryName}
+          value={documentCategories}
+          onChange={(v) => {
+            setDocumentCategories(v);
+            changed();
+          }}
+          error={errors.documentCategories}
+        />
+        <Select
+          value={sourceDocument ?? NO_DOCUMENT}
+          onChange={(key) => {
+            if (key === null) return;
+            setSourceDocument(key === NO_DOCUMENT ? null : String(key));
+            changed();
+          }}
+          isInvalid={!!errors.rulesSourceDocumentId}
         >
-          <Label>{t("faultCategories")}</Label>
-          {FAULT_CATEGORY_CODES.map((c) => (
-            <Checkbox key={c} value={c}>
-              <Checkbox.Content>
-                <Checkbox.Control>
-                  <Checkbox.Indicator />
-                </Checkbox.Control>
-                <Label>{t(`categories.${c}`)}</Label>
-              </Checkbox.Content>
-            </Checkbox>
-          ))}
-        </CheckboxGroup>
-
-        {custom.length > 0 && (
-          <ul className="flex flex-col gap-2" aria-label={t("ownCategories")}>
-            {custom.map((name, i) => (
-              <li
-                key={`${name}-${i}`}
-                className="flex items-center justify-between gap-3 rounded-lg border border-border px-3 py-2"
+          <Label>{t("sourceDocument")}</Label>
+          <Select.Trigger>
+            <Select.Value />
+            <Select.Indicator />
+          </Select.Trigger>
+          <Description>{t("sourceDocumentHint")}</Description>
+          <Select.Popover>
+            <ListBox>
+              <ListBox.Item
+                key={NO_DOCUMENT}
+                id={NO_DOCUMENT}
+                textValue={t("noSourceDocument")}
               >
-                <span className="min-w-0 truncate">{name}</span>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  aria-label={t("removeCategoryLabel", { name })}
-                  onPress={() => {
-                    setCustom(custom.filter((_, j) => j !== i));
-                    changed();
-                  }}
-                >
-                  {t("removeCategory")}
-                </Button>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="flex items-end gap-2">
-          <TextField
-            className="flex-1"
-            value={newCategory}
-            onChange={setNewCategory}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                addCategory();
-              }
-            }}
-          >
-            <Label>{t("newCategory")}</Label>
-            <Input maxLength={40} />
-          </TextField>
-          <Button variant="secondary" onPress={addCategory}>
-            {t("addCategory")}
-          </Button>
-        </div>
-        {categoriesError && (
-          <p role="alert" className="text-sm text-danger">
-            {categoriesError === "empty"
-              ? t("categoriesEmpty")
-              : categoriesError === "duplicate"
-                ? t("categoriesDuplicate")
-                : t("invalid")}
-          </p>
-        )}
+                {t("noSourceDocument")}
+                <ListBox.ItemIndicator />
+              </ListBox.Item>
+              {documents.map((d) => (
+                <ListBox.Item key={d.id} id={d.id} textValue={d.title}>
+                  {d.title}
+                  <ListBox.ItemIndicator />
+                </ListBox.Item>
+              ))}
+            </ListBox>
+          </Select.Popover>
+          <FieldError>{t("invalid")}</FieldError>
+        </Select>
+        {rules.rulesSourceDocumentId &&
+          rules.rulesSourceDocumentId === sourceDocument && (
+            <p>
+              <Link
+                href={`/documents/${sourceDocument}`}
+                className="font-medium underline"
+              >
+                {t("openSourceDocument")}
+              </Link>
+            </p>
+          )}
       </section>
 
       {saved && (

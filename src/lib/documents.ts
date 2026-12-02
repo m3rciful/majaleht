@@ -9,7 +9,11 @@ import {
 import { isRealDate } from "./dates";
 import { can, type BuildingAccess } from "./permissions";
 
-/** Category codes, in the order the list shows them. */
+/**
+ * Category codes the app translates; the default categories of a building.
+ * A building chooses its own list in the rules (`documentCategories`), where
+ * other categories are names as typed.
+ */
 export const DOCUMENT_CATEGORIES = [
   "statutes",
   "house_rules",
@@ -25,6 +29,39 @@ export type DocumentCategory = (typeof DOCUMENT_CATEGORIES)[number];
 export const isDocumentCategory = (c: string): c is DocumentCategory =>
   (DOCUMENT_CATEGORIES as readonly string[]).includes(c);
 
+/**
+ * Categories the form offers: the building's, plus the document's current
+ * one if the board has since removed it from the rules.
+ */
+export function documentCategoryOptions(
+  buildingCategories: readonly string[],
+  current?: string,
+): string[] {
+  return current === undefined || buildingCategories.includes(current)
+    ? [...buildingCategories]
+    : [...buildingCategories, current];
+}
+
+/**
+ * Documents grouped by category in the building's order. Categories no
+ * longer in the rules still show, after the others (by name), so no
+ * document is hidden.
+ */
+export function groupByCategory<T extends { category: string }>(
+  buildingCategories: readonly string[],
+  documents: T[],
+): { category: string; items: T[] }[] {
+  const extra = [...new Set(documents.map((d) => d.category))]
+    .filter((c) => !buildingCategories.includes(c))
+    .sort((a, b) => a.localeCompare(b));
+  return [...buildingCategories, ...extra]
+    .map((category) => ({
+      category,
+      items: documents.filter((d) => d.category === category),
+    }))
+    .filter((g) => g.items.length > 0);
+}
+
 export const TITLE_MAX = 120;
 export const NOTE_MAX = 500;
 /** Larger files are refused (next.config.ts allows a bit more per request). */
@@ -37,10 +74,13 @@ const optionalDate = z
   .refine((s) => s === "" || isRealDate(s), "invalid")
   .transform((s) => (s === "" ? null : s));
 
-/** Title, category and who sees it (the edit form). */
+/**
+ * Title, category and who sees it (the edit form). Whether the category is
+ * one of the building's is checked by the action.
+ */
 export const documentSchema = z.object({
   title: z.string().trim().min(1, "required").max(TITLE_MAX, "tooLong"),
-  category: z.enum(DOCUMENT_CATEGORIES, "invalid"),
+  category: z.string("invalid").trim().min(1, "invalid").max(40, "invalid"),
   visibility: z.enum(DOCUMENT_VISIBILITIES, "invalid"),
 });
 
