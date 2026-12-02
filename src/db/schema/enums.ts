@@ -90,3 +90,13 @@ export const documentVisibilityEnum = pgEnum(
   "document_visibility",
   DOCUMENT_VISIBILITIES,
 );
+
+/** Status of a fault report; the board changes it. */
+export const FAULT_STATUSES = [
+  "new",
+  "in_progress",
+  "resolved",
+  "rejected",
+] as const;
+export type FaultStatus = (typeof FAULT_STATUSES)[number];
+export const faultStatusEnum = pgEnum("fault_status", FAULT_STATUSES);

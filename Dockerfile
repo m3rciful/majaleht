@@ -23,7 +23,7 @@ COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
 # SQL migrations, applied on start (src/instrumentation.ts)
 COPY --from=build --chown=node:node /app/drizzle ./drizzle
-# Uploaded files (documents); a volume in compose.yaml. Created here so the
+# Uploaded files (documents, photos); a volume in compose.yaml. Created here so the
 # volume starts out owned by the app user.
 RUN mkdir -p /app/storage && chown node:node /app/storage
 USER node

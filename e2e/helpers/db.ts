@@ -264,3 +264,43 @@ export async function deleteDocumentsByTitle(titles: string[]) {
       await sql`delete from files where id in ${sql(fileIds.map((f) => f.id))}`;
   });
 }
+
+/**
+ * Adds a fault report to the seeded pilot building. `apartment` null =
+ * common areas; `reporter` is a seed login e-mail.
+ */
+export async function addPilotFault({
+  title,
+  apartment = null,
+  reporter = "owner@example.test",
+}: {
+  title: string;
+  apartment?: string | null;
+  reporter?: string;
+}): Promise<string> {
+  return withDb(async (sql) => {
+    const [row] = await sql<{ id: string }[]>`
+      insert into fault_reports
+        (building_id, apartment_id, title, description, category, reporter_id)
+      select b.id,
+        (select a.id from apartments a
+          where a.building_id = b.id and a.number = ${apartment}),
+        ${title}, 'Test fault.', 'other',
+        (select id from users where email = ${reporter})
+      from buildings b where b.ku_reg_code = '80000000'
+      returning id`;
+    return row!.id;
+  });
+}
+
+/** Deletes fault reports created by tests (with their photos' file rows). */
+export async function deleteFaultsByTitle(titles: string[]) {
+  await withDb(async (sql) => {
+    const fileIds = await sql<{ id: string }[]>`
+      select p.file_id as id from fault_report_photos p
+      join fault_reports r on r.id = p.report_id where r.title in ${sql(titles)}`;
+    await sql`delete from fault_reports where title in ${sql(titles)}`;
+    if (fileIds.length > 0)
+      await sql`delete from files where id in ${sql(fileIds.map((f) => f.id))}`;
+  });
+}

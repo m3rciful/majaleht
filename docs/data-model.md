@@ -30,7 +30,9 @@ erDiagram
     meters ||--o{ meter_readings : ""
     buildings ||--o{ announcements : ""
     buildings ||--o{ fault_reports : ""
-    fault_reports ||--o{ fault_report_comments : ""
+    fault_reports ||--o{ fault_report_comments : "история"
+    fault_reports ||--o{ fault_report_photos : "до 5 фото"
+    files ||--|| fault_report_photos : ""
     buildings ||--o{ documents : ""
     documents ||--o{ document_versions : "редакции"
     files ||--|| document_versions : ""
@@ -262,9 +264,11 @@ erDiagram
   - Жильцы и собственники видят объявления всего дома и подъездов своих квартир, пока не прошёл `visible_until` (по дате дома, `Europe/Tallinn`). Правление видит все, просроченные с пометкой; публикует, правит и удаляет любые (`announcements.publish`). Бухгалтер без квартиры в доме объявлений не видит (по таблице прав).
   - Markdown показывается без HTML и картинок (картинки с чужих сайтов выдали бы читателей), ссылки только безопасные (`src/components/markdown.tsx`).
   - Страницы: главная `/[locale]` (список: сначала закреплённые, потом новые), `/[locale]/announcements/<id>`, `/new`, `/<id>/edit`. Данные в `src/server/announcements.ts`, форма в `src/lib/announcements.ts`.
-- **fault_reports**: title, description, category, apartment_id (null — места общего пользования), location_note, status (`new` / `in_progress` / `resolved` / `rejected`), reporter_id.
-  - **fault_report_comments**: комментарии к заявке и записи о смене статуса.
-  - **fault_report_files**: фото к заявке.
+- **fault_reports**: title, description, category (код или своя категория из `building_rules.fault_categories`), apartment_id (null — места общего пользования; квартира того же дома, составной внешний ключ), location_note, status (`new` / `in_progress` / `resolved` / `rejected`), reporter_id, created_at, updated_at.
+  - **fault_report_comments**: report_id, author_id, body, status_from / status_to (запись о смене статуса, body — примечание к ней), created_at (`clock_timestamp()`). Пустая запись (без текста и без статуса) запрещена.
+  - **fault_report_photos**: report_id, file_id (строка в `files`), position, width, height. До 5 фото на заявку и 15 МБ вместе (`MAX_PHOTOS`, `MAX_PHOTOS_BYTES` в `src/lib/faults.ts`). Принимаются JPEG, PNG, WebP (по содержимому); браузер уменьшает фото перед отправкой, сервер всё равно перекодирует их в JPEG до 2000 px без метаданных (`processPhoto` в `src/server/photos.ts`, sharp).
+  - Кто видит (`canSeeFault`): заявки по местам общего пользования — все, у кого есть квартира в доме (`faults.read`); заявку по квартире — её люди, автор и правление. Участники (`isFaultParticipant`: автор, люди квартиры, правление) комментируют и видят имена; остальные видят только имена членов правления. Подаёт заявку по местам общего пользования тот, у кого есть `faults.create`, по квартире — `faults.createForApartment` в ней (правление — по любой). Статус меняет и заявку удаляет правление (`faults.manage`); смена статуса пишется в историю. Бухгалтер без квартиры заявок не видит.
+  - Страницы: `/[locale]/faults` (открытые, `?show=closed` — закрытые), `/faults/new`, `/faults/<id>`. Фото отдаёт `/faults/<id>/photos/<photoId>` с той же проверкой прав. Данные в `src/server/faults.ts`, формы и правила видимости в `src/lib/faults.ts`.
 - **documents**: title, category (код, см. ниже), visibility (`residents` / `owners` / `board`), created_by, updated_at, updated_by. Сам файл — в редакциях.
   - **document_versions**: document_id, file_id (у каждой редакции свой файл), document_date (дата принятия или подписания, может быть пустой), note («принят общим собранием»), uploaded_by, created_at (`clock_timestamp()`). Действующая редакция — самая новая; прежние остаются в истории. Новая редакция устава — новая строка здесь, а не новый документ.
   - Категории — из правил дома (`document_categories`). По умолчанию коды `statutes` (põhikiri), `house_rules` (kodukord), `parking_rules` (parkimiskord), `meeting_minutes`, `budget` (majanduskava), `annual_report`, `contract`, `other` (`DOCUMENT_CATEGORIES` в `src/lib/documents.ts`): они переводятся в интерфейсе, свои категории дома хранятся в `category` как введены. Новому документу можно дать только категорию из правил; документ, чью категорию потом убрали из правил, сохраняет её (`isAllowedCategory` в `src/server/documents.ts`, `documentCategoryOptions`). Список идёт в порядке правил, убранные категории — после них (`groupByCategory`), так что документы не пропадают.
@@ -273,7 +277,7 @@ erDiagram
 
 ### Общие таблицы
 
-- **files**: building_id, storage_key, original_name, mime, size_bytes, sha256, uploaded_by, created_at. Сами файлы лежат на диске в `STORAGE_DIR` под случайным ключом (`src/server/storage.ts`; в продакшне том `files`, его нужно бэкапить вместе с базой). `mime` определяется по содержимому файла, а не по тому, что прислал браузер; имя файла очищается от пути и управляющих символов. Документы принимают PDF, Word (docx, doc), Excel (xlsx, xls) и OpenDocument (odt, ods) до 15 МБ (`MAX_DOCUMENT_BYTES`; лимит запроса в `next.config.ts`). При удалении документа удаляются строки и файлы на диске. Из фото (заявки, позже) при загрузке удаляем EXIF, в том числе GPS-координаты, и уменьшаем размер.
+- **files**: building_id, storage_key, original_name, mime, size_bytes, sha256, uploaded_by, created_at. Сами файлы лежат на диске в `STORAGE_DIR` под случайным ключом (`src/server/storage.ts`; в продакшне том `files`, его нужно бэкапить вместе с базой). `mime` определяется по содержимому файла, а не по тому, что прислал браузер; имя файла очищается от пути и управляющих символов. Документы принимают PDF, Word (docx, doc), Excel (xlsx, xls) и OpenDocument (odt, ods) до 15 МБ (`MAX_DOCUMENT_BYTES`; лимит запроса в `next.config.ts`). При удалении документа или заявки удаляются строки и файлы на диске. Из фото заявок при загрузке удаляются EXIF (в том числе GPS-координаты) и другие метаданные, размер уменьшается.
 - **settings**: технические настройки установки (почта, языки по умолчанию). Всё, что относится к конкретному дому, хранится в `building_rules` (см. ниже).
 - **integration_credentials**: provider (`rik`, …), зашифрованный токен и параметры. Вводятся через веб-интерфейс системным admin; ключ шифрования хранится в `.env`.
 - **audit_log**: building_id, actor_id, action, entity, entity_id, data (jsonb), created_at.
@@ -335,6 +339,8 @@ erDiagram
 | ------------------------------------------------------------------- | ------ | ------------- | --------- | ------------ | ----- |
 | Читать объявления                                                   | ✓      | ✓             | ✓         | ✓            |       |
 | Подавать показания своей квартиры                                   | право¹ | ✓             | ✓         | ✓            |       |
+| Подавать заявки (места общего пользования, своя квартира)           | право¹ | ✓             | ✓²        | ✓²           |       |
+| Читать заявки по местам общего пользования                          | ✓      | ✓             | ✓         | ✓            |       |
 | Приглашать жильцов в свою квартиру, выдавать права                  | право¹ | ✓             | ✓         | ✓            |       |
 | Голосовать от имени квартиры _(после MVP)_                          | право¹ | представитель |           |              |       |
 | Публиковать объявления, вести заявки, загружать документы           |        |               | ✓         | ✓            |       |
@@ -344,6 +350,7 @@ erDiagram
 | Создавать дома, назначать председателя, настраивать интеграции      |        |               |           |              | ✓     |
 
 ¹ если собственник выдал это право (или оно включено по умолчанию)
+² правление подаёт заявки по любой квартире (например, по телефонному звонку) и вводит показания любой квартиры
 
 Права проверяются на сервере в каждом server action и route handler одной функцией `can()` (`src/lib/permissions.ts`); тест повторяет эту таблицу строка за строкой.
 

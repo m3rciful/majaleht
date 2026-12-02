@@ -85,6 +85,14 @@ const buildingTable: Record<BuildingAction, Persona[]> = {
     "board",
     "chairman",
   ],
+  "faults.read": [
+    "resident",
+    "trustedResident",
+    "owner",
+    "representative",
+    "board",
+    "chairman",
+  ],
   "documents.read": [
     "resident",
     "trustedResident",
@@ -133,6 +141,8 @@ const ownApartmentTable: Record<ApartmentAction, Persona[]> = {
     "trustedResident",
     "owner",
     "representative",
+    "board",
+    "chairman",
   ],
   "members.invite": [
     "trustedResident",
@@ -179,8 +189,9 @@ describe("can(): other apartments", () => {
     }
   });
 
-  it("the board submits readings and invites in every apartment, but never votes", () => {
+  it("the board submits readings, reports faults and invites in every apartment, but never votes", () => {
     expect(can(personas.board, "readings.submit", OTHER)).toBe(true);
+    expect(can(personas.board, "faults.createForApartment", OTHER)).toBe(true);
     expect(can(personas.chairman, "members.invite", OTHER)).toBe(true);
     expect(can(personas.chairman, "votes.cast", OTHER)).toBe(false);
   });

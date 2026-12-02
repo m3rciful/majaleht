@@ -31,6 +31,8 @@ export type BuildingAccess = {
 const BUILDING_ACTIONS = {
   "announcements.read": "member",
   "documents.read": "member",
+  /** Read fault reports about common areas. */
+  "faults.read": "member",
   /** Documents with visibility "owners". */
   "documents.readOwners": "documents.owners",
   /** Report a fault in common areas. */
@@ -91,12 +93,10 @@ export function can(
       (m) => m.apartmentId === apartmentId,
     );
     if (membership && memberHas(access, membership, permission)) return true;
-    // The board submits readings and manages members of every apartment,
-    // but does not vote for others
+    // The board submits readings, reports faults (e.g. taken by phone) and
+    // manages members of every apartment, but does not vote for others
     return (
-      isBoard(access) &&
-      (action === "readings.submit" || action === "members.invite") &&
-      apartmentId !== undefined
+      isBoard(access) && action !== "votes.cast" && apartmentId !== undefined
     );
   }
 
