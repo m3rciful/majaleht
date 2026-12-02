@@ -22,8 +22,8 @@ Stages: **Ready to try**: built and covered by automated tests, you can try it w
 | Meter readings: submit on the phone, overview for the board, paper forms, CSV export               | Ready to try |
 | Documents: statutes, house rules, minutes with earlier versions; for everyone, owners or the board | Ready to try |
 | Own document categories for each building, link to the statutes in the rules                       | Ready to try |
+| Fault reports with photos: report, follow the status, comment; the board handles them              | Ready to try |
 | Reminder before the meter reading deadline                                                         | Planned      |
-| Fault reports with photos                                                                          | Planned      |
 | Install as an app on the phone (PWA), e-mail and push notifications                                | Planned      |
 
 Detailed plan (in Russian): [docs/roadmap.md](docs/roadmap.md).

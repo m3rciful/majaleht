@@ -5,6 +5,8 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 import type { DbOrTx } from "@/db/client";
 import {
   announcements,
+  faultReportComments,
+  faultReports,
   apartmentMembers,
   apartments,
   buildingRoles,
@@ -309,6 +311,14 @@ export async function seedPilotBuilding(db: DbOrTx): Promise<SeedSummary> {
       },
     ]);
 
+    await seedFaultReports(tx, buildingId, {
+      chairmanId,
+      ownerId: roleUsers.owner!,
+      boardMemberId: roleUsers.board1!,
+      residentId: residentPersonaId!,
+      residentApartmentId: rows.find((a) => a.number === "3")!.id,
+    });
+
     // Submitted in the app by the apartment's first person
     const submitters = new Map<string, string>();
     for (const m of members) {
@@ -326,6 +336,77 @@ export async function seedPilotBuilding(db: DbOrTx): Promise<SeedSummary> {
       residents: members.filter((m) => m.relation === "resident").length,
     };
   });
+}
+
+/**
+ * Fault reports without photos: one in progress in common areas (by the
+ * owner persona), one new about the resident persona's apartment, one
+ * resolved.
+ */
+async function seedFaultReports(
+  tx: DbOrTx,
+  buildingId: string,
+  people: {
+    chairmanId: string;
+    ownerId: string;
+    boardMemberId: string;
+    residentId: string;
+    residentApartmentId: string;
+  },
+) {
+  const [light, , door] = await tx
+    .insert(faultReports)
+    .values([
+      {
+        buildingId,
+        title: "Trepikojas ei põle tuli",
+        description:
+          "2. trepikojas 3. ja 4. korruse vahel ei põle lamp juba nädal aega.",
+        category: "electrical",
+        locationNote: "2. trepikoda, 3.–4. korrus",
+        status: "in_progress",
+        reporterId: people.ownerId,
+        createdAt: new Date("2026-10-20T19:30:00+03:00"),
+      },
+      {
+        buildingId,
+        apartmentId: people.residentApartmentId,
+        title: "Vannitoas tilgub toru",
+        description: "Sooja vee toru ühenduskohast tilgub vett põrandale.",
+        category: "plumbing",
+        reporterId: people.residentId,
+        createdAt: new Date("2026-11-02T08:15:00+02:00"),
+      },
+      {
+        buildingId,
+        title: "Välisuks ei sulgu",
+        description:
+          "1. trepikoja välisuks jääb lahti, sulgur ei tõmba ust kinni.",
+        category: "other",
+        status: "resolved",
+        reporterId: people.boardMemberId,
+        createdAt: new Date("2026-09-05T12:00:00+03:00"),
+      },
+    ])
+    .returning({ id: faultReports.id });
+  await tx.insert(faultReportComments).values([
+    {
+      reportId: light!.id,
+      authorId: people.chairmanId,
+      statusFrom: "new",
+      statusTo: "in_progress",
+      body: "Elektrik tuleb esmaspäeval.",
+      createdAt: new Date("2026-10-21T10:00:00+03:00"),
+    },
+    {
+      reportId: door!.id,
+      authorId: people.chairmanId,
+      statusFrom: "new",
+      statusTo: "resolved",
+      body: "Uksesulgur vahetatud.",
+      createdAt: new Date("2026-09-12T16:00:00+03:00"),
+    },
+  ]);
 }
 
 /** Monthly usage ranges per meter type (m³). */

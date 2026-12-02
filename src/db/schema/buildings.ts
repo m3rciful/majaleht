@@ -112,6 +112,8 @@ export const apartments = pgTable(
   },
   (t) => [
     unique().on(t.buildingId, t.number),
+    // Target of composite foreign keys (an apartment of the same building)
+    unique().on(t.id, t.buildingId),
     // The staircase must belong to the same building as the apartment
     // Explicit name: the generated one exceeds Postgres' 63-character limit
     foreignKey({
