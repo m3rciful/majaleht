@@ -17,6 +17,14 @@ export const heatingTypeEnum = pgEnum("heating_type", HEATING_TYPES);
 export const BUILDING_SOURCES = ["manual", "registry"] as const;
 export const buildingSourceEnum = pgEnum("building_source", BUILDING_SOURCES);
 
+/** Outside services a building keeps an account for (`building_credentials`). */
+export const CREDENTIAL_PROVIDERS = ["rik"] as const;
+export type CredentialProvider = (typeof CREDENTIAL_PROVIDERS)[number];
+export const credentialProviderEnum = pgEnum(
+  "credential_provider",
+  CREDENTIAL_PROVIDERS,
+);
+
 /** Roles inside one building. Owners and residents are apartment members. */
 export const BUILDING_ROLES = [
   "chairman",

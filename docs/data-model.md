@@ -279,7 +279,7 @@ erDiagram
 
 - **files**: building_id, storage_key, original_name, mime, size_bytes, sha256, uploaded_by, created_at. Сами файлы лежат на диске в `STORAGE_DIR` под случайным ключом (`src/server/storage.ts`; в продакшне том `files`, его нужно бэкапить вместе с базой). `mime` определяется по содержимому файла, а не по тому, что прислал браузер; имя файла очищается от пути и управляющих символов. Документы принимают PDF, Word (docx, doc), Excel (xlsx, xls) и OpenDocument (odt, ods) до 15 МБ (`MAX_DOCUMENT_BYTES`; лимит запроса в `next.config.ts`). При удалении документа или заявки удаляются строки и файлы на диске. Из фото заявок при загрузке удаляются EXIF (в том числе GPS-координаты) и другие метаданные, размер уменьшается.
 - **settings**: технические настройки установки (почта, языки по умолчанию). Всё, что относится к конкретному дому, хранится в `building_rules` (см. ниже).
-- **integration_credentials**: provider (`rik`, …), зашифрованный токен и параметры. Вводятся через веб-интерфейс системным admin; ключ шифрования хранится в `.env`.
+- **building_credentials**: building_id, provider (`rik`, …; один на дом), login, secret_encrypted, updated_at, updated_by. Учётные записи KÜ во внешних сервисах (договор с RIK заключает KÜ). Вводит правление (`building.manage`) на `/[locale]/building/registry`; пароль шифруется AES-256-GCM ключом, выведенным из `BETTER_AUTH_SECRET` (`src/server/secrets.ts`), и обратно не показывается. После смены `BETTER_AUTH_SECRET` старый пароль не читается — его вводят заново. Сохраняется только учётная запись, которую Äriregister принял (если он не ответил — сохраняется без проверки).
 - **audit_log**: building_id, actor_id, action, entity, entity_id, data (jsonb), created_at.
 
 ## Создание дома (мастер)

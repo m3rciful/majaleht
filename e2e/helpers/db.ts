@@ -304,3 +304,12 @@ export async function deleteFaultsByTitle(titles: string[]) {
       await sql`delete from files where id in ${sql(fileIds.map((f) => f.id))}`;
   });
 }
+
+/** Removes the accounts of the pilot building at outside services. */
+export async function deletePilotCredentials() {
+  await withDb(
+    (sql) => sql`
+      delete from building_credentials c using buildings b
+      where b.id = c.building_id and b.ku_reg_code = '80000000'`,
+  );
+}

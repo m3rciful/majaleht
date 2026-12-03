@@ -152,6 +152,27 @@ async function rikSearch(
   return parseRikSearchResponse(xml, operation);
 }
 
+export type RikAccountCheck = { ok: true } | { ok: false; message: string };
+
+/**
+ * Tries an account with one paid name search. `ok: false` when Äriregister
+ * refuses it (the message is Äriregister's); RegistryError when it does not
+ * answer.
+ */
+export async function checkRikAccount(
+  credentials: RikCredentials,
+  name: string,
+  options: Options = {},
+): Promise<RikAccountCheck> {
+  try {
+    await rikSearch(name, credentials, options);
+    return { ok: true };
+  } catch (error) {
+    if (!(error instanceof RikError)) throw error;
+    return { ok: false, message: error.message };
+  }
+}
+
 export type AssociationLookup = ReturnType<typeof matchAssociation> & {
   /** The account in RIK_API_USER / RIK_API_PASSWORD was refused; the free search was used. */
   accountFailed: boolean;
