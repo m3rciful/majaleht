@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { expectNoA11yViolations } from "./helpers/a11y";
 import { storageStateFor } from "./helpers/auth";
 import { addPilotAnnouncement, deleteAnnouncementsByTitle } from "./helpers/db";
+import { waitForEmail } from "./helpers/mailpit";
 
 // Titles are unique per test and project: projects run in parallel against
 // the same pilot building.
@@ -12,6 +13,8 @@ test.describe("announcements", () => {
   test("the chairman publishes, edits and deletes an announcement", async ({
     page,
   }, testInfo) => {
+    // Long, and waits for the e-mail to the people of the building
+    test.setTimeout(60_000);
     const title = unique("Water off", testInfo.project.name);
     const edited = `${title} (edited)`;
     try {
@@ -60,6 +63,16 @@ test.describe("announcements", () => {
         page.getByRole("listitem").getByText("from 9"),
       ).toBeVisible();
       await expectNoA11yViolations(page);
+
+      // The people of the building get it by e-mail (in each one's
+      // language: the texts are checked in src/lib/email)
+      // ~140 e-mails go out one by one: give it time under load
+      const mail = await waitForEmail("resident@example.test", {
+        subject: title,
+        timeoutMs: 30_000,
+      });
+      expect(mail.text).toContain("Hot water is off on **Monday**.");
+      expect(mail.text).toMatch(/\/announcements\/[0-9a-f-]{36}/);
 
       // On the home page, pinned, above the others
       await page.getByRole("link", { name: "All announcements" }).click();

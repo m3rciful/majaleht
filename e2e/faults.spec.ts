@@ -3,6 +3,7 @@ import sharp from "sharp";
 import { expectNoA11yViolations } from "./helpers/a11y";
 import { storageStateFor } from "./helpers/auth";
 import { addPilotFault, deleteFaultsByTitle } from "./helpers/db";
+import { waitForEmail } from "./helpers/mailpit";
 
 // Titles are unique per test and project: projects run in parallel against
 // the same pilot building.
@@ -57,6 +58,12 @@ test.describe("fault reports", () => {
         await expect(article).toContainText("Common areas");
         await expect(article).toContainText("Staircase 1, 2nd floor");
         await expect(article).toContainText("Electrical");
+        // The board gets the new report by e-mail
+        const mail = await waitForEmail("chairman@example.test", {
+          subject: title,
+        });
+        expect(mail.text).toContain("The lamp does not work.");
+        expect(mail.text).toMatch(/\/faults\/[0-9a-f-]{36}/);
         await expectNoA11yViolations(page);
 
         // The stored photo has no metadata
@@ -126,6 +133,10 @@ test.describe("fault reports", () => {
       const history = page.getByRole("region", { name: "History" });
       await expect(history).toContainText("Status changed to “In progress”");
       await expect(history).toContainText("Plumber on Monday");
+      // The reporter (the owner) gets the change by e-mail
+      const mail = await waitForEmail("owner@example.test", { subject: title });
+      expect(mail.text).toContain("Plumber on Monday");
+      expect(mail.text).toContain(`/faults/${id}`);
 
       const comment = page.getByRole("form", { name: "Add comment" });
       await comment.getByLabel("Comment").fill("Please leave the key.");

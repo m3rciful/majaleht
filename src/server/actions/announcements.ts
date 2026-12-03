@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import { routing, type AppLocale } from "@/i18n/routing";
@@ -13,6 +14,7 @@ import {
   getAnnouncementBuildingId,
   updateAnnouncement,
 } from "../announcements";
+import { notifyAnnouncement } from "../notifications/send";
 
 export type SaveAnnouncementResult =
   | { status: "saved"; id: string }
@@ -57,6 +59,8 @@ export async function saveAnnouncementAction(
       fields: [{ field: "staircaseId", message: "invalid" }],
     };
   }
+  // A new announcement only: edits do not e-mail everyone again
+  if (id === null) after(() => notifyAnnouncement(result.id));
   return result;
 }
 

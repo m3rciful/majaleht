@@ -12,4 +12,5 @@ export * from "./announcements";
 export * from "./readings";
 export * from "./documents";
 export * from "./faults";
+export * from "./notifications";
 export * from "./relations";

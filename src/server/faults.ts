@@ -392,6 +392,9 @@ export async function addFaultComment(
  * same status with a note is just a comment; without one nothing happens.
  * false if there is no such report.
  */
+/** What setFaultStatus wrote: a status change, only a note, or nothing. */
+export type FaultStatusResult = "missing" | "unchanged" | "changed" | "noted";
+
 export async function setFaultStatus(
   db: DbOrTx,
   buildingId: string,
@@ -399,7 +402,7 @@ export async function setFaultStatus(
   status: FaultStatus,
   note: string | null,
   userId: string,
-): Promise<boolean> {
+): Promise<FaultStatusResult> {
   return db.transaction(async (tx) => {
     const [current] = await tx
       .select({ status: faultReports.status })
@@ -411,9 +414,9 @@ export async function setFaultStatus(
         ),
       )
       .for("update");
-    if (!current) return false;
+    if (!current) return "missing";
     const changed = current.status !== status;
-    if (!changed && note === null) return true;
+    if (!changed && note === null) return "unchanged";
     await tx
       .update(faultReports)
       .set({ status, updatedAt: new Date() })
@@ -424,7 +427,7 @@ export async function setFaultStatus(
       body: note,
       ...(changed ? { statusFrom: current.status, statusTo: status } : {}),
     });
-    return true;
+    return changed ? "changed" : "noted";
   });
 }
 

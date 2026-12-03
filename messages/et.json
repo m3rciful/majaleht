@@ -356,6 +356,32 @@
       "button": "Ava kutse",
       "expires": "Kutse kehtib {days} päeva.",
       "ignore": "Kui sa sellest midagi ei tea, jäta see kiri tähelepanuta."
+    },
+    "announcement": {
+      "subject": "Teade: {title}",
+      "intro": "Uus teade {where}:",
+      "wholeBuilding": "majale {address}",
+      "staircase": "trepikojale {number}, {address}",
+      "button": "Ava teade"
+    },
+    "faultNew": {
+      "subject": "Uus rikketeade: {title}",
+      "intro": "{reporter} teatas rikkest: {address}, {place}:",
+      "commonAreas": "üldruumid",
+      "apartment": "korter {number}",
+      "button": "Ava rikketeade"
+    },
+    "faultStatus": {
+      "subject": "Teie rikketeade „{title}”: {status}",
+      "subjectNote": "Teie rikketeade „{title}”: juhatuse märkus",
+      "intro": "Juhatus muutis teie rikketeate „{title}” olekuks „{status}”.",
+      "introNote": "Juhatus lisas teie rikketeatele „{title}” märkuse.",
+      "button": "Ava rikketeade"
+    },
+    "footer": {
+      "announcement": "Saate oma maja teateid e-postiga. Saate need välja lülitada oma profiilis:",
+      "faultNew": "Saate juhatuse liikmena uusi rikketeateid. Saate need välja lülitada oma profiilis:",
+      "faultStatus": "Saate uudiseid oma rikketeadete kohta. Saate need välja lülitada oma profiilis:"
     }
   },
   "Setup": {
@@ -775,5 +801,16 @@
     "unreadable": "Salvestatud parooli ei saa lugeda. Sisestage konto uuesti.",
     "unavailable": "Äriregister ei vastanud. Proovige hiljem uuesti.",
     "notFound": "Äriregistris sellist ühistut ei ole."
+  },
+  "Notifications": {
+    "title": "Teavitused",
+    "intro": "Majaleht saadab teile e-kirja, kui on:",
+    "kinds": {
+      "announcement": "uus teade teie majas",
+      "fault_new": "uus rikketeade (juhatus)",
+      "fault_status": "muudatus teie rikketeates"
+    },
+    "saved": "Salvestatud.",
+    "failed": "Salvestamine ebaõnnestus. Proovige uuesti."
   }
 }

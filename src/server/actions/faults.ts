@@ -1,5 +1,6 @@
 "use server";
 
+import { after } from "next/server";
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -26,6 +27,7 @@ import {
 } from "../faults";
 import { processPhoto, type ProcessedPhoto } from "../photos";
 import { deleteStoredFiles, storeFile } from "../storage";
+import { notifyFaultStatus, notifyNewFault } from "../notifications/send";
 
 type FieldError = { field: string; message: string };
 
@@ -125,6 +127,7 @@ export async function createFaultAction(
       });
     }
     const id = await createFault(db, building, values, stored, user.id);
+    after(() => notifyNewFault(id));
     return { status: "saved", id };
   } catch (error) {
     await deleteStoredFiles(stored.map((s) => s.storageKey));
@@ -175,7 +178,7 @@ export async function setFaultStatusAction(
   const parsed = statusChangeSchema.safeParse(input);
   if (!parsed.success)
     return { status: "invalid", fields: issues(parsed.error) };
-  await setFaultStatus(
+  const result = await setFaultStatus(
     getDb(),
     report.buildingId,
     report.id,
@@ -183,6 +186,15 @@ export async function setFaultStatusAction(
     parsed.data.note,
     user.id,
   );
+  if (result === "changed" || result === "noted") {
+    after(() =>
+      notifyFaultStatus(report.id, user.id, {
+        status: parsed.data.status,
+        changed: result === "changed",
+        note: parsed.data.note,
+      }),
+    );
+  }
   refresh();
   return { status: "saved", id: report.id };
 }

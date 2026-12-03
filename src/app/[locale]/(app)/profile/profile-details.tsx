@@ -4,6 +4,9 @@ import { Link } from "@/i18n/navigation";
 import { getCurrentContext } from "@/server/current-building";
 import { can } from "@/lib/permissions";
 import { getInviteOptions } from "@/server/invite-options";
+import { getNotificationPreferences } from "@/server/notifications/preferences";
+import type { NotificationKind } from "@/db/schema/enums";
+import { NotificationSettings } from "./notification-settings";
 
 /** Who is signed in and their roles in each building. */
 export async function ProfileDetails() {
@@ -14,6 +17,13 @@ export async function ProfileDetails() {
   const here = current && (await getInviteOptions(getDb(), user, current.id));
   const mayInvite = !!here?.options;
   const mayManage = !!here && can(here.access, "building.manage");
+  const onBoard = buildings.some((b) =>
+    b.roles.some((r) => r === "chairman" || r === "board_member"),
+  );
+  const kinds: NotificationKind[] = onBoard
+    ? ["announcement", "fault_new", "fault_status"]
+    : ["announcement", "fault_status"];
+  const preferences = await getNotificationPreferences(getDb(), user.id);
 
   return (
     <div className="flex flex-col gap-6">
@@ -79,6 +89,10 @@ export async function ProfileDetails() {
           </ul>
         )}
       </section>
+      <NotificationSettings
+        kinds={kinds}
+        enabled={kinds.filter((k) => preferences[k])}
+      />
     </div>
   );
 }

@@ -9,7 +9,9 @@ const globalForMail = globalThis as { __kuMailer?: Transporter };
 function getTransport(): Transporter {
   const url = process.env.SMTP_URL;
   if (!url) throw new Error("SMTP_URL is not set");
-  globalForMail.__kuMailer ??= nodemailer.createTransport(url);
+  // Pooled: notifications send many e-mails at once over a few reused
+  // connections (5 at most) instead of one connection per e-mail
+  globalForMail.__kuMailer ??= nodemailer.createTransport({ url, pool: true });
   return globalForMail.__kuMailer;
 }
 

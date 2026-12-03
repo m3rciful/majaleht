@@ -78,6 +78,13 @@
       "when": 1796314218416,
       "tag": "0010_building_credentials",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796320734348,
+      "tag": "0011_notification_preferences",
+      "breakpoints": true
     }
   ]
 }

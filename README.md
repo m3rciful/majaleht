@@ -27,8 +27,9 @@ Stages: **Ready to try**: built and covered by automated tests, you can try it w
 | System page for the administrator: all buildings, version and licence                              | Ready to try |
 | Äriregister: the association's account, compare and update its name and registry code              | Ready to try |
 | Backup download for the administrator; a copy of live data without personal data for development   | Ready to try |
+| E-mails about new announcements and fault reports; each kind can be turned off in the profile      | Ready to try |
 | Reminder before the meter reading deadline                                                         | Planned      |
-| Install as an app on the phone (PWA), e-mail and push notifications                                | Planned      |
+| Install as an app on the phone (PWA) and push notifications                                        | Planned      |
 
 Detailed plan (in Russian): [docs/roadmap.md](docs/roadmap.md).
 

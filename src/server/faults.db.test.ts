@@ -162,20 +162,24 @@ describe("fault reports", () => {
     const id = await createFault(tx, buildingId, values(), [], reporter.id);
     expect(
       await setFaultStatus(tx, buildingId, id, "in_progress", null, chair.id),
-    ).toBe(true);
+    ).toBe("changed");
     expect(
       await addFaultComment(tx, buildingId, id, "Thank you!", reporter.id),
     ).toBe(true);
     // Same status without a note: nothing; with a note: just a comment
-    await setFaultStatus(tx, buildingId, id, "in_progress", null, chair.id);
-    await setFaultStatus(
-      tx,
-      buildingId,
-      id,
-      "in_progress",
-      "Electrician on Monday",
-      chair.id,
-    );
+    expect(
+      await setFaultStatus(tx, buildingId, id, "in_progress", null, chair.id),
+    ).toBe("unchanged");
+    expect(
+      await setFaultStatus(
+        tx,
+        buildingId,
+        id,
+        "in_progress",
+        "Electrician on Monday",
+        chair.id,
+      ),
+    ).toBe("noted");
     await setFaultStatus(tx, buildingId, id, "resolved", "Fixed", chair.id);
 
     const fault = await getFault(tx, buildingId, id, await viewer(reporter.id));
@@ -201,7 +205,7 @@ describe("fault reports", () => {
     const other = await createBuilding(tx);
     expect(
       await setFaultStatus(tx, other.buildingId, id, "new", null, chair.id),
-    ).toBe(false);
+    ).toBe("missing");
     expect(await addFaultComment(tx, other.buildingId, id, "x", chair.id)).toBe(
       false,
     );

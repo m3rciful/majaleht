@@ -108,3 +108,15 @@ export const FAULT_STATUSES = [
 ] as const;
 export type FaultStatus = (typeof FAULT_STATUSES)[number];
 export const faultStatusEnum = pgEnum("fault_status", FAULT_STATUSES);
+
+/** E-mails a user can turn off in the profile (`notification_preferences`). */
+export const NOTIFICATION_KINDS = [
+  "announcement",
+  "fault_new",
+  "fault_status",
+] as const;
+export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
+export const notificationKindEnum = pgEnum(
+  "notification_kind",
+  NOTIFICATION_KINDS,
+);

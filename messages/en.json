@@ -356,6 +356,32 @@
       "button": "Open the invitation",
       "expires": "The invitation is valid for {days} days.",
       "ignore": "If you do not know about this, ignore this e-mail."
+    },
+    "announcement": {
+      "subject": "Announcement: {title}",
+      "intro": "New announcement {where}:",
+      "wholeBuilding": "for {address}",
+      "staircase": "for staircase {number}, {address}",
+      "button": "Open the announcement"
+    },
+    "faultNew": {
+      "subject": "New fault report: {title}",
+      "intro": "{reporter} reported a fault at {address}, {place}:",
+      "commonAreas": "common areas",
+      "apartment": "apartment {number}",
+      "button": "Open the report"
+    },
+    "faultStatus": {
+      "subject": "Your fault report “{title}”: {status}",
+      "subjectNote": "Your fault report “{title}”: a note from the board",
+      "intro": "The board changed the status of your fault report “{title}” to “{status}”.",
+      "introNote": "The board added a note to your fault report “{title}”.",
+      "button": "Open the report"
+    },
+    "footer": {
+      "announcement": "You get announcements of your building by e-mail. Turn them off in your profile:",
+      "faultNew": "You get new fault reports as a board member. Turn them off in your profile:",
+      "faultStatus": "You get news about your fault reports. Turn them off in your profile:"
     }
   },
   "Setup": {
@@ -775,5 +801,16 @@
     "unreadable": "The saved password cannot be read. Enter the account again.",
     "unavailable": "Äriregister did not answer. Try again later.",
     "notFound": "Äriregister has no such association."
+  },
+  "Notifications": {
+    "title": "Notifications",
+    "intro": "Majaleht sends you an e-mail about:",
+    "kinds": {
+      "announcement": "New announcements of your building",
+      "fault_new": "New fault reports (board)",
+      "fault_status": "Changes to your fault reports"
+    },
+    "saved": "Saved.",
+    "failed": "Could not save. Try again."
   }
 }

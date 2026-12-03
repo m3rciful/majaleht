@@ -21,13 +21,22 @@ export async function deleteEmailsTo(to: string): Promise<void> {
   });
 }
 
-/** Waits for the newest e-mail sent to `to` and returns its text body. */
+/**
+ * Waits for the newest e-mail sent to `to` and returns its text body. Seed
+ * addresses get e-mails from tests running at the same time: pass a unique
+ * part of the `subject` for those.
+ */
 export async function waitForEmail(
   to: string,
-  { timeoutMs = 10_000 }: { timeoutMs?: number } = {},
+  {
+    timeoutMs = 10_000,
+    subject,
+  }: { timeoutMs?: number; subject?: string } = {},
 ): Promise<{ subject: string; text: string; html: string }> {
   const deadline = Date.now() + timeoutMs;
-  const query = encodeURIComponent(`to:"${to}"`);
+  const query = encodeURIComponent(
+    `to:"${to}"${subject ? ` subject:"${subject}"` : ""}`,
+  );
 
   while (Date.now() < deadline) {
     const res = await fetch(
