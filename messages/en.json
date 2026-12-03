@@ -321,9 +321,9 @@
       "resident": "Resident"
     },
     "signOut": "Sign out",
-    "addBuilding": "Add a building",
     "invitePeople": "Invite people",
-    "manageBuilding": "Apartments"
+    "manageBuilding": "Apartments",
+    "system": "System"
   },
   "Theme": {
     "label": "Appearance",
@@ -557,7 +557,8 @@
     "inviteIntro": "The person gets an e-mail with a link that is valid for {days, plural, one {# day} other {# days}}.",
     "boardLink": "Board and accountant",
     "importLink": "Import areas and shares",
-    "rulesLink": "Building rules"
+    "rulesLink": "Building rules",
+    "registryLink": "Äriregister account"
   },
   "NotFound": {
     "title": "Page not found",
@@ -698,5 +699,45 @@
     "invite": "Invite a resident",
     "defaults": "Every resident may: {list} (building rules).",
     "kept": "Also has: {list} (given by someone you cannot override)."
+  },
+  "System": {
+    "title": "System",
+    "intro": "Settings of this installation. Only system administrators see this page.",
+    "buildings": "Buildings",
+    "addBuilding": "Add a building",
+    "noBuildings": "No buildings yet.",
+    "about": "About Majaleht",
+    "version": "Version",
+    "versionWithCommit": "{version} (build {commit})",
+    "license": "License",
+    "source": "Source code"
+  },
+  "RikAccount": {
+    "back": "Building",
+    "title": "Äriregister account",
+    "intro": "The e-äriregister XML API account of {ku} (the contract with RIK is the association's). With it Majaleht can look up the association's data in Äriregister. The password is stored encrypted and is never shown again.",
+    "none": "No account saved yet.",
+    "stored": "Saved account",
+    "login": "Username",
+    "password": "Password",
+    "passwordHidden": "saved, hidden",
+    "passwordUnreadable": "cannot be read: enter it again",
+    "savedBy": "Saved {date, date, short} by {name}",
+    "savedAt": "Saved {date, date, short}",
+    "check": "Check the connection",
+    "works": "The account works.",
+    "refused": "Äriregister refused the account: {message}",
+    "unavailable": "Äriregister did not answer. Try again later.",
+    "unreadable": "The saved password cannot be read (the server's secret key changed). Enter it again below.",
+    "remove": "Remove",
+    "removeHeading": "Remove the account?",
+    "removeBody": "Majaleht will no longer use this Äriregister account. The account itself stays with RIK.",
+    "addTitle": "Add the account",
+    "replaceTitle": "Replace the account",
+    "required": "Fill in this field.",
+    "save": "Check and save",
+    "refusedNotSaved": "Äriregister refused the account, it was not saved: {message}",
+    "savedChecked": "Saved. The account works.",
+    "savedUnchecked": "Saved, but not checked: Äriregister did not answer. Check the connection later."
   }
 }

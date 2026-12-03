@@ -7,6 +7,7 @@ import {
   jsonb,
   numeric,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   unique,
@@ -19,6 +20,7 @@ import {
   apartmentStatusEnum,
   buildingRoleEnum,
   buildingSourceEnum,
+  credentialProviderEnum,
   heatingTypeEnum,
 } from "./enums";
 import { users } from "./users";
@@ -60,6 +62,26 @@ export const buildingRules = pgTable("building_rules", {
     .$onUpdate(() => new Date()),
   updatedBy: text().references(() => users.id, { onDelete: "set null" }),
 });
+
+/**
+ * Accounts of the KÜ at outside services, e.g. the Äriregister XML API
+ * (the contract with RIK is the KÜ's). The secret is encrypted
+ * (src/server/secrets.ts) and never shown again.
+ */
+export const buildingCredentials = pgTable(
+  "building_credentials",
+  {
+    buildingId: uuid()
+      .notNull()
+      .references(() => buildings.id, { onDelete: "cascade" }),
+    provider: credentialProviderEnum().notNull(),
+    login: text().notNull(),
+    secretEncrypted: text().notNull(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedBy: text().references(() => users.id, { onDelete: "set null" }),
+  },
+  (t) => [primaryKey({ columns: [t.buildingId, t.provider] })],
+);
 
 export const staircases = pgTable(
   "staircases",

@@ -1,7 +1,28 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+// Shown on the System page (src/lib/about.ts). The Docker build has no .git:
+// it passes the commit as the GIT_COMMIT build argument instead.
+function gitCommit(): string {
+  if (process.env.GIT_COMMIT) return process.env.GIT_COMMIT.slice(0, 7);
+  try {
+    return execFileSync("git", ["rev-parse", "--short=7", "HEAD"], {
+      stdio: ["ignore", "pipe", "ignore"],
+    })
+      .toString()
+      .trim();
+  } catch {
+    return "";
+  }
+}
+const { version } = JSON.parse(readFileSync("package.json", "utf8")) as {
+  version: string;
+};
+
 const nextConfig: NextConfig = {
+  env: { APP_VERSION: version, APP_COMMIT: gitCommit() },
   output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,

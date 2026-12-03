@@ -2,7 +2,6 @@
 
 // Building wizard: "find in the registries" (docs/roadmap.md Р4). System
 // admins only, like the wizard itself.
-import { cookies } from "next/headers";
 import {
   draftFromRegistry,
   type RegistryDraft,
@@ -11,7 +10,6 @@ import { buildingToday } from "@/lib/dates";
 import { addressParts } from "@/lib/registry/address";
 import type { BuildingCandidate } from "@/lib/registry/inads";
 import type { RikCompany } from "@/lib/registry/rik";
-import { REGISTRY_STUB_COOKIE, REGISTRY_STUB_URLS } from "@/lib/registry/stub";
 import { requireSystemAdmin } from "../authz";
 import {
   fetchEhrBuilding,
@@ -19,13 +17,7 @@ import {
   RegistryError,
   searchBuildings,
 } from "../registry";
-
-/** e2e: the registry stub instead of the registries (development only). */
-async function registryOptions() {
-  if (process.env.NODE_ENV !== "development") return {};
-  const stub = (await cookies()).has(REGISTRY_STUB_COOKIE);
-  return stub ? { baseUrls: REGISTRY_STUB_URLS } : {};
-}
+import { registryOptions } from "../registry-options";
 
 type Failure = { ok: false; error: "unavailable" | "notFound" };
 

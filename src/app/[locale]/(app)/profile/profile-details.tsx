@@ -42,11 +42,8 @@ export async function ProfileDetails() {
               </Link>
             )}
             {user.isSystemAdmin && (
-              <Link
-                href="/admin/buildings/new"
-                className="text-sm font-medium underline"
-              >
-                {t("addBuilding")}
+              <Link href="/admin" className="text-sm font-medium underline">
+                {t("system")}
               </Link>
             )}
           </div>

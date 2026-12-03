@@ -4,6 +4,7 @@
 //   Ahtme mnt 35       → the pilot-like building and its KÜ
 //   "Registry down"    → In-ADS answers 503
 //   anything else      → nothing found
+//   Äriregister account: password "wrong" → refused, any other → accepted
 import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { join } from "node:path";
@@ -13,6 +14,8 @@ const fixtures = join(import.meta.dirname, "../src/lib/registry/fixtures");
 const fixture = (name: string) => readFileSync(join(fixtures, name), "utf8");
 
 const rikFound = fixture("rik-free-ahtme-mnt-35.xml");
+const rikRefused = fixture("rik-fault-bad-account.xml");
+const rikPaid = fixture("rik-v3-sample.xml");
 const rikEmpty = rikFound.replace(
   /<ns1:ettevotjad>.*<\/ns1:ettevotjad>/,
   "<ns1:ettevotjad></ns1:ettevotjad>",
@@ -48,15 +51,20 @@ createServer((req, res) => {
   if (url.pathname === "/rik" && req.method === "POST") {
     let body = "";
     req.on("data", (chunk: Buffer) => (body += chunk.toString()));
-    req.on("end", () =>
+    req.on("end", () => {
+      const xml = "text/xml; charset=utf-8";
+      if (body.includes("<prod:ariregister_parool>wrong<")) {
+        return send(500, xml, rikRefused);
+      }
+      if (body.includes("<prod:lihtandmed_v3>")) return send(200, xml, rikPaid);
       send(
         200,
-        "text/xml; charset=utf-8",
+        xml,
         body.includes("<prod:evnimi>Ahtme mnt 35</prod:evnimi>")
           ? rikFound
           : rikEmpty,
-      ),
-    );
+      );
+    });
     return;
   }
 

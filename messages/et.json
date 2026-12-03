@@ -321,9 +321,9 @@
       "resident": "Elanik"
     },
     "signOut": "Logi välja",
-    "addBuilding": "Lisa maja",
     "invitePeople": "Kutsu inimesi",
-    "manageBuilding": "Korterid"
+    "manageBuilding": "Korterid",
+    "system": "Süsteem"
   },
   "Theme": {
     "label": "Välimus",
@@ -557,7 +557,8 @@
     "inviteIntro": "Inimene saab e-kirja lingiga, mis kehtib {days, plural, one {# päev} other {# päeva}}.",
     "boardLink": "Juhatus ja raamatupidaja",
     "importLink": "Impordi pinnad ja osad",
-    "rulesLink": "Maja reeglid"
+    "rulesLink": "Maja reeglid",
+    "registryLink": "Äriregistri konto"
   },
   "NotFound": {
     "title": "Lehte ei leitud",
@@ -698,5 +699,45 @@
     "invite": "Kutsu elanik",
     "defaults": "Iga elanik võib: {list} (maja reeglid).",
     "kept": "Lisaks on: {list} (andis keegi, kelle otsust sa muuta ei saa)."
+  },
+  "System": {
+    "title": "Süsteem",
+    "intro": "Selle paigalduse seaded. Seda lehte näevad ainult süsteemi administraatorid.",
+    "buildings": "Majad",
+    "addBuilding": "Lisa maja",
+    "noBuildings": "Maju veel ei ole.",
+    "about": "Majalehest",
+    "version": "Versioon",
+    "versionWithCommit": "{version} (järk {commit})",
+    "license": "Litsents",
+    "source": "Lähtekood"
+  },
+  "RikAccount": {
+    "back": "Maja",
+    "title": "Äriregistri konto",
+    "intro": "Ühistu {ku} e-äriregistri XML-teenuse konto (leping RIK-iga on ühistu oma). Selle abil saab Majaleht vaadata ühistu andmeid äriregistrist. Parool salvestatakse krüpteeritult ja seda enam ei näidata.",
+    "none": "Kontot pole veel salvestatud.",
+    "stored": "Salvestatud konto",
+    "login": "Kasutajanimi",
+    "password": "Parool",
+    "passwordHidden": "salvestatud, peidetud",
+    "passwordUnreadable": "ei saa lugeda: sisestage uuesti",
+    "savedBy": "Salvestas {name}, {date, date, short}",
+    "savedAt": "Salvestatud {date, date, short}",
+    "check": "Kontrolli ühendust",
+    "works": "Konto töötab.",
+    "refused": "Äriregister ei aktsepteerinud kontot: {message}",
+    "unavailable": "Äriregister ei vastanud. Proovige hiljem uuesti.",
+    "unreadable": "Salvestatud parooli ei saa lugeda (serveri salavõti muutus). Sisestage see allpool uuesti.",
+    "remove": "Eemalda",
+    "removeHeading": "Eemaldada konto?",
+    "removeBody": "Majaleht ei kasuta enam seda äriregistri kontot. Konto ise jääb RIK-i juurde alles.",
+    "addTitle": "Lisa konto",
+    "replaceTitle": "Asenda konto",
+    "required": "Täitke see väli.",
+    "save": "Kontrolli ja salvesta",
+    "refusedNotSaved": "Äriregister ei aktsepteerinud kontot, seda ei salvestatud: {message}",
+    "savedChecked": "Salvestatud. Konto töötab.",
+    "savedUnchecked": "Salvestatud, kuid kontrollimata: äriregister ei vastanud. Kontrollige ühendust hiljem."
   }
 }

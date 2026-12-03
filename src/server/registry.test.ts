@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import ehr from "@/lib/registry/fixtures/ehr-102011470.json";
 import gazetteer from "@/lib/registry/fixtures/inads-ahtme-mnt-35.json";
 import {
+  checkRikAccount,
   fetchEhrBuilding,
   findAssociation,
   RegistryError,
@@ -158,5 +159,37 @@ describe("findAssociation", () => {
       registry: "rik",
       reason: "unavailable",
     });
+  });
+});
+
+describe("checkRikAccount", () => {
+  const account = { user: "user", password: "secret" };
+
+  it("accepts an account that gets an answer", async () => {
+    const { fetch, calls } = fakeFetch(xml(fixture("rik-v3-sample.xml")));
+    expect(await checkRikAccount(account, "Narva mnt 5", { fetch })).toEqual({
+      ok: true,
+    });
+    expect(calls[0]?.init.headers).toMatchObject({
+      SOAPAction: '"lihtandmed_v3"',
+    });
+    expect(String(calls[0]?.init.body)).toContain(
+      "<prod:ariregister_parool>secret</prod:ariregister_parool>",
+    );
+  });
+
+  it("reports a refused account with Äriregister's message", async () => {
+    const { fetch } = fakeFetch(xml(fixture("rik-fault-bad-account.xml"), 500));
+    expect(await checkRikAccount(account, "Narva mnt 5", { fetch })).toEqual({
+      ok: false,
+      message: "Incorrect user name or password.",
+    });
+  });
+
+  it("throws when Äriregister does not answer", async () => {
+    const { fetch } = fakeFetch(xml("<html>Bad gateway</html>", 502));
+    await expect(
+      checkRikAccount(account, "Narva mnt 5", { fetch }),
+    ).rejects.toMatchObject({ registry: "rik", reason: "unavailable" });
   });
 });

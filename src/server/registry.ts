@@ -6,6 +6,7 @@ import {
   parseGazetteer,
   type BuildingCandidate,
 } from "@/lib/registry/inads";
+import { SOURCE_URL } from "@/lib/about";
 import { parseEhrBuilding, type EhrBuilding } from "@/lib/registry/ehr";
 import {
   buildRikSearchRequest,
@@ -38,7 +39,7 @@ type Options = {
 };
 
 const TIMEOUT_MS = 10_000;
-const USER_AGENT = "Majaleht (+https://github.com/m3rciful/majaleht)";
+const USER_AGENT = `Majaleht (+${SOURCE_URL})`;
 
 const urls = (options: Options) => ({
   inads:
@@ -149,6 +150,27 @@ async function rikSearch(
     throw new RegistryError("rik", "unavailable");
   }
   return parseRikSearchResponse(xml, operation);
+}
+
+export type RikAccountCheck = { ok: true } | { ok: false; message: string };
+
+/**
+ * Tries an account with one paid name search. `ok: false` when Äriregister
+ * refuses it (the message is Äriregister's); RegistryError when it does not
+ * answer.
+ */
+export async function checkRikAccount(
+  credentials: RikCredentials,
+  name: string,
+  options: Options = {},
+): Promise<RikAccountCheck> {
+  try {
+    await rikSearch(name, credentials, options);
+    return { ok: true };
+  } catch (error) {
+    if (!(error instanceof RikError)) throw error;
+    return { ok: false, message: error.message };
+  }
 }
 
 export type AssociationLookup = ReturnType<typeof matchAssociation> & {
