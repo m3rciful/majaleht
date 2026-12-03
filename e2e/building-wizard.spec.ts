@@ -18,6 +18,7 @@ test.describe("building wizard (system admin)", () => {
 
   test("creates a building with three staircases", async ({ page }) => {
     await page.goto("/en/profile");
+    await page.getByRole("link", { name: "System" }).click();
     await page.getByRole("link", { name: "Add a building" }).click();
     await expect(
       page.getByRole("heading", { name: "New building" }),

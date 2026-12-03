@@ -321,9 +321,9 @@
       "resident": "Resident"
     },
     "signOut": "Sign out",
-    "addBuilding": "Add a building",
     "invitePeople": "Invite people",
-    "manageBuilding": "Apartments"
+    "manageBuilding": "Apartments",
+    "system": "System"
   },
   "Theme": {
     "label": "Appearance",
@@ -698,5 +698,17 @@
     "invite": "Invite a resident",
     "defaults": "Every resident may: {list} (building rules).",
     "kept": "Also has: {list} (given by someone you cannot override)."
+  },
+  "System": {
+    "title": "System",
+    "intro": "Settings of this installation. Only system administrators see this page.",
+    "buildings": "Buildings",
+    "addBuilding": "Add a building",
+    "noBuildings": "No buildings yet.",
+    "about": "About Majaleht",
+    "version": "Version",
+    "versionWithCommit": "{version} (build {commit})",
+    "license": "License",
+    "source": "Source code"
   }
 }

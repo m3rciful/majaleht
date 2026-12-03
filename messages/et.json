@@ -321,9 +321,9 @@
       "resident": "Elanik"
     },
     "signOut": "Logi välja",
-    "addBuilding": "Lisa maja",
     "invitePeople": "Kutsu inimesi",
-    "manageBuilding": "Korterid"
+    "manageBuilding": "Korterid",
+    "system": "Süsteem"
   },
   "Theme": {
     "label": "Välimus",
@@ -698,5 +698,17 @@
     "invite": "Kutsu elanik",
     "defaults": "Iga elanik võib: {list} (maja reeglid).",
     "kept": "Lisaks on: {list} (andis keegi, kelle otsust sa muuta ei saa)."
+  },
+  "System": {
+    "title": "Süsteem",
+    "intro": "Selle paigalduse seaded. Seda lehte näevad ainult süsteemi administraatorid.",
+    "buildings": "Majad",
+    "addBuilding": "Lisa maja",
+    "noBuildings": "Maju veel ei ole.",
+    "about": "Majalehest",
+    "version": "Versioon",
+    "versionWithCommit": "{version} (järk {commit})",
+    "license": "Litsents",
+    "source": "Lähtekood"
   }
 }

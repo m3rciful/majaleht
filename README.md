@@ -24,6 +24,9 @@ Stages: **Ready to try**: built and covered by automated tests, you can try it w
 | Documents: statutes, house rules, minutes with earlier versions; for everyone, owners or the board | Ready to try |
 | Own document categories for each building, link to the statutes in the rules                       | Ready to try |
 | Fault reports with photos: report, follow the status, comment; the board handles them              | Ready to try |
+| System page for the administrator: all buildings, version and licence                              | Ready to try |
+| Registry account of the association in the building settings                                       | Planned      |
+| Backups and a copy of the live data for testing                                                    | Planned      |
 | Reminder before the meter reading deadline                                                         | Planned      |
 | Install as an app on the phone (PWA), e-mail and push notifications                                | Planned      |
 

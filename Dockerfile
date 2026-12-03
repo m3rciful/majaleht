@@ -7,6 +7,8 @@ RUN npm ci
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
+# Commit shown on the System page (next.config.ts); empty is fine
+ARG GIT_COMMIT=""
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build

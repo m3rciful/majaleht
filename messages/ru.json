@@ -321,9 +321,9 @@
       "resident": "Жилец"
     },
     "signOut": "Выйти",
-    "addBuilding": "Добавить дом",
     "invitePeople": "Пригласить людей",
-    "manageBuilding": "Квартиры"
+    "manageBuilding": "Квартиры",
+    "system": "Система"
   },
   "Theme": {
     "label": "Оформление",
@@ -698,5 +698,17 @@
     "invite": "Пригласить жильца",
     "defaults": "Каждый жилец может: {list} (правила дома).",
     "kept": "Ещё есть: {list} (выдал тот, чьё решение вы изменить не можете)."
+  },
+  "System": {
+    "title": "Система",
+    "intro": "Настройки этой установки. Эту страницу видят только системные администраторы.",
+    "buildings": "Дома",
+    "addBuilding": "Добавить дом",
+    "noBuildings": "Домов пока нет.",
+    "about": "О Majaleht",
+    "version": "Версия",
+    "versionWithCommit": "{version} (сборка {commit})",
+    "license": "Лицензия",
+    "source": "Исходный код"
   }
 }
