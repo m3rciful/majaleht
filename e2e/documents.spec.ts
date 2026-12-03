@@ -14,6 +14,9 @@ test.describe("documents", () => {
   test("the chairman uploads, versions, edits and deletes a document", async ({
     page,
   }, testInfo) => {
+    // The longest scenario (upload, version, edit, delete, five axe runs):
+    // ~15 s alone, close to the 30 s limit in a full parallel run
+    test.slow();
     const title = unique("House rules", testInfo.project.name);
     const edited = `${title} (edited)`;
     try {
