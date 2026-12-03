@@ -17,7 +17,12 @@ export type RikCompany = {
   status: string | null;
   /** ADS ids of the KÜ's properties (only with an account). */
   propertyAdsOids: string[];
+  /** Full addresses of those properties (only with an account). */
+  propertyAddresses: string[];
 };
+
+/** A name search, or (with an account) one company by its registry code. */
+export type RikQuery = string | { regCode: string };
 
 const PRODUCER_NS = "http://arireg.x-road.eu/producer/";
 const SOAP_NS = "http://schemas.xmlsoap.org/soap/envelope/";
@@ -30,10 +35,10 @@ const escapeXml = (s: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
 
-/** SOAP request for a name search; the account goes in the body (per the XSD). */
+/** SOAP request for a search; the account goes in the body (per the XSD). */
 export function buildRikSearchRequest(
   operation: RikOperation,
-  name: string,
+  query: RikQuery,
   credentials?: RikCredentials,
   limit = 20,
 ): string {
@@ -44,7 +49,9 @@ export function buildRikSearchRequest(
           ["ariregister_parool", credentials.password],
         ] as [string, string][])
       : []),
-    ["evnimi", name],
+    typeof query === "string"
+      ? ["evnimi", query]
+      : ["ariregistri_kood", query.regCode],
     ["evarv", String(limit)],
     ["keel", "est"],
   ];
@@ -119,6 +126,9 @@ export function parseRikSearchResponse(
           propertyAdsOids: items(child(item, "ky_kinnistu_aadressid"))
             .map((a) => str(child(a, "ads_oid")))
             .filter((oid): oid is string => oid !== null),
+          propertyAddresses: items(child(item, "ky_kinnistu_aadressid"))
+            .map((a) => str(child(a, "ads_normaliseeritud_taisaadress")))
+            .filter((a): a is string => a !== null),
         },
       ];
     },

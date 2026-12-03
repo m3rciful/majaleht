@@ -4,11 +4,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import ehr from "@/lib/registry/fixtures/ehr-102011470.json";
 import gazetteer from "@/lib/registry/fixtures/inads-ahtme-mnt-35.json";
 import {
-  checkRikAccount,
   fetchEhrBuilding,
   findAssociation,
   RegistryError,
   searchBuildings,
+  searchWithRikAccount,
 } from "./registry";
 
 const fixture = (name: string) =>
@@ -162,14 +162,19 @@ describe("findAssociation", () => {
   });
 });
 
-describe("checkRikAccount", () => {
+describe("searchWithRikAccount", () => {
   const account = { user: "user", password: "secret" };
 
   it("accepts an account that gets an answer", async () => {
     const { fetch, calls } = fakeFetch(xml(fixture("rik-v3-sample.xml")));
-    expect(await checkRikAccount(account, "Narva mnt 5", { fetch })).toEqual({
-      ok: true,
+    const result = await searchWithRikAccount(account, "Narva mnt 5", {
+      fetch,
     });
+    expect(result.ok && result.companies.map((c) => c.regCode)).toEqual([
+      "80000006",
+      "80000011",
+      "80000027",
+    ]);
     expect(calls[0]?.init.headers).toMatchObject({
       SOAPAction: '"lihtandmed_v3"',
     });
@@ -180,7 +185,9 @@ describe("checkRikAccount", () => {
 
   it("reports a refused account with Äriregister's message", async () => {
     const { fetch } = fakeFetch(xml(fixture("rik-fault-bad-account.xml"), 500));
-    expect(await checkRikAccount(account, "Narva mnt 5", { fetch })).toEqual({
+    expect(
+      await searchWithRikAccount(account, "Narva mnt 5", { fetch }),
+    ).toEqual({
       ok: false,
       message: "Incorrect user name or password.",
     });
@@ -189,7 +196,7 @@ describe("checkRikAccount", () => {
   it("throws when Äriregister does not answer", async () => {
     const { fetch } = fakeFetch(xml("<html>Bad gateway</html>", 502));
     await expect(
-      checkRikAccount(account, "Narva mnt 5", { fetch }),
+      searchWithRikAccount(account, "Narva mnt 5", { fetch }),
     ).rejects.toMatchObject({ registry: "rik", reason: "unavailable" });
   });
 });

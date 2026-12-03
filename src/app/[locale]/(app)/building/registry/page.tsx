@@ -8,6 +8,8 @@ import { Link } from "@/i18n/navigation";
 import { getUserWithPermission } from "@/server/access";
 import { getBuildingCredential } from "@/server/building-credentials";
 import { getCurrentContext } from "@/server/current-building";
+import { getStoredKu } from "@/server/ku-registry";
+import { KuRefresh } from "./ku-refresh";
 import { RikAccountForm, StoredRikAccount } from "./rik-account-form";
 
 // The KÜ's Äriregister XML API account, for the board. The password is never
@@ -34,7 +36,11 @@ async function Account() {
   const { current } = await getCurrentContext();
   if (!current || !(await getUserWithPermission(current.id, "building.manage")))
     notFound();
-  const stored = await getBuildingCredential(getDb(), current.id, "rik");
+  const db = getDb();
+  const [stored, ku] = await Promise.all([
+    getBuildingCredential(db, current.id, "rik"),
+    getStoredKu(db, current.id),
+  ]);
 
   return (
     <>
@@ -57,6 +63,9 @@ async function Account() {
         />
       ) : (
         <p className="rounded-xl border border-border px-4 py-3">{t("none")}</p>
+      )}
+      {stored && ku && (
+        <KuRefresh key={current.id} buildingId={current.id} ku={ku} />
       )}
       <RikAccountForm
         key={current.id}

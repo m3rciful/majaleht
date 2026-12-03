@@ -5,6 +5,7 @@
 //   "Registry down"    → In-ADS answers 503
 //   anything else      → nothing found
 //   Äriregister account: password "wrong" → refused, any other → accepted
+//   registry code 80000000 (the pilot) → its KÜ under another name
 import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { join } from "node:path";
@@ -16,6 +17,22 @@ const fixture = (name: string) => readFileSync(join(fixtures, name), "utf8");
 const rikFound = fixture("rik-free-ahtme-mnt-35.xml");
 const rikRefused = fixture("rik-fault-bad-account.xml");
 const rikPaid = fixture("rik-v3-sample.xml");
+const PILOT_KU_IN_REGISTRY = "Näidiselinn, Näidise tn 1 korteriühistu";
+const rikPilot = rikPaid.replace(
+  /<ns1:ettevotjad>[\s\S]*<\/ns1:ettevotjad>/,
+  "<ns1:ettevotjad><ns1:item>" +
+    `<ns1:evnimi>${PILOT_KU_IN_REGISTRY}</ns1:evnimi>` +
+    "<ns1:ariregistri_kood>80000000</ns1:ariregistri_kood>" +
+    "<ns1:staatus>R</ns1:staatus><ns1:ky_kinnistu_aadressid><ns1:item>" +
+    "<ns1:ads_oid>ME00000099</ns1:ads_oid><ns1:ads_normaliseeritud_taisaadress>" +
+    "Näidise maakond, Näidiselinn, Näidise tn 1" +
+    "</ns1:ads_normaliseeritud_taisaadress></ns1:item></ns1:ky_kinnistu_aadressid>" +
+    "</ns1:item></ns1:ettevotjad>",
+);
+const rikPaidEmpty = rikPaid.replace(
+  /<ns1:ettevotjad>[\s\S]*<\/ns1:ettevotjad>/,
+  "<ns1:ettevotjad></ns1:ettevotjad>",
+);
 const rikEmpty = rikFound.replace(
   /<ns1:ettevotjad>.*<\/ns1:ettevotjad>/,
   "<ns1:ettevotjad></ns1:ettevotjad>",
@@ -55,6 +72,12 @@ createServer((req, res) => {
       const xml = "text/xml; charset=utf-8";
       if (body.includes("<prod:ariregister_parool>wrong<")) {
         return send(500, xml, rikRefused);
+      }
+      if (body.includes("<prod:ariregistri_kood>80000000<")) {
+        return send(200, xml, rikPilot);
+      }
+      if (body.includes("<prod:ariregistri_kood>")) {
+        return send(200, xml, rikPaidEmpty);
       }
       if (body.includes("<prod:lihtandmed_v3>")) return send(200, xml, rikPaid);
       send(

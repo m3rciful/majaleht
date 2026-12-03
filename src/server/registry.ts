@@ -16,6 +16,7 @@ import {
   streetWithoutType,
   type RikCompany,
   type RikCredentials,
+  type RikQuery,
   type RikOperation,
 } from "@/lib/registry/rik";
 
@@ -124,7 +125,7 @@ function rikCredentials(): RikCredentials | undefined {
 }
 
 async function rikSearch(
-  name: string,
+  query: RikQuery,
   credentials: RikCredentials | undefined,
   options: Options,
 ): Promise<RikCompany[]> {
@@ -140,7 +141,7 @@ async function rikSearch(
         "Content-Type": "text/xml; charset=utf-8",
         SOAPAction: `"${operation}"`,
       },
-      body: buildRikSearchRequest(operation, name, credentials),
+      body: buildRikSearchRequest(operation, query, credentials),
     },
     options,
   );
@@ -152,21 +153,24 @@ async function rikSearch(
   return parseRikSearchResponse(xml, operation);
 }
 
-export type RikAccountCheck = { ok: true } | { ok: false; message: string };
+export type RikAccountSearch =
+  { ok: true; companies: RikCompany[] } | { ok: false; message: string };
 
 /**
- * Tries an account with one paid name search. `ok: false` when Äriregister
+ * A paid search with the building's account. `ok: false` when Äriregister
  * refuses it (the message is Äriregister's); RegistryError when it does not
  * answer.
  */
-export async function checkRikAccount(
+export async function searchWithRikAccount(
   credentials: RikCredentials,
-  name: string,
+  query: RikQuery,
   options: Options = {},
-): Promise<RikAccountCheck> {
+): Promise<RikAccountSearch> {
   try {
-    await rikSearch(name, credentials, options);
-    return { ok: true };
+    return {
+      ok: true,
+      companies: await rikSearch(query, credentials, options),
+    };
   } catch (error) {
     if (!(error instanceof RikError)) throw error;
     return { ok: false, message: error.message };
