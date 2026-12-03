@@ -325,6 +325,12 @@
     "invitePeople": "Kutsu inimesi",
     "manageBuilding": "Korterid"
   },
+  "Theme": {
+    "label": "Välimus",
+    "system": "Nagu seadmes",
+    "light": "Hele",
+    "dark": "Tume"
+  },
   "Login": {
     "title": "Sisselogimine",
     "intro": "Sisesta oma e-posti aadress. Saadame sulle lingi sisselogimiseks, parooli pole vaja.",

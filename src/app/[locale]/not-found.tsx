@@ -8,7 +8,7 @@ export default function NotFound() {
     <main id="main" className="mx-auto w-full max-w-md px-4 py-10">
       <h1 className="mb-2 text-2xl font-semibold">{t("title")}</h1>
       <p className="mb-6 text-muted">{t("description")}</p>
-      <Link href="/" className="text-accent underline">
+      <Link href="/" className="text-link underline">
         {t("home")}
       </Link>
     </main>

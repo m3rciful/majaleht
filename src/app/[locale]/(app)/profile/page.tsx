@@ -2,6 +2,7 @@ import { Skeleton } from "@heroui/react";
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 import { LanguageSwitcher } from "@/components/shell/language-switcher";
+import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import { ProfileDetails } from "./profile-details";
 import { SignOutButton } from "./sign-out-button";
 
@@ -10,11 +11,12 @@ export default function ProfilePage() {
   return (
     <div className="flex flex-col gap-8">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
-      {/* Per-user data streams in; the language switcher is static */}
+      {/* Per-user data streams in; the switchers are static */}
       <Suspense fallback={<DetailsSkeleton />}>
         <ProfileDetails />
       </Suspense>
       <LanguageSwitcher />
+      <ThemeSwitcher />
       <div>
         <SignOutButton />
       </div>

@@ -325,6 +325,12 @@
     "invitePeople": "Invite people",
     "manageBuilding": "Apartments"
   },
+  "Theme": {
+    "label": "Appearance",
+    "system": "As on this device",
+    "light": "Light",
+    "dark": "Dark"
+  },
   "Login": {
     "title": "Sign in",
     "intro": "Enter your e-mail address. We will send you a link to sign in, no password needed.",
