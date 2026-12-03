@@ -57,6 +57,26 @@ async function AdminOnly() {
         )}
       </section>
 
+      <section aria-labelledby="system-backup" className="flex flex-col gap-2">
+        <h2 id="system-backup" className="text-lg font-semibold">
+          {t("backup")}
+        </h2>
+        <p>{t("backupIntro")}</p>
+        <p className="rounded-lg bg-warning-soft px-3 py-2 text-sm text-warning-soft-foreground">
+          {t("backupPersonalData")}
+        </p>
+        <p>
+          {/* A route handler, not a page: a plain link downloads the file */}
+          <a
+            href="/api/admin/backup"
+            download
+            className="font-medium underline"
+          >
+            {t("backupDownload")}
+          </a>
+        </p>
+      </section>
+
       <section aria-labelledby="system-about">
         <h2 id="system-about" className="mb-2 text-lg font-semibold">
           {t("about")}

@@ -18,6 +18,13 @@ test.describe("system page (system admin)", () => {
     const about = page.getByRole("region", { name: "About Majaleht" });
     await expect(about.getByText(/^\d+\.\d+\.\d+/)).toBeVisible();
     await expect(about.getByText("AGPL-3.0")).toBeVisible();
+    // Downloading needs pg_dump 17, which the CI e2e runners lack: the
+    // archive itself is tested in src/server/backup/backup.db.test.ts
+    await expect(
+      page
+        .getByRole("region", { name: "Backup" })
+        .getByRole("link", { name: "Download a backup" }),
+    ).toHaveAttribute("href", "/api/admin/backup");
     await expect(
       about.getByRole("link", { name: "github.com/m3rciful/majaleht" }),
     ).toBeVisible();
@@ -32,4 +39,5 @@ test("the system page does not exist for the chairman", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Page not found" }),
   ).toBeVisible();
+  expect((await page.request.get("/api/admin/backup")).status()).toBe(404);
 });

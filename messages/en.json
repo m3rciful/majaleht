@@ -710,7 +710,11 @@
     "version": "Version",
     "versionWithCommit": "{version} (build {commit})",
     "license": "License",
-    "source": "Source code"
+    "source": "Source code",
+    "backup": "Backup",
+    "backupIntro": "One file with the database and the uploaded documents and photos. Sign-in sessions are left out. It can be restored on a server, or loaded into a development copy without personal data.",
+    "backupPersonalData": "The file contains the residents' personal data. Keep it where only the board can reach it, and delete copies you no longer need.",
+    "backupDownload": "Download a backup"
   },
   "RikAccount": {
     "back": "Building",

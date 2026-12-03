@@ -26,7 +26,7 @@ Stages: **Ready to try**: built and covered by automated tests, you can try it w
 | Fault reports with photos: report, follow the status, comment; the board handles them              | Ready to try |
 | System page for the administrator: all buildings, version and licence                              | Ready to try |
 | Äriregister: the association's account, compare and update its name and registry code              | Ready to try |
-| Backups and a copy of the live data for testing                                                    | Planned      |
+| Backup download for the administrator; a copy of live data without personal data for development   | Ready to try |
 | Reminder before the meter reading deadline                                                         | Planned      |
 | Install as an app on the phone (PWA), e-mail and push notifications                                | Planned      |
 
@@ -47,6 +47,8 @@ The database schema is created on start.
 
 First run: open `https://<your domain>/setup?token=<SETUP_TOKEN>` and create the system administrator.
 They get a sign-in link by e-mail, then add the building in the app. The setup page closes after that.
+
+Backups and restore: [docs/backup.md](docs/backup.md).
 
 ## Development
 

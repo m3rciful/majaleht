@@ -710,7 +710,11 @@
     "version": "Versioon",
     "versionWithCommit": "{version} (järk {commit})",
     "license": "Litsents",
-    "source": "Lähtekood"
+    "source": "Lähtekood",
+    "backup": "Varukoopia",
+    "backupIntro": "Üks fail andmebaasi ning üles laaditud dokumentide ja fotodega. Sisselogimise seansid jäetakse välja. Selle saab taastada serveris või laadida arenduskoopiasse ilma isikuandmeteta.",
+    "backupPersonalData": "Fail sisaldab elanike isikuandmeid. Hoidke seda kohas, kuhu pääseb ainult juhatus, ja kustutage koopiad, mida enam ei vaja.",
+    "backupDownload": "Laadi varukoopia alla"
   },
   "RikAccount": {
     "back": "Maja",
