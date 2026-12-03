@@ -56,10 +56,18 @@ jobs:
       - run: npm run check
       - run: npm run build
 
+  # Split into shards that run at the same time, each with its own database,
+  # Mailpit and dev server: all 229 tests on one 2-core runner took ~11 min.
+  # Every shard signs in again (setup project) and runs all three projects'
+  # share of the tests; serial groups stay in one shard.
   e2e:
-    name: E2E (Playwright)
+    name: E2E (Playwright ${{ matrix.shard }}/${{ strategy.job-total }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     services:
       db:
         image: postgres:17-alpine
@@ -94,12 +102,12 @@ jobs:
       # Pilot building with seed users: the app shell tests sign in as one
       - run: npm run db:migrate && npm run db:seed
       # Playwright starts `npm run dev` itself (webServer in playwright.config.ts)
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
