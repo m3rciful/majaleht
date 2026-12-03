@@ -4,6 +4,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
 
 export async function expectNoA11yViolations(page: Page): Promise<void> {
+  // Metadata is streamed: right after a server action's refresh() the
+  // <title> can arrive a moment after the content (seen under load)
+  await expect(page).toHaveTitle(/\S/);
   // Half-faded elements (a dialog opening) would fail color contrast: wait
   // for running animations, except endless ones (skeletons, spinners)
   await page.evaluate(() =>

@@ -19,10 +19,13 @@ export async function resetDatabase(url = process.env.DATABASE_URL) {
   await runMigrations(url);
 }
 
+/** Dev and test databases only: refuses in production and on other hosts. */
 // Hosts of the dev container (db) and CI (localhost)
 const LOCAL_HOSTS = new Set(["db", "localhost", "127.0.0.1"]);
 
-function assertLocalDatabase(url: string | undefined): asserts url is string {
+export function assertLocalDatabase(
+  url: string | undefined,
+): asserts url is string {
   if (!url) throw new Error("DATABASE_URL is not set");
   if (process.env.NODE_ENV === "production") {
     throw new Error("Refusing to reset a database with NODE_ENV=production");

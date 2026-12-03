@@ -15,6 +15,21 @@ RUN npm run build
 
 FROM node:22-bookworm-slim AS run
 WORKDIR /app
+# pg_dump for backups (System page): it must match the server (17), Debian
+# bookworm only ships 15. Official PGDG repo; tar is in the base image.
+ADD https://www.postgresql.org/media/keys/ACCC4CF8.asc \
+    /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+# apt reads the key as the unprivileged _apt user: ADD leaves a remote file
+# readable by root only
+RUN chmod 755 /usr/share/postgresql-common /usr/share/postgresql-common/pgdg \
+ && chmod 644 /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+ && apt-get update -qq \
+ && apt-get install -y -qq --no-install-recommends ca-certificates \
+ && echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt bookworm-pgdg main" \
+      > /etc/apt/sources.list.d/pgdg.list \
+ && apt-get update -qq \
+ && apt-get install -y -qq --no-install-recommends postgresql-client-17 \
+ && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     HOSTNAME=0.0.0.0 \

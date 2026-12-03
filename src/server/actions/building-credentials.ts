@@ -2,11 +2,9 @@
 
 // The building's Äriregister XML API account, for the board
 // (`building.manage`). The password goes in, never out.
-import { eq } from "drizzle-orm";
 import { refresh } from "next/cache";
 import { z } from "zod";
 import { getDb } from "@/db/client";
-import { buildings } from "@/db/schema";
 import { rikAccountSchema } from "@/lib/building/credentials";
 import { requirePermission } from "../access";
 import {
@@ -14,8 +12,9 @@ import {
   getBuildingCredential,
   saveBuildingCredential,
 } from "../building-credentials";
-import { checkRikAccount, RegistryError } from "../registry";
+import { RegistryError, searchWithRikAccount } from "../registry";
 import { registryOptions } from "../registry-options";
+import { getStoredKu } from "../ku-registry";
 
 type Check =
   | { status: "ok" }
@@ -27,14 +26,11 @@ async function check(
   buildingId: string,
   account: { login: string; password: string },
 ): Promise<Check> {
-  const [building] = await getDb()
-    .select({ kuName: buildings.kuName })
-    .from(buildings)
-    .where(eq(buildings.id, buildingId));
+  const ku = await getStoredKu(getDb(), buildingId);
   try {
-    const result = await checkRikAccount(
+    const result = await searchWithRikAccount(
       { user: account.login, password: account.password },
-      building?.kuName ?? "korteriühistu",
+      ku?.kuName ?? "korteriühistu",
       await registryOptions(),
     );
     return result.ok

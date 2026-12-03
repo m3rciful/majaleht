@@ -52,6 +52,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The backup test (src/server/backup/backup.db.test.ts) runs pg_dump and
+      # pg_restore: they must match the server (17), the runner has another
+      - name: PostgreSQL 17 client
+        run: |
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+          # Ahead of Ubuntu's version wrapper in /usr/bin
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+      - run: pg_dump --version
       # lint + format check + typecheck + Vitest + knip
       - run: npm run check
       - run: npm run build

@@ -22,7 +22,8 @@
     "db:migrate": "tsx scripts/db-migrate.mts",
     "db:seed": "tsx scripts/db-seed.mts",
     "db:reset": "tsx scripts/db-reset.mts",
-    "db:studio": "drizzle-kit studio --host 0.0.0.0"
+    "db:studio": "drizzle-kit studio --host 0.0.0.0",
+    "backup:restore": "tsx scripts/backup-restore.mts"
   },
   "dependencies": {
     "@gravity-ui/icons": "^2.24.0",

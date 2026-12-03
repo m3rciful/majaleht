@@ -558,7 +558,7 @@
     "boardLink": "Board and accountant",
     "importLink": "Import areas and shares",
     "rulesLink": "Building rules",
-    "registryLink": "Äriregister account"
+    "registryLink": "Äriregister"
   },
   "NotFound": {
     "title": "Page not found",
@@ -710,11 +710,15 @@
     "version": "Version",
     "versionWithCommit": "{version} (build {commit})",
     "license": "License",
-    "source": "Source code"
+    "source": "Source code",
+    "backup": "Backup",
+    "backupIntro": "One file with the database and the uploaded documents and photos. Sign-in sessions are left out. It can be restored on a server, or loaded into a development copy without personal data.",
+    "backupPersonalData": "The file contains the residents' personal data. Keep it where only the board can reach it, and delete copies you no longer need.",
+    "backupDownload": "Download a backup"
   },
   "RikAccount": {
     "back": "Building",
-    "title": "Äriregister account",
+    "title": "Äriregister",
     "intro": "The e-äriregister XML API account of {ku} (the contract with RIK is the association's). With it Majaleht can look up the association's data in Äriregister. The password is stored encrypted and is never shown again.",
     "none": "No account saved yet.",
     "stored": "Saved account",
@@ -739,5 +743,37 @@
     "refusedNotSaved": "Äriregister refused the account, it was not saved: {message}",
     "savedChecked": "Saved. The account works.",
     "savedUnchecked": "Saved, but not checked: Äriregister did not answer. Check the connection later."
+  },
+  "KuRegistry": {
+    "title": "The association in Äriregister",
+    "intro": "Compare the association's name and registry code with Äriregister and take them over. Uses the account above.",
+    "name": "Name",
+    "regCode": "Registry code",
+    "noRegCode": "not set",
+    "compare": "Compare with Äriregister",
+    "inRegistry": "In Äriregister",
+    "differs": "differs",
+    "status": "Status",
+    "statuses": {
+      "R": "Registered",
+      "L": "In liquidation",
+      "N": "Bankrupt",
+      "K": "Deleted"
+    },
+    "statusUnknown": "unknown",
+    "notRegistered": "The association is not registered as active in Äriregister.",
+    "properties": "Properties of the association",
+    "apply": "Take over name and registry code",
+    "matches": "Matches Äriregister.",
+    "chooseTitle": "Which one is your association?",
+    "candidate": "Registry code {regCode} · {status}",
+    "choose": "This is our association",
+    "chooseLabel": "This is our association: {name}",
+    "saved": "Saved: the association's name and registry code are taken from Äriregister.",
+    "refused": "Äriregister refused the account: {message}",
+    "noAccount": "Save the Äriregister account first.",
+    "unreadable": "The saved password cannot be read. Enter the account again.",
+    "unavailable": "Äriregister did not answer. Try again later.",
+    "notFound": "Äriregister has no such association."
   }
 }

@@ -29,6 +29,16 @@ describe("buildRikSearchRequest", () => {
     );
   });
 
+  it("asks for one company by its registry code", () => {
+    const xml = buildRikSearchRequest("lihtandmed_v3", {
+      regCode: "80000006",
+    });
+    expect(xml).toContain(
+      "<prod:ariregistri_kood>80000006</prod:ariregistri_kood>",
+    );
+    expect(xml).not.toContain("evnimi");
+  });
+
   it("sends no account for the free search", () => {
     expect(
       buildRikSearchRequest("lihtandmedTasuta_v1", "Ahtme mnt 35"),
@@ -53,6 +63,7 @@ describe("parseRikSearchResponse", () => {
         ],
         status: null,
         propertyAdsOids: [],
+        propertyAddresses: [],
       },
     ]);
   });
@@ -68,6 +79,10 @@ describe("parseRikSearchResponse", () => {
       ["80000006", "R", ["ME00000001", "ME00000002"]],
       ["80000011", "R", ["ME00000003"]],
       ["80000027", "K", ["ME00000001"]],
+    ]);
+    expect(companies[0]?.propertyAddresses).toEqual([
+      "Harju maakond, Tallinn, Kesklinna linnaosa, Narva mnt 5",
+      "Harju maakond, Tallinn, Kesklinna linnaosa, Hobujaama tn 10",
     ]);
   });
 
@@ -142,6 +157,7 @@ describe("matchAssociation", () => {
         formerNames: [],
         status: null,
         propertyAdsOids: [],
+        propertyAddresses: [],
       },
     ];
     expect(

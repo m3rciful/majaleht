@@ -313,3 +313,19 @@ export async function deletePilotCredentials() {
       where b.id = c.building_id and b.ku_reg_code = '80000000'`,
   );
 }
+
+/** The KÜ name of the pilot building (to restore it after a test). */
+export async function getPilotKuName(): Promise<string> {
+  return withDb(async (sql) => {
+    const [row] = await sql<{ ku_name: string }[]>`
+      select ku_name from buildings where ku_reg_code = '80000000'`;
+    return row?.ku_name ?? "";
+  });
+}
+
+export async function setPilotKuName(name: string) {
+  await withDb(
+    (sql) =>
+      sql`update buildings set ku_name = ${name} where ku_reg_code = '80000000'`,
+  );
+}

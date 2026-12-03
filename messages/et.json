@@ -558,7 +558,7 @@
     "boardLink": "Juhatus ja raamatupidaja",
     "importLink": "Impordi pinnad ja osad",
     "rulesLink": "Maja reeglid",
-    "registryLink": "Äriregistri konto"
+    "registryLink": "Äriregister"
   },
   "NotFound": {
     "title": "Lehte ei leitud",
@@ -710,11 +710,15 @@
     "version": "Versioon",
     "versionWithCommit": "{version} (järk {commit})",
     "license": "Litsents",
-    "source": "Lähtekood"
+    "source": "Lähtekood",
+    "backup": "Varukoopia",
+    "backupIntro": "Üks fail andmebaasi ning üles laaditud dokumentide ja fotodega. Sisselogimise seansid jäetakse välja. Selle saab taastada serveris või laadida arenduskoopiasse ilma isikuandmeteta.",
+    "backupPersonalData": "Fail sisaldab elanike isikuandmeid. Hoidke seda kohas, kuhu pääseb ainult juhatus, ja kustutage koopiad, mida enam ei vaja.",
+    "backupDownload": "Laadi varukoopia alla"
   },
   "RikAccount": {
     "back": "Maja",
-    "title": "Äriregistri konto",
+    "title": "Äriregister",
     "intro": "Ühistu {ku} e-äriregistri XML-teenuse konto (leping RIK-iga on ühistu oma). Selle abil saab Majaleht vaadata ühistu andmeid äriregistrist. Parool salvestatakse krüpteeritult ja seda enam ei näidata.",
     "none": "Kontot pole veel salvestatud.",
     "stored": "Salvestatud konto",
@@ -739,5 +743,37 @@
     "refusedNotSaved": "Äriregister ei aktsepteerinud kontot, seda ei salvestatud: {message}",
     "savedChecked": "Salvestatud. Konto töötab.",
     "savedUnchecked": "Salvestatud, kuid kontrollimata: äriregister ei vastanud. Kontrollige ühendust hiljem."
+  },
+  "KuRegistry": {
+    "title": "Ühistu äriregistris",
+    "intro": "Võrdle ühistu nime ja registrikoodi äriregistriga ja võta need üle. Kasutab ülal olevat kontot.",
+    "name": "Nimi",
+    "regCode": "Registrikood",
+    "noRegCode": "määramata",
+    "compare": "Võrdle äriregistriga",
+    "inRegistry": "Äriregistris",
+    "differs": "erineb",
+    "status": "Staatus",
+    "statuses": {
+      "R": "Registrisse kantud",
+      "L": "Likvideerimisel",
+      "N": "Pankrotis",
+      "K": "Registrist kustutatud"
+    },
+    "statusUnknown": "teadmata",
+    "notRegistered": "Ühistu ei ole äriregistris tegutsevana registreeritud.",
+    "properties": "Ühistu kinnistud",
+    "apply": "Võta üle nimi ja registrikood",
+    "matches": "Ühtib äriregistriga.",
+    "chooseTitle": "Milline neist on teie ühistu?",
+    "candidate": "Registrikood {regCode} · {status}",
+    "choose": "See on meie ühistu",
+    "chooseLabel": "See on meie ühistu: {name}",
+    "saved": "Salvestatud: ühistu nimi ja registrikood on võetud äriregistrist.",
+    "refused": "Äriregister ei aktsepteerinud kontot: {message}",
+    "noAccount": "Salvestage kõigepealt äriregistri konto.",
+    "unreadable": "Salvestatud parooli ei saa lugeda. Sisestage konto uuesti.",
+    "unavailable": "Äriregister ei vastanud. Proovige hiljem uuesti.",
+    "notFound": "Äriregistris sellist ühistut ei ole."
   }
 }
