@@ -28,7 +28,7 @@
     "@gravity-ui/icons": "^2.24.0",
     "@heroui/react": "^3.2.8",
     "@heroui/styles": "^3.2.8",
-    "better-auth": "^1.7.28",
+    "better-auth": "^1.7.30",
     "drizzle-orm": "^0.45.4",
     "fast-xml-parser": "^5.12.1",
     "next": "16.4.6",
